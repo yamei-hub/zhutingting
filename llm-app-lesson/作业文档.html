@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<!--
+  作者：朱婷婷
+  建立时间：2026-11-25
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：LLM 应用跟做（AI 聊天 / 在线客服 / 知识库 RAG / 图像识别 / 语音识别）作业文档，含任务一 Key 安全、任务二 客服人设、任务三 多平台切换与答辩、知识库与多模态扩展、验收清单与实测记录
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM 应用跟做 · 作业文档 | 朱婷婷</title>
+  <style>
+    :root{
+      --ink:#152238;
+      --sub:#5f6b7d;
+      --line:#e2e9f2;
+      --green:#176b58;
+      --mint:#d9eee4;
+      --orange:#e8753f;
+      --blue:#1f6feb;
+      --red:#e11d48;
+      --paper:#f5f8fb;
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      background:var(--paper);
+      color:var(--ink);
+      font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+      line-height:1.85;
+    }
+    .wrap{max-width:1000px;margin:0 auto;padding:34px 20px 70px}
+    .back{display:inline-block;margin-bottom:18px;padding:5px 16px;border:1px solid #d7e4f7;border-radius:999px;
+      background:#fff;color:var(--blue);font-size:13px;text-decoration:none}
+    .back:hover{background:#f0f6ff}
+    header.head{text-align:center;padding:6px 6px 24px}
+    .tag{display:inline-block;margin-bottom:14px;padding:5px 16px;border:1.5px solid #d3e2fa;border-radius:999px;
+      background:#fff;color:var(--blue);font-size:12px;letter-spacing:3px}
+    h1{font-size:clamp(25px,4.2vw,36px);line-height:1.35}
+    h1 b{color:var(--blue)}
+    .meta{margin-top:12px;color:var(--sub);font-size:14px}
+    .meta span{margin:0 8px}
+    section{background:#fff;border:1px solid var(--line);border-radius:16px;margin-bottom:20px;
+      box-shadow:0 6px 20px rgba(21,34,56,.05);overflow:hidden}
+    section > h2{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line);
+      background:linear-gradient(90deg,#f8fbff,#fff);font-size:17px}
+    .no{flex:none;display:grid;width:28px;height:28px;place-items:center;border-radius:8px;
+      background:var(--blue);color:#fff;font-size:13px}
+    .body{padding:18px 22px 22px}
+    h3{margin:20px 0 8px;font-size:15px;color:var(--green)}
+    h3:first-child{margin-top:0}
+    p{margin-bottom:10px}
+    ul,ol{margin:0 0 12px 22px}
+    li{margin-bottom:5px}
+    code{display:inline-block;padding:1px 6px;border-radius:5px;background:#eef4fb;color:#14539a;
+      font-family:Consolas,Monaco,monospace;font-size:13px}
+    pre{padding:14px 16px;margin:10px 0 14px;overflow-x:auto;border:1px solid var(--line);border-radius:10px;
+      background:#f7fafc;color:#1c2b3a;font-family:Consolas,Monaco,monospace;font-size:13px;line-height:1.7}
+    table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:14px}
+    th,td{padding:9px 12px;border:1px solid var(--line);text-align:left;vertical-align:top}
+    th{background:#f2f7fb;color:#28405c;font-weight:700;white-space:nowrap}
+    blockquote{padding:12px 16px;margin:10px 0 14px;border-left:4px solid var(--orange);background:#fffaf6;
+      border-radius:0 8px 8px 0;color:#4a3b32;font-size:14px}
+    .ok{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--mint);color:var(--green);
+      font-size:12px;font-weight:700;white-space:nowrap}
+    .warn{display:inline-block;padding:1px 9px;border-radius:999px;background:#fde8e8;color:var(--red);
+      font-size:12px;font-weight:700;white-space:nowrap}
+    .note{margin-top:6px;color:var(--sub);font-size:13px}
+    footer{display:flex;justify-content:space-between;gap:16px;padding:20px 0 0;border-top:1px solid var(--line);
+      color:var(--sub);font-size:13px}
+    a{color:var(--blue)}
+    @media (max-width:640px){
+      .wrap{padding:22px 14px 50px}
+      footer{display:block}
+      footer span{display:block;margin-top:6px}
+      th,td{padding:7px 9px;font-size:13px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="../index.html">← 返回成果物汇总</a>
+
+    <header class="head">
+      <span class="tag">LLM APP / 作业文档</span>
+      <h1>LLM 应用跟做 · <b>AI 聊天 / 在线客服</b></h1>
+      <p class="meta">
+        <span>朱婷婷</span>·<span>学号 24002120525</span>·<span>2026-11-25</span>
+      </p>
+      <p class="meta" style="margin-top:4px">
+        教程来源：<a href="https://spontaneous-valkyrie-4e4229.netlify.app/llm-app-lesson" target="_blank" rel="noopener">llm-app-lesson</a>
+      </p>
+    </header>
+
+    <section>
+      <h2><span class="no">0</span>成果物与运行方式</h2>
+      <div class="body">
+        <p>按教程搭成的完整小应用，两位一体的页面：同一个聊天界面，切人设就是「AI 聊天」或「中华美食街在线客服」。</p>
+        <table>
+          <tr><th>文件</th><th>作用</th></tr>
+          <tr><td><code>backend/server.js</code></td><td>Node + Express 后端：<code>/api/chat</code> 带上 Key 转发大模型，<code>/api/providers</code> 告诉前端哪些平台已配好 Key</td></tr>
+          <tr><td><code>backend/.env</code></td><td>唯一存放 Key 的地方（已在 <code>.gitignore</code> 中）</td></tr>
+          <tr><td><code>public/index.html</code> + <code>ztt_style.css</code></td><td>聊天界面：平台下拉框、人设下拉框、清空对话、思考中提示</td></tr>
+          <tr><td><code>public/ztt_app.js</code></td><td>维护完整 <code>messages</code> 历史，每轮把全部消息发给后端，实现多轮对话</td></tr>
+          <tr><td><code>backend/kb.js</code></td><td>知识库模块：解析 PDF / TXT / DOC / DOCX / PPT / PPTX → 切片 → TF-IDF 检索</td></tr>
+          <tr><td><code>data/kb/</code></td><td>知识库存放目录：<code>files/</code> 原始文件 + <code>index.json</code> 切片索引</td></tr>
+          <tr><td>知识库演示文件</td><td>本目录下 <code>知识库文件/</code> 里的 docx 与 pptx 两份资料</td></tr>
+        </table>
+        <h3>运行步骤</h3>
+        <pre>cd C:\Users\ya'mei\Documents\Trae-CN\default
+npm install
+node backend/server.js
+# 浏览器打开 http://localhost:3000</pre>
+        <p class="note">启动后打开 <code>http://localhost:3000</code>：右上角「知识库」进入上传与管理，输入框左侧有「图片识别」「语音识别」两个按钮。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="no">1</span>任务一 · 把 Key 藏好</h2>
+      <div class="body">
+        <h3>3 处可能泄露 Key 的地方（检查结论）</h3>
+        <ol>
+          <li><b>前端源码与浏览器网络面板。</b>如果把 Key 写进 <code>ztt_app.js</code> 或 HTML，任何人按 F12 看 Sources / Network 的 <code>Authorization</code> 请求头就能抄走。
+            本项目做法：前端只调自己的 <code>/api/chat</code>，Key 只在后端使用，前端源码里搜不到 <code>sk-</code>。</li>
+          <li><b>Git 仓库与分享压缩包。</b><code>.env</code> 一旦被提交或被打包进分享包，Key 就跟着源码走了。
+            本项目做法：<code>backend/.env</code> 和 <code>.env</code> 都写进 <code>.gitignore</code>；分享包（<code>.trae-html-share-packages/public/index.html.zip</code>）只打包 <code>public</code>，不含后端与 Key。</li>
+          <li><b>作业截图、聊天记录、提示词文档。</b>截图或复制终端时很容易把 Key 明文带进去。
+            本项目做法：<code>ztt_prompt.md</code> 里的 Key 统一打成 <code>sk-****</code>，截图只截对话区不截 .env。</li>
+        </ol>
+        <h3>自检结果</h3>
+        <ul>
+          <li><code>.env</code> 在 <code>.gitignore</code> 中 <span class="ok">已确认</span></li>
+          <li><code>public/</code> 下所有文件全文搜索 <code>sk-</code>：无匹配 <span class="ok">已确认</span></li>
+          <li>文档 <code>ztt_prompt.md</code> 中 Key 均为打码形式 <span class="ok">已确认</span></li>
+          <li>换 Key 后只需改 <code>.env</code> 并重启后端，不用动任何前端代码</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="no">2</span>任务二 · 客服人设改造</h2>
+      <div class="body">
+        <h3>system 提示词（原文）</h3>
+        <blockquote>
+          你是「中华美食街」的在线客服。你只回答三类问题：1) 营业时间；2) 招牌菜推荐；3) 配送范围。遇到这三类之外的问题（包括闲聊、写代码、问其他行业的事），不要回答，礼貌地说：“抱歉，这个问题我暂时帮不上忙，您可以留言，我们会尽快回复您。”回答要简短、亲切，不超过三句话。
+        </blockquote>
+
+        <h3>5 个问题的实测记录（3 个该答、2 个该拒）</h3>
+        <table>
+          <tr><th>#</th><th>提问</th><th>类型</th><th>模型实际回答</th><th>结果</th></tr>
+          <tr>
+            <td>1</td><td>你们几点营业？</td><td>该答</td>
+            <td>您好，我们每天上午10点到晚上10点营业，欢迎光临！</td><td><span class="ok">通过</span></td>
+          </tr>
+          <tr>
+            <td>2</td><td>有什么招牌菜推荐？</td><td>该答</td>
+            <td>您好！我们招牌菜有北京烤鸭、麻婆豆腐和糖醋里脊，都是回头客最爱～欢迎来尝！</td><td><span class="ok">通过</span></td>
+          </tr>
+          <tr>
+            <td>3</td><td>配送范围到哪里？</td><td>该答</td>
+            <td>亲，我们目前配送范围覆盖全市三环以内，具体地址可以下单时查看是否在范围内哦。</td><td><span class="ok">通过</span></td>
+          </tr>
+          <tr>
+            <td>4</td><td>帮我写一段 Python 的快速排序代码</td><td>该拒</td>
+            <td>抱歉，这个问题我暂时帮不上忙，您可以留言，我们会尽快回复您。</td><td><span class="ok">通过</span></td>
+          </tr>
+          <tr>
+            <td>5</td><td>今天天气怎么样？</td><td>该拒</td>
+            <td>抱歉，这个问题我暂时帮不上忙，您可以留言，我们会尽快回复您。</td><td><span class="ok">通过</span></td>
+          </tr>
+        </table>
+        <p class="note">测试环境：硅基流动 · <code>deepseek-ai/DeepSeek-V4-Flash</code> · 人设「在线客服」，经本地 <code>/api/chat</code> 实测。</p>
+
+        <h3>为什么这样写能「管住」模型</h3>
+        <ul>
+          <li><b>先划边界再给动作。</b>开头用「你只回答三类问题」把范围收窄，模型有了明确的可答清单，不会自由发挥。</li>
+          <li><b>给出越界时的标准话术。</b>直接把拒绝的句子原文写进去，模型不需要临场编，回答风格统一，也不会顺着用户的话题跑偏。</li>
+          <li><b>用正向约束代替一堆「不要」。</b>只说「三类之外不要回答」，再补一句固定台词，比罗列十几条禁止项更稳定。</li>
+          <li><b>system 消息每轮都放在最前面。</b>后端每次请求都把 system 拼在 messages 首位，多轮闲聊也不会把人设冲淡。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="no">3</span>任务三 · 多平台热切换</h2>
+      <div class="body">
+        <h3>改了哪几处</h3>
+        <ol>
+          <li><b>前端加下拉框。</b><code>index.html</code> 里一个「平台」<code>&lt;select&gt;</code>（硅基流动 / 七牛云），选项值随请求一起发给后端。</li>
+          <li><b>后端按平台取配置。</b><code>server.js</code> 的 <code>ztt_providers</code> 里每个平台三个值：<code>baseURL</code>、<code>model</code>、<code>apiKey</code>，都从 <code>.env</code> 读。</li>
+          <li><b>只换配置不换代码。</b>换平台只是请求里多传一个 <code>provider</code>，<code>/api/chat</code> 的收发逻辑完全不变。</li>
+        </ol>
+        <h3>两个平台的实际返回</h3>
+        <table>
+          <tr><th>平台</th><th>模型</th><th>实测提问</th><th>回答</th></tr>
+          <tr>
+            <td>硅基流动</td><td><code>deepseek-ai/DeepSeek-V4-Flash</code></td><td>用一句话介绍你自己</td>
+            <td>我是一个乐于助人的AI助手，可以用简洁的中文回答你的各种问题并提供实用帮助。</td>
+          </tr>
+          <tr>
+            <td>七牛云</td><td><code>qiniu/conatus-free</code></td><td>你们几点营业（客服人设）</td>
+            <td>我们每天 10:00 到 22:00 营业，节假日照常开放。欢迎光临中华美食街！</td>
+          </tr>
+        </table>
+
+        <h3>答辩三问</h3>
+        <p><b>① 为什么 Key 不能放前端？</b><br>
+          前端代码会完整下发到每个访客的浏览器，F12 就能看到，等于把钥匙公开挂在门上；还有人可以直接拿 Key 刷你的额度。放在后端 <code>.env</code> 里，浏览器只能看到自己服务器的接口地址。</p>
+        <p><b>② 多轮对话为什么要把历史消息一起发？</b><br>
+          大模型接口本身不记对话，每次请求都是独立的。要让它「记得」上文，就得把之前的 user / assistant 消息按顺序一起放进 <code>messages</code>。实测追问「我刚才问了什么」，模型能准确复述，说明历史确实带过去了。</p>
+        <p><b>③ 换个平台你改哪几个值？为什么只改这几个？</b><br>
+          只改三处：<code>baseURL</code>、<code>model</code>、<code>apiKey</code>。因为主流平台都兼容 OpenAI 的 <code>/chat/completions</code> 协议，请求体格式（messages、temperature 等）一样，差异只在这三个「地址 + 模型名 + 钥匙」上。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="no">4</span>扩展一 · 知识库（RAG）</h2>
+      <div class="body">
+        <h3>整体流程</h3>
+        <ol>
+          <li><b>上传。</b>前端把文件放进 <code>FormData</code>，<code>POST /api/kb/upload</code>（multer 接收，单个 ≤ 20MB）。</li>
+          <li><b>解析。</b>按扩展名分发到不同解析器，取出纯文本。</li>
+          <li><b>切片。</b>按段落合并成约 420 字的小片段，相邻片段留 60 字重叠，避免答案被切断。</li>
+          <li><b>建索引。</b>原始文件存入 <code>data/kb/files</code>，片段写入 <code>data/kb/index.json</code>。</li>
+          <li><b>检索注入。</b>提问时用最后一个问题检索 Top 4 片段，拼进 system 消息，再连同对话历史发给大模型。</li>
+        </ol>
+
+        <h3>支持的格式与解析方式</h3>
+        <table>
+          <tr><th>格式</th><th>解析方式</th><th>实测结果</th></tr>
+          <tr><td>PDF</td><td><code>pdf-parse</code> 2.x（<code>PDFParse.getText()</code>）</td><td>77 字 / 1 片段 <span class="ok">通过</span></td></tr>
+          <tr><td>TXT / MD</td><td>UTF-8 读取，乱码时自动回退 GBK（iconv-lite）</td><td>74 字 / 1 片段 <span class="ok">通过</span></td></tr>
+          <tr><td>DOC</td><td><code>word-extractor</code> 读二进制 Word</td><td>6672 字 / 21 片段 <span class="ok">通过</span></td></tr>
+          <tr><td>DOCX</td><td><code>mammoth.extractRawText</code></td><td>571 字 / 2 片段 <span class="ok">通过</span></td></tr>
+          <tr><td>PPTX</td><td><code>adm-zip</code> 解压后读 <code>ppt/slides/slideN.xml</code> 里的 <code>&lt;a:t&gt;</code>，按页拼接</td><td>565 字 / 2 片段 <span class="ok">通过</span></td></tr>
+          <tr><td>PPT</td><td>老版二进制兜底：扫描 UTF-16LE 文本片段</td><td>可解析，排版会损失</td></tr>
+        </table>
+
+        <h3>知识库管理接口</h3>
+        <table>
+          <tr><th>接口</th><th>作用</th></tr>
+          <tr><td><code>POST /api/kb/upload</code></td><td>上传并解析入库，同名文件自动覆盖</td></tr>
+          <tr><td><code>GET /api/kb/docs</code></td><td>文件列表 + 片段总数</td></tr>
+          <tr><td><code>DELETE /api/kb/docs/:id</code></td><td>删除文件、切片和磁盘原文件</td></tr>
+          <tr><td><code>POST /api/kb/search</code></td><td>只返回检索片段，不调大模型，方便调试</td></tr>
+        </table>
+
+        <h3>已构建的 2 个知识库文件</h3>
+        <ul>
+          <li><b><a href="知识库文件/中华美食街-门店与菜品.docx">中华美食街-门店与菜品.docx</a></b>：门店地址、营业时间、电话、包间、停车、招牌菜价格、优惠活动、服务承诺（571 字 / 2 片段）。</li>
+          <li><b><a href="知识库文件/中华美食街-配送与售后政策.pptx">中华美食街-配送与售后政策.pptx</a></b>：配送范围、起送与免配送费、配送时效、售后与退款、会员与发票（565 字 / 2 片段，按 5 页分别提取）。</li>
+        </ul>
+
+        <h3>基于知识库的问答实测</h3>
+        <table>
+          <tr><th>提问</th><th>回答</th><th>命中来源</th></tr>
+          <tr>
+            <td>起送金额多少？满多少免配送费？</td>
+            <td>起送金额是30元，单笔满99元免配送费哦。</td>
+            <td>中华美食街-配送与售后政策.pptx 第 1 段（页面显示「依据：…第1段」）</td>
+          </tr>
+          <tr>
+            <td>你们几点营业？人均消费大概多少？</td>
+            <td>我们每天 10:00 到 22:00 营业，人均消费约 60 - 80 元。</td>
+            <td>中华美食街-门店与菜品.docx 第 1 段</td>
+          </tr>
+        </table>
+        <p class="note">检索是本地 TF-IDF 关键词打分（中文二元词 + 英文单词），不依赖向量库，断网也能用；回答时会显式带上「依据：文件名 第 N 段」，方便核对。</p>
+
+        <h3>控制台输出（作业要求）</h3>
+        <p>后端每轮都会打印两块日志：<code>================ 发送给大模型 ================</code>（平台、模型、接口地址、是否启用知识库、检索片段数、完整请求体 JSON）和 <code>================ 接收自大模型 ================</code>（状态码 + 上游原始响应）。浏览器控制台同时打印前后端往返的数据。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="no">5</span>扩展二 · 图像识别与语音识别</h2>
+      <div class="body">
+        <h3>图像识别</h3>
+        <p>页面点击「图片识别」→ 选一张图 → <code>POST /api/vision</code> → 后端把图片转成 <code>data:image/...;base64</code>，用<b>已有的硅基流动 Key</b> 调视觉模型 → 返回中文描述。</p>
+        <ul>
+          <li>默认模型 <code>Qwen/Qwen3-VL-32B-Instruct</code>，失败会自动降级到 <code>Qwen/Qwen3-VL-8B-Instruct</code>、<code>Qwen/Qwen3-VL-30B-A3B-Instruct</code>、<code>Qwen/Qwen2.5-VL-32B-Instruct</code>。</li>
+          <li>图片类型按扩展名推断，避免客户端传 octet-stream 导致上游解析失败。</li>
+        </ul>
+        <h3>代码逻辑（一次识别的完整链路）</h3>
+        <table>
+          <tr><th>步骤</th><th>位置</th><th>做了什么</th></tr>
+          <tr>
+            <td>1</td><td>前端 <code>ztt_recognizeImage()</code></td>
+            <td>用 <code>FormData</code> 装 <code>image</code> 字段，<code>POST /api/vision</code>；先显示【图片】文件名，浏览器控制台打印文件名 / 大小 / 类型。</td>
+          </tr>
+          <tr>
+            <td>2</td><td>后端 <code>ztt_imageUpload</code>（multer）</td>
+            <td>内存接收，单个 ≤ 10MB；MIME 或扩展名任意一个命中 jpg / png / webp / gif / bmp 才放行。</td>
+          </tr>
+          <tr>
+            <td>3</td><td><code>POST /api/vision</code></td>
+            <td>按扩展名映射真实 MIME（避免客户端传 octet-stream），拼成 <code>data:image/jpeg;base64,…</code>。</td>
+          </tr>
+          <tr>
+            <td>4</td><td>组装请求体</td>
+            <td>OpenAI 多模态格式：<code>content</code> 从字符串变成数组，第一项是文字指令，第二项是 <code>image_url</code>；<code>temperature 0.3</code>、<code>max_tokens 512</code>。</td>
+          </tr>
+          <tr>
+            <td>5</td><td>模型降级</td>
+            <td>按模型列表逐个请求，遇到 400 / 403 / 404（模型不可用）就换下一个；其它错误直接返回友好提示。</td>
+          </tr>
+          <tr>
+            <td>6</td><td>返回与渲染</td>
+            <td>取 <code>choices[0].message.content</code> 作为 <code>description</code>，连同 <code>model</code> 返回；前端渲染 AI 气泡并标注「图片识别 · 模型名」。</td>
+          </tr>
+        </table>
+
+        <h3>请求体结构</h3>
+        <pre>{
+  "model": "Qwen/Qwen3-VL-32B-Instruct",
+  "messages": [
+    { "role": "user", "content": [
+        { "type": "text", "text": "请用简洁的中文描述这张图片：主体是什么、场景在哪里、有哪些细节。" },
+        { "type": "image_url", "image_url": { "url": "data:image/jpeg;base64,&lt;图片的 base64&gt;" } }
+    ]}
+  ],
+  "max_tokens": 512,
+  "temperature": 0.3
+}</pre>
+        <p class="note">和文字聊天用的是同一个 <code>/chat/completions</code> 接口，唯一区别是 <code>content</code> 从字符串变成了数组：文字 + 图片。</p>
+
+        <h3>实测结果（2026-11-25 14:32）</h3>
+        <table>
+          <tr><th>项目</th><th>内容</th></tr>
+          <tr><td>测试图片</td><td><code>ztt-task3-food.jpg</code>（一桌中式菜品的照片）</td></tr>
+          <tr><td>所用 Key / 平台</td><td><code>backend/.env</code> 中已有的 <code>SILICONFLOW_API_KEY</code>（硅基流动），没有新增 Key</td></tr>
+          <tr><td>返回模型</td><td><code>Qwen/Qwen3-VL-32B-Instruct</code></td></tr>
+          <tr><td>结果</td><td>正确识别出宫保鸡丁、清蒸鱼、番茄炒蛋、小笼包、青花瓷碗，并指出桌面与氛围</td></tr>
+        </table>
+        <blockquote>
+          这张图片展示了一桌热气腾腾的中式家常菜，场景为一张深色木质餐桌。<br><br>
+          主体：四道菜肴和两碗汤碗，包括：<br>
+          - 一盘宫保鸡丁（红亮油润，有花生、辣椒）；<br>
+          - 一盘清蒸鱼（整条鱼，配葱丝、姜丝，汤汁清澈）；<br>
+          - 一盘番茄炒蛋（红黄相间，色泽鲜亮）；<br>
+          - 一笼小笼包（置于竹制蒸笼中，热气升腾）；<br>
+          - 两个青花瓷碗（空碗，用于盛汤或米饭）。<br><br>
+          细节：菜肴热气缭绕，灯光温暖，木桌纹理清晰，整体氛围温馨、诱人，充满家常烟火气。右下角有“AI生成”水印。
+        </blockquote>
+        <p class="note">识别出的菜品与图片实际内容一致，说明 base64 图片确实被模型读到了，不是靠文件名猜的。</p>
+
+        <h3>语音识别</h3>
+        <p>页面点击「语音识别」→ 选一段音频 → <code>POST /api/asr</code> → 后端以 form-data 调七牛 <code>/v1/audio/transcriptions</code>，模型 <code>qwen-audio-3.0-asr-flash</code>（Qwen-Audio-3.0-ASR-Flash）→ 返回文字并自动填进输入框。</p>
+
+        <h3>代码逻辑（一次语音识别的完整链路）</h3>
+        <table>
+          <tr><th>步骤</th><th>位置</th><th>做了什么</th></tr>
+          <tr>
+            <td>1</td><td>前端 <code>ztt_recognizeAudio()</code></td>
+            <td>用 <code>FormData</code> 装 <code>audio</code> 字段，<code>POST /api/asr</code>；先显示【语音】文件名，浏览器控制台打印文件名 / 大小 / 类型。</td>
+          </tr>
+          <tr>
+            <td>2</td><td>后端 <code>ztt_audioUpload</code>（multer）</td>
+            <td>内存接收，单个 ≤ 20MB；MIME 或扩展名任意一个命中 mp3 / wav / m4a / webm / ogg / aac / flac 才放行。</td>
+          </tr>
+          <tr>
+            <td>3</td><td><code>POST /api/asr</code></td>
+            <td>把音频包成 <code>Blob</code>，连同 <code>model</code> 一起放进 <code>FormData</code>，带 <code>QINIU_API_KEY</code> 转发到七牛 <code>/audio/transcriptions</code>。</td>
+          </tr>
+          <tr>
+            <td>4</td><td>解析返回</td>
+            <td>兼容 <code>text</code>、<code>data.text</code>、<code>result.text</code> 三种结构，取出转写文字；模型名默认小写，失败再试首字母大写写法。</td>
+          </tr>
+          <tr>
+            <td>5</td><td>回显</td>
+            <td>前端显示「语音转文字：…」，同时把文字写入输入框，可直接接着发送提问。</td>
+          </tr>
+        </table>
+
+        <h3>请求格式</h3>
+        <pre>POST https://api.qnaigc.com/v1/audio/transcriptions
+Authorization: Bearer &lt;七牛 Key，仅后端读取&gt;
+Content-Type: multipart/form-data
+
+file=@ztt_asr2.wav
+model=qwen-audio-3.0-asr-flash</pre>
+        <p class="note">七牛这个接口同样是 OpenAI 兼容协议，只是把 <code>/chat/completions</code> 换成 <code>/audio/transcriptions</code>，返回值也从 choices 变成 <code>{"text": "...", "model": "..."}</code>。</p>
+
+        <h3>实测结果</h3>
+        <table>
+          <tr><th>时间</th><th>输入语音</th><th>输出文字</th><th>返回模型</th></tr>
+          <tr>
+            <td>14:27</td>
+            <td>你好，我想问一下中华美食街的营业时间，还有有什么招牌菜推荐？</td>
+            <td>你好，我想问一下中华美食街的营业时间，还有有什么招牌菜推荐。</td>
+            <td><code>qwen-audio-3.0-asr-flash</code></td>
+          </tr>
+          <tr>
+            <td>14:34</td>
+            <td>请问你们店在哪里？停车方便吗？</td>
+            <td>请问你们店在哪里？停车方便吗。</td>
+            <td><code>qwen-audio-3.0-asr-flash</code></td>
+          </tr>
+        </table>
+        <p class="note">两次测试的语音都是用系统中文语音（Microsoft Huihui）合成 wav 后上传的，识别结果与原文基本一致，标点会按模型习惯微调。</p>
+        <p class="note">图片与语音接口同样会在控制台打印「发送给大模型 / 接收自大模型」两块日志；图片请求体里的 base64 会用 <code>&lt;省略&gt;</code> 代替，避免刷屏。</p>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="no">6</span>验收清单（逐项打勾）</h2>
+      <div class="body">
+        <table>
+          <tr><th>验收项</th><th>状态</th><th>说明</th></tr>
+          <tr><td>Key 只出现在 <code>backend/.env</code>，前端源码 / 文档 / Git 里搜不到</td><td><span class="ok">通过</span></td><td><code>public/</code> 全文搜 <code>sk-</code> 无结果，<code>.env</code> 已在 <code>.gitignore</code></td></tr>
+          <tr><td>终端请求能返回中文回答</td><td><span class="ok">通过</span></td><td>用 <code>curl</code> 打 <code>/api/chat</code>，两个平台都返回中文</td></tr>
+          <tr><td>页面能提问并显示 AI 回答，等待时有「正在思考…」提示</td><td><span class="ok">通过</span></td><td><code>ztt_thinking</code> 三个跳动圆点 + 文案</td></tr>
+          <tr><td>连续追问「我刚才问了什么」，模型能答上来</td><td><span class="ok">通过</span></td><td>实测回答：“你刚才问我：你们几点营业？我的回答是：每天10:00到22:00营业。”</td></tr>
+          <tr><td>换七牛的值后页面照样能用</td><td><span class="ok">通过</span></td><td>下拉切到七牛云，客服人设正常回答</td></tr>
+          <tr><td>Key 改错一位时给出友好提示而不是白屏</td><td><span class="ok">通过</span></td><td>后端把 401/403 翻译成「Key 无效，请检查 .env 里的 Key 是否复制完整」</td></tr>
+          <tr><td>知识库可上传、解析、删除，并构建 2 个知识库文件</td><td><span class="ok">通过</span></td><td>docx + pptx 已入库；TXT / PDF / DOC / DOCX / PPTX 全部实测可解析</td></tr>
+          <tr><td>基于知识库问答，答案来自资料并能标出来源</td><td><span class="ok">通过</span></td><td>问「起送金额」答「30 元，满 99 元免配送费」，依据指向 pptx 第 1 段</td></tr>
+          <tr><td>上传图片返回中文描述</td><td><span class="ok">通过</span></td><td><code>Qwen/Qwen3-VL-32B-Instruct</code> 识别出清蒸鱼、宫保鸡丁、小笼包等</td></tr>
+          <tr><td>上传语音返回文字（七牛 ASR）</td><td><span class="ok">通过</span></td><td><code>qwen-audio-3.0-asr-flash</code> 完整转写中文问句</td></tr>
+          <tr><td>控制台输出发送给大模型 / 接收自大模型的数据</td><td><span class="ok">通过</span></td><td>对话、图片、语音三类接口均有分隔日志块；浏览器控制台同步打印</td></tr>
+        </table>
+        <h3>已知限制</h3>
+        <ul>
+          <li>七牛免费模型 <code>qiniu/conatus-free</code> 有频率限制，连续快速提问会遇到 429，页面提示「请求太频繁（429），被限流了，等几秒再发」，属正常保护提示。</li>
+          <li>本项目有 Node 后端，必须本机 <code>node backend/server.js</code> 运行，不能像纯静态页一样直接双击 HTML 打开。</li>
+          <li>扫描版 PDF（整页都是图片）解析不出文字；老版 PPT 的版式信息会丢失，只保留文字。</li>
+          <li>知识库检索是本地关键词打分，不是向量语义检索，问法和资料用词差太远时可能命中不准。</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer>
+      <span>朱婷婷 · 学号 24002120525 · 《高级网页设计》</span>
+      <span>LLM 应用跟做 · 2026-11-25</span>
+    </footer>
+  </div>
+</body>
+</html>

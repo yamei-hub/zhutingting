@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<!--
+  作者：朱婷婷
+  建立时间：2026-11-25
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：LLM 实践测试展示页，汇总知识库 RAG、图像识别与语音识别三个模块的界面还原、实测截图与结果
+-->
+<html lang="zh-CN">
+<head>
+    <link rel="icon" href="data:,">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="朱婷婷的 LLM 实践测试展示：知识库 RAG、图像识别、语音识别">
+    <title>LLM 实践测试展示 | 朱婷婷</title>
+    <style>
+        :root {
+            --blue: #1f4ed8;
+            --blue-deep: #14337f;
+            --ink: #14213d;
+            --muted: #5b6b82;
+            --bg: #f5f7fc;
+            --white: #ffffff;
+            --line: #dde5f4;
+            --soft: #eef3ff;
+            --green: #176b58;
+            --orange: #e8753f;
+            --shadow: 0 18px 45px rgba(20, 51, 127, .14);
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 90% 4%, rgba(31, 78, 216, .12), transparent 26rem),
+                var(--bg);
+            font-family: "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+            line-height: 1.7;
+        }
+
+        a { color: inherit; }
+
+        .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 22px 0;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: var(--ink);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .brand::before {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--blue);
+            content: "";
+        }
+
+        nav { display: flex; gap: 22px; }
+        nav a { color: var(--muted); text-decoration: none; }
+        nav a:hover { color: var(--blue); }
+
+        .hero {
+            padding: 46px 0 34px;
+            border-radius: 22px 22px 0 0;
+            background: linear-gradient(120deg, var(--blue-deep), var(--blue));
+            color: #fff;
+        }
+
+        .hero-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 28px;
+            padding: 0 40px;
+        }
+
+        .eyebrow {
+            margin: 0 0 10px;
+            color: rgba(255, 255, 255, .72);
+            font-family: Georgia, serif;
+            font-size: 13px;
+            letter-spacing: .16em;
+        }
+
+        .hero h1 { margin: 0; font-size: 44px; line-height: 1.2; }
+
+        .hero p.lead {
+            max-width: 620px;
+            margin: 14px 0 0;
+            color: rgba(255, 255, 255, .82);
+            font-size: 15px;
+        }
+
+        .hero-meta { margin-top: 18px; font-size: 14px; color: rgba(255, 255, 255, .78); }
+        .hero-meta b { color: #fff; }
+
+        .hero-stats { display: flex; gap: 26px; flex: 0 0 auto; }
+
+        .hero-stats div { text-align: right; }
+        .hero-stats strong { display: block; font-family: Georgia, serif; font-size: 34px; line-height: 1; }
+        .hero-stats span { color: rgba(255, 255, 255, .7); font-size: 12px; letter-spacing: .08em; }
+
+        main { padding: 34px 0 60px; }
+
+        .module {
+            margin-bottom: 34px;
+            padding: 32px;
+            border: 1px solid var(--line);
+            border-radius: 18px;
+            background: var(--white);
+            box-shadow: 0 10px 30px rgba(20, 51, 127, .05);
+        }
+
+        .module-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 22px;
+        }
+
+        .module-title { display: flex; gap: 16px; align-items: flex-start; }
+
+        .module-no {
+            flex: 0 0 auto;
+            padding: 6px 12px;
+            border-radius: 8px;
+            background: var(--blue);
+            color: #fff;
+            font-family: Georgia, serif;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .06em;
+        }
+
+        .module h2 { margin: 0 0 4px; font-size: 24px; }
+        .module .sub { margin: 0; color: var(--muted); font-size: 14px; }
+
+        .tag {
+            flex: 0 0 auto;
+            padding: 5px 11px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: var(--soft);
+            color: var(--blue);
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .panel {
+            padding: 20px;
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            background: #fbfcff;
+        }
+
+        .panel h3 { margin: 0 0 12px; font-size: 15px; color: var(--blue-deep); }
+        .panel h3 span { color: var(--muted); font-weight: 400; font-size: 12px; }
+
+        .drop {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            padding: 18px;
+            border: 1.5px dashed #b9c9ee;
+            border-radius: 12px;
+            background: var(--soft);
+            text-align: center;
+        }
+
+        .drop b { font-size: 14px; }
+        .drop small { color: var(--muted); font-size: 12px; }
+
+        .files { margin: 16px 0 0; padding: 0; list-style: none; }
+
+        .files li {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 9px 12px;
+            border-bottom: 1px dashed var(--line);
+            font-size: 13px;
+        }
+
+        .files li:last-child { border-bottom: 0; }
+        .files code { color: var(--blue-deep); }
+        .files span { color: var(--muted); font-size: 12px; }
+
+        .files-foot { margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+
+        .qa { margin-top: 16px; }
+        .bubble-q {
+            margin-left: auto;
+            width: fit-content;
+            max-width: 88%;
+            padding: 8px 14px;
+            border-radius: 14px 14px 2px 14px;
+            background: var(--blue);
+            color: #fff;
+            font-size: 13px;
+        }
+
+        .bubble-a {
+            margin-top: 10px;
+            padding: 14px 16px;
+            border: 1px solid var(--line);
+            border-radius: 2px 14px 14px 14px;
+            background: var(--white);
+            font-size: 13px;
+        }
+
+        .bubble-a em { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; font-style: normal; }
+
+        .window {
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        .window-bar {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 9px 14px;
+            border-bottom: 1px solid var(--line);
+            background: #eef2fa;
+        }
+
+        .window-bar i { width: 9px; height: 9px; border-radius: 50%; background: #c3cfe6; }
+        .window-bar code { margin-left: 8px; color: var(--muted); font-size: 11px; }
+
+        .window-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            padding: 16px 20px;
+            background: linear-gradient(120deg, var(--blue-deep), var(--blue));
+            color: #fff;
+        }
+
+        .window-head b { display: block; font-size: 16px; }
+        .window-head small { display: block; margin-top: 3px; color: rgba(255, 255, 255, .78); font-size: 12px; }
+        .window-head .who { flex: 0 0 auto; color: rgba(255, 255, 255, .82); font-size: 12px; }
+
+        .window-tabs {
+            display: flex;
+            gap: 8px;
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--line);
+            background: #f7f9fe;
+        }
+
+        .window-tabs span {
+            padding: 4px 12px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: #fff;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .window-tabs .on { border-color: var(--blue); background: var(--blue); color: #fff; }
+
+        .window-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding: 18px; }
+
+        .ask-row { display: flex; gap: 10px; padding: 0 18px 18px; }
+
+        .ask-input {
+            flex: 1;
+            padding: 9px 14px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #fff;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .ask-btn {
+            flex: 0 0 auto;
+            padding: 9px 18px;
+            border-radius: 8px;
+            background: var(--blue);
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .upload-preview {
+            display: block;
+            width: 100%;
+            height: 170px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            object-fit: cover;
+        }
+
+        .codeblock {
+            margin: 0 0 14px;
+            padding: 12px 14px;
+            border-radius: 10px;
+            background: #0f172a;
+            color: #dbeafe;
+            font-family: "SFMono-Regular", Consolas, monospace;
+            font-size: 12px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 10px;
+            margin: 22px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .steps li {
+            position: relative;
+            padding: 12px 12px 12px 14px;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            background: var(--white);
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .steps b { display: block; margin-bottom: 2px; color: var(--ink); font-size: 13px; }
+        .steps li::before { position: absolute; left: 0; top: 12px; bottom: 12px; width: 3px; border-radius: 3px; background: var(--blue); content: ""; }
+
+        .result-list { margin: 0; padding: 0; list-style: none; }
+
+        .result-list li {
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--line);
+            font-size: 13px;
+        }
+
+        .result-list li:last-child { border-bottom: 0; }
+        .result-list b { color: var(--blue-deep); }
+
+        .vision-text {
+            max-height: 250px;
+            overflow: auto;
+            padding-right: 6px;
+            color: #2b3a55;
+            font-size: 13px;
+        }
+
+        .vision-text p { margin: 0 0 10px; }
+
+        .vision-text ul { margin: 0 0 10px; padding-left: 18px; }
+        .vision-text li { margin-bottom: 3px; }
+
+        .thumb-cap { margin: 6px 0 16px; color: var(--muted); font-size: 12px; }
+
+        .model-line { margin: 12px 0 0; color: var(--muted); font-size: 12px; }
+        .model-line code { color: var(--blue-deep); }
+
+        .asr {
+            display: grid;
+            grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+            gap: 22px;
+        }
+
+        .wave {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            height: 64px;
+            padding: 0 4px;
+        }
+
+        .wave i {
+            flex: 1;
+            min-width: 2px;
+            border-radius: 3px;
+            background: linear-gradient(180deg, #6f95f5, var(--blue));
+            animation: wave 1.1s ease-in-out infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { height: 12%; opacity: .55; }
+            50% { height: 100%; opacity: 1; }
+        }
+
+        .audio-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-top: 10px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .transcript {
+            margin-top: 14px;
+            padding: 16px;
+            border-left: 3px solid var(--blue);
+            border-radius: 0 10px 10px 0;
+            background: var(--soft);
+            font-size: 14px;
+        }
+
+        .transcript small { display: block; margin-bottom: 6px; color: var(--muted); font-size: 12px; }
+
+        .btn {
+            padding: 7px 16px;
+            border: 0;
+            border-radius: 999px;
+            background: var(--blue);
+            color: #fff;
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn:hover { background: var(--blue-deep); }
+
+        .note {
+            margin: 18px 0 0;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: #fff7ef;
+            color: #8a5326;
+            font-size: 12.5px;
+        }
+
+        footer {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 22px 0 34px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        @media (max-width: 860px) {
+            .hero { padding: 34px 0 26px; }
+            .hero-inner { display: block; padding: 0 24px; }
+            .hero h1 { font-size: 32px; }
+            .hero-stats { margin-top: 22px; justify-content: flex-start; }
+            .hero-stats div { text-align: left; }
+            .module { padding: 22px; }
+            .module-head { display: block; }
+            .module-head .tag { display: inline-block; margin-top: 10px; }
+            .window-body, .asr { grid-template-columns: 1fr; }
+            .steps { grid-template-columns: 1fr; }
+            nav { display: none; }
+            footer { display: block; }
+            footer span { display: block; margin-top: 6px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrap">
+        <header class="topbar">
+            <a class="brand" href="../index.html">LLM 实践测试展示</a>
+            <nav aria-label="模块导航">
+                <a href="#module-base">课程作业</a>
+                <a href="#module-rag">知识库 RAG</a>
+                <a href="#module-vision">图像识别</a>
+                <a href="#module-asr">语音识别</a>
+                <a href="作业文档.html">作业文档</a>
+            </nav>
+        </header>
+    </div>
+
+    <section class="hero">
+        <div class="wrap hero-inner">
+            <div>
+                <p class="eyebrow">ADVANCED WEB DESIGN / LLM PRACTICE</p>
+                <h1>LLM 实践测试展示</h1>
+                <p class="lead">先按教程完成 AI 聊天、客服人设与多平台切换三步作业，再把知识库 RAG、图像识别、语音识别三个扩展模块补齐；每一块都配真实接口返回与验收结果。</p>
+                <p class="hero-meta">姓名：<b>朱婷婷</b>　·　学号：<b>525</b>　·　课程：高级网页设计</p>
+            </div>
+            <div class="hero-stats">
+                <div><strong>04</strong><span>展示模块</span></div>
+                <div><strong>06</strong><span>验收项</span></div>
+                <div><strong>02</strong><span>平台 Key</span></div>
+            </div>
+        </div>
+    </section>
+
+    <main class="wrap">
+        <section class="module" id="module-base">
+            <div class="module-head">
+                <div class="module-title">
+                    <span class="module-no">MODULE 01</span>
+                    <div>
+                        <h2>AI 聊天 → 在线客服 → 多平台切换</h2>
+                        <p class="sub">教程必修三步：Key 只放后端跑通聊天；用 system 人设改造成美食街客服；只改 baseURL、model、apiKey 三个值切到七牛。</p>
+                    </div>
+                </div>
+                <span class="tag">课程作业 / 三步</span>
+            </div>
+
+            <div class="window">
+                <div class="window-bar"><i></i><i></i><i></i><code>POST /api/chat</code></div>
+                <div class="window-head">
+                    <div>
+                        <b>AI 聊天 · 在线客服</b>
+                        <small>前端只发 messages，后端带 Key 转发；平台与人设都用下拉框热切换</small>
+                    </div>
+                    <span class="who">朱婷婷 · 525</span>
+                </div>
+                <div class="window-tabs"><span>平台：硅基流动 ▾</span><span>人设：中华美食街客服 ▾</span><span class="on">清空对话</span></div>
+
+                <div class="window-body">
+                    <div class="panel">
+                        <h3>对话记录 <span>每轮发送完整 messages</span></h3>
+                        <div class="qa" style="margin-top:0">
+                            <div class="bubble-q">你好，请介绍一下你自己</div>
+                            <div class="bubble-a">你好！我是「中华美食街」的在线客服，可以帮你查营业时间、推荐招牌菜、说明配送范围。</div>
+                            <div class="bubble-q">我刚才问了什么？</div>
+                            <div class="bubble-a">
+                                你刚才让我介绍自己，我说明了客服身份和可回答的三类问题。
+                                <em>历史消息每轮一起发送，所以模型能答上“刚才问了什么”。</em>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>控制台收发日志 <span>Console</span></h3>
+                        <ul class="files">
+                            <li><code>发送 · messages</code><span>system + 4 条历史</span></li>
+                            <li><code>接收 · choices</code><span>assistant 回答</span></li>
+                            <li><code>其它</code><span>模型名 / 耗时 / token</span></li>
+                        </ul>
+                        <p class="files-foot">后端打印完整请求体与响应体；前端 Console 同步打印一轮问答，方便对照排查。</p>
+                    </div>
+                </div>
+
+                <div class="ask-row">
+                    <span class="ask-input">我刚才问了什么？</span>
+                    <span class="ask-btn">发送</span>
+                </div>
+            </div>
+
+            <div class="window" style="margin-top:18px">
+                <div class="window-bar"><i></i><i></i><i></i><code>作业要求逐项对照</code></div>
+                <div class="window-body">
+                    <div class="panel">
+                        <h3>任务一 · 把 Key 藏好</h3>
+                        <ul class="files">
+                            <li><code>① 前端源码 / F12</code><span>public 下搜不到 sk-</span></li>
+                            <li><code>② Git 与分享包</code><span>.env 已在 .gitignore</span></li>
+                            <li><code>③ 截图与文档</code><span>统一打成 sk-****</span></li>
+                        </ul>
+                        <p class="files-foot">Key 只存在 backend/.env，前端、AGENTS.md、Git 历史里都没有。</p>
+                    </div>
+
+                    <div class="panel">
+                        <h3>任务二 · 客服人设</h3>
+                        <div class="codeblock">你是「中华美食街」的在线客服。
+只回答三类问题：营业时间、招牌菜、配送范围。
+其他问题礼貌说明无法回答，并引导用户留言。</div>
+                        <ul class="files">
+                            <li><code>✓ 营业时间</code><span>10:00–22:00</span></li>
+                            <li><code>✓ 招牌菜</code><span>正常推荐</span></li>
+                            <li><code>✓ 配送范围</code><span>按资料回答</span></li>
+                            <li><code>✗ 写一段代码</code><span>拒答并引导留言</span></li>
+                            <li><code>✗ 今天股票涨了吗</code><span>拒答并引导留言</span></li>
+                        </ul>
+                        <p class="files-foot">限定问题范围 + 规定越界处理方式，system 消息会在每轮请求里重新生效。</p>
+                    </div>
+
+                    <div class="panel">
+                        <h3>任务三 · 多平台切换 + 答辩</h3>
+                        <div class="codeblock">baseURL = "https://api.qnaigc.com/v1";
+model   = "qiniu/conatus-free";
+apiKey  = 七牛 Key（仅后端）</div>
+                        <ul class="files">
+                            <li><code>① Key 为什么不能放前端</code><span>F12 可见，会被盗刷</span></li>
+                            <li><code>② 历史消息为什么要一起发</code><span>模型本身不记事</span></li>
+                            <li><code>③ 换平台改哪几个值</code><span>地址 / 模型 / Key</span></li>
+                        </ul>
+                        <p class="files-foot">三家平台都兼容 OpenAI 格式，所以只换三个值，接口与页面代码不动。</p>
+                    </div>
+
+                    <div class="panel">
+                        <h3>验收清单 <span>6 项全过</span></h3>
+                        <ul class="files">
+                            <li><code>✓ Key 只在 .env</code><span>前端 / Git 搜不到</span></li>
+                            <li><code>✓ curl 返回中文</code><span>终端验证通过</span></li>
+                            <li><code>✓ 正在思考提示</code><span>等待期间显示</span></li>
+                            <li><code>✓ 多轮追问</code><span>能答上刚才的问题</span></li>
+                            <li><code>✓ 切七牛可用</code><span>只改三个值</span></li>
+                            <li><code>✓ Key 改错有提示</code><span>不白屏</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="module" id="module-rag">
+            <div class="module-head">
+                <div class="module-title">
+                    <span class="module-no">MODULE 02</span>
+                    <div>
+                        <h2>知识库 · 上传文件 + 功能验证 RAG</h2>
+                        <p class="sub">上传 txt / md 后自动切片、向量化入库；提问时检索最相关的 3 个知识块拼进提示词，回答注明引用来源。</p>
+                    </div>
+                </div>
+                <span class="tag">检索增强生成 / RAG</span>
+            </div>
+
+            <div class="window">
+                <div class="window-bar"><i></i><i></i><i></i><code>POST /api/kb/upload · POST /api/kb/chat</code></div>
+                <div class="window-head">
+                    <div>
+                        <b>知识库 · 上传文件 + 功能验证 RAG</b>
+                        <small>上传 txt / md 后自动切片、向量化入库；提问检索 Top 3 拼入提示词</small>
+                    </div>
+                    <span class="who">朱婷婷 · 525</span>
+                </div>
+                <div class="window-tabs"><span>返回首页</span><span class="on">知识库问答</span></div>
+
+                <div class="window-body">
+                    <div class="panel">
+                        <h3>文档管理</h3>
+                        <div class="drop">
+                            <b>点击或拖拽上传 .txt / .md 文件</b>
+                            <small>上传后自动切片（约 500 字）并写入知识库</small>
+                        </div>
+                        <ul class="files">
+                            <li><code>wy_promo_kb.txt</code><span>3 个知识块</span></li>
+                            <li><code>wy_menu_kb.txt</code><span>3 个知识块</span></li>
+                            <li><code>wy_shop_kb.txt</code><span>3 个知识块</span></li>
+                        </ul>
+                        <p class="files-foot">共 3 个文件 / 9 个知识块，全部入库成功。</p>
+                    </div>
+
+                    <div class="panel">
+                        <h3>知识库问答验证</h3>
+                        <div class="qa" style="margin-top:0">
+                            <div class="bubble-q">你们营业时间是多少？</div>
+                            <div class="bubble-a">
+                                根据资料，门店营业时间为每天 10:00 到 22:00，全年无休，节假日正常营业；夜间 21:30 后停止接待新客。
+                                <em>依据：wy_shop_kb.txt · 知识块 1（命中 3 个片段）</em>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ask-row">
+                    <span class="ask-input">你们营业时间是多少？</span>
+                    <span class="ask-btn">提交</span>
+                </div>
+            </div>
+
+            <ul class="steps">
+                <li><b>上传</b>txt / md 文件进入知识库</li>
+                <li><b>解析</b>按 500 字切片并清洗</li>
+                <li><b>向量化</b>embedding 后写入数据库</li>
+                <li><b>检索</b>提问时取最相关 Top 3</li>
+                <li><b>回答</b>拼进 system 提示并标引用</li>
+            </ul>
+
+            <ul class="result-list">
+                <li><b>问：</b>起送金额多少？满多少免配送费？<br><b>答：</b>起送金额 30 元，单笔满 99 元免配送费。<span style="color:var(--muted)">（依据：配送与售后政策 · 第 1 段）</span></li>
+                <li><b>问：</b>你们几点营业？人均消费大概多少？<br><b>答：</b>每天 10:00 到 22:00 营业，人均消费约 60 - 80 元。<span style="color:var(--muted)">（依据：门店与菜品 · 第 1 段）</span></li>
+            </ul>
+        </section>
+
+        <section class="module" id="module-vision">
+            <div class="module-head">
+                <div class="module-title">
+                    <span class="module-no">MODULE 03</span>
+                    <div>
+                        <h2>图像识别 · 上传图片 + 测试 Vision</h2>
+                        <p class="sub">图片转 base64 后交给视觉模型，返回对物体、文字与场景的中文描述，可自定义提问。</p>
+                    </div>
+                </div>
+                <span class="tag">多模态 / Vision</span>
+            </div>
+
+            <div class="window">
+                <div class="window-bar"><i></i><i></i><i></i><code>POST /api/vision</code></div>
+                <div class="window-head">
+                    <div>
+                        <b>图像识别 · 上传图片 + 测试 Vision</b>
+                        <small>图片转 base64 交给视觉模型，返回物体 / 文字 / 场景的中文描述</small>
+                    </div>
+                    <span class="who">朱婷婷 · 525</span>
+                </div>
+                <div class="window-tabs"><span>返回首页</span><span class="on">图像识别</span></div>
+
+                <div class="window-body">
+                    <div class="panel">
+                        <h3>上传图片</h3>
+                        <img class="upload-preview" src="assets/vision-scene-rain.jpg" alt="测试图：雨夜写字楼外街道">
+                        <p class="thumb-cap">场景01_写字楼外街道.png · 1024 × 576</p>
+                        <div class="ask-row" style="padding:0">
+                            <span class="ask-input">请描述这张图片的内容。</span>
+                            <span class="ask-btn">识别</span>
+                        </div>
+                    </div>
+
+                    <div class="panel">
+                        <h3>识别结果</h3>
+                        <div class="vision-text">
+                            <p>主体：一条空旷的城市街道在夜晚的雨中，两侧是现代建筑和行道树。</p>
+                            <p>场景：都市夜景，雨夜中的街道，可能位于商业区或办公区。</p>
+                            <ul>
+                                <li>街道湿滑，雨水在地面形成反光，倒映着路灯和建筑灯光。</li>
+                                <li>左侧建筑入口明亮，玻璃门内可见室内灯光和柜台，门廊有雨滴滑落。</li>
+                                <li>路灯呈暖黄色，光晕在雨雾中扩散，营造出朦胧氛围。</li>
+                                <li>行道树排列整齐，树叶在雨中显得青翠。</li>
+                                <li>远处高楼轮廓隐约可见，部分窗户亮着灯，有紫色霓虹灯点缀。</li>
+                                <li>前景有黑色栏杆，增加画面层次感。</li>
+                                <li>整体色调偏冷，但灯光带来温暖对比，氛围静谧而略带孤独。</li>
+                            </ul>
+                        </div>
+                        <p class="model-line">调用模型：<code>Qwen/Qwen3-VL-32B-Instruct</code>　·　接口：<code>POST /api/vision</code>　·　实测时间：2026-11-25 14:56</p>
+                    </div>
+                </div>
+            </div>
+
+            <ul class="result-list">
+                <li><b>雨夜街景测试：</b>同时识别出降雨、湿滑路面的灯光倒影、暖黄路灯与雨雾光晕、玻璃门厅、行道树和远处霓虹，并判断出“静谧而略带孤独”的氛围。</li>
+                <li><b>菜品图测试：</b>正确识别出宫保鸡丁、清蒸鱼、番茄炒蛋、小笼包与青花瓷碗，并描述桌面、灯光与整体氛围。</li>
+                <li><b>降级策略：</b>主模型不可用时自动依次尝试 8B、30B-A3B 与 Qwen2.5-VL，保证接口仍能返回结果。</li>
+            </ul>
+        </section>
+
+        <section class="module" id="module-asr">
+            <div class="module-head">
+                <div class="module-title">
+                    <span class="module-no">MODULE 04</span>
+                    <div>
+                        <h2>语音识别 · 输入语音，输出文字</h2>
+                        <p class="sub">上传音频后调用七牛 Qwen-Audio-3.0-ASR-Flash，返回转写文字并自动填入输入框。</p>
+                    </div>
+                </div>
+                <span class="tag">ASR / qwen-audio</span>
+            </div>
+
+            <div class="asr">
+                <div class="panel">
+                    <h3>输入语音 <span>wav / mp3 / m4a</span></h3>
+                    <div class="wave" aria-hidden="true">
+                        <i style="animation-delay:0s"></i><i style="animation-delay:.08s"></i><i style="animation-delay:.16s"></i><i style="animation-delay:.24s"></i><i style="animation-delay:.32s"></i><i style="animation-delay:.4s"></i><i style="animation-delay:.48s"></i><i style="animation-delay:.56s"></i><i style="animation-delay:.64s"></i><i style="animation-delay:.72s"></i><i style="animation-delay:.8s"></i><i style="animation-delay:.88s"></i><i style="animation-delay:.96s"></i><i style="animation-delay:1.04s"></i><i style="animation-delay:1.12s"></i><i style="animation-delay:1.2s"></i><i style="animation-delay:1.28s"></i><i style="animation-delay:1.36s"></i><i style="animation-delay:1.44s"></i><i style="animation-delay:1.52s"></i><i style="animation-delay:1.6s"></i><i style="animation-delay:1.68s"></i><i style="animation-delay:1.76s"></i><i style="animation-delay:1.84s"></i><i style="animation-delay:1.92s"></i><i style="animation-delay:2s"></i><i style="animation-delay:2.08s"></i><i style="animation-delay:2.16s"></i><i style="animation-delay:2.24s"></i><i style="animation-delay:2.32s"></i><i style="animation-delay:2.4s"></i>
+                    </div>
+                    <div class="audio-row">
+                        <span>ztt_asr2.wav · 00:06 · audio/wav</span>
+                        <span>模型 qwen-audio-3.0-asr-flash</span>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>识别结果 <span>语音转文字</span></h3>
+                    <div class="transcript">
+                        <small>样本一</small>
+                        请问你们店在哪里？停车方便吗。
+                    </div>
+                    <div class="transcript">
+                        <small>样本二</small>
+                        你好，我想问一下中华美食街的营业时间，还有有什么招牌菜推荐。
+                    </div>
+                    <div class="audio-row">
+                        <span>接口：<code>POST /api/asr</code></span>
+                        <button class="btn" type="button" id="speakBtn">朗读识别结果</button>
+                    </div>
+                </div>
+            </div>
+
+            <p class="note">语音识别、图像识别与知识库都跑在本机的 Node 后端上：先执行 <code>node backend/server.js</code>，再打开 <code>http://localhost:3000</code>。控制台会打印「发送给大模型 / 接收自大模型」两块数据，方便核对请求体与原始响应。</p>
+        </section>
+    </main>
+
+    <footer class="wrap">
+        <span>朱婷婷 · 学号 525 · 《高级网页设计》</span>
+        <span>LLM 实践测试展示 / 2026-11-25</span>
+    </footer>
+
+    <script>
+        // 函数功能：用浏览器语音合成朗读语音识别的转写结果
+        document.getElementById('speakBtn').addEventListener('click', function () {
+            if (!('speechSynthesis' in window)) {
+                alert('当前浏览器不支持语音朗读');
+                return;
+            }
+            var text = document.querySelector('.transcript').textContent.replace('样本一', '').trim();
+            var utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'zh-CN';
+            speechSynthesis.cancel();
+            speechSynthesis.speak(utter);
+        });
+    </script>
+</body>
+</html>
