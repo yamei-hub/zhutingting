@@ -1,0 +1,382 @@
+/* ==========================================================
+   作者：朱婷婷
+   课程：商务网站前端设计
+   文件：ztt_style.css —— 美图秀秀 · 作品广场样式
+   规则：所有 CSS 类名、id 统一以 ztt_ 开头
+   ========================================================== */
+
+/* ---------- 朱婷婷：全局变量与基础重置 ---------- */
+:root {
+  --ztt-pink: #ff5f9e;
+  --ztt-pink-soft: #ffe3ef;
+  --ztt-purple: #8b5cf6;
+  --ztt-purple-soft: #e9e1ff;
+  --ztt-text: #241b2f;
+  --ztt-text-dim: #7b7089;
+  --ztt-bg: #fbf7ff;
+  --ztt-card: #ffffff;
+  --ztt-line: #efe6f7;
+  --ztt-radius: 18px;
+  --ztt-shadow: 0 10px 30px rgba(139, 92, 246, 0.10);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", sans-serif;
+  background:
+    radial-gradient(900px 420px at 8% -8%, #ffe3ef 0%, rgba(255, 227, 239, 0) 60%),
+    radial-gradient(900px 420px at 96% 0%, #e9e1ff 0%, rgba(233, 225, 255, 0) 58%),
+    var(--ztt-bg);
+  color: var(--ztt-text);
+  min-height: 100vh;
+  padding: 28px 22px 60px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- 朱婷婷：页面容器 ---------- */
+.ztt_page {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ---------- 朱婷婷：顶部品牌栏 ---------- */
+.ztt_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 26px;
+}
+
+.ztt_brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ztt_brand__logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  box-shadow: 0 8px 18px rgba(255, 95, 158, 0.28);
+}
+
+.ztt_brand__title {
+  font-size: 22px;
+  letter-spacing: 0.5px;
+}
+
+.ztt_brand__title span {
+  background: linear-gradient(90deg, var(--ztt-pink), var(--ztt-purple));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ztt_brand__desc {
+  font-size: 12px;
+  color: var(--ztt-text-dim);
+  margin-top: 4px;
+}
+
+/* ---------- 朱婷婷：顶部导航 ---------- */
+.ztt_nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ztt_nav__link {
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--ztt-text-dim);
+  text-decoration: none;
+  background: #ffffff;
+  border: 1px solid var(--ztt-line);
+  transition: all 0.2s;
+}
+
+.ztt_nav__link:hover {
+  color: var(--ztt-pink);
+  border-color: var(--ztt-pink);
+}
+
+/* ---------- 朱婷婷：Banner ---------- */
+.ztt_banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  padding: 30px 32px;
+  margin-bottom: 24px;
+  background: linear-gradient(120deg, #ff8fbe 0%, #c98bff 52%, #8b5cf6 100%);
+  color: #ffffff;
+  box-shadow: 0 18px 40px rgba(139, 92, 246, 0.25);
+}
+
+.ztt_banner::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: -70px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.ztt_banner__title {
+  font-size: 26px;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+}
+
+.ztt_banner__desc {
+  font-size: 13px;
+  opacity: 0.92;
+  line-height: 1.8;
+  max-width: 560px;
+}
+
+/* ---------- 朱婷婷：统计卡片 ---------- */
+.ztt_stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.ztt_stat {
+  background: var(--ztt-card);
+  border: 1px solid var(--ztt-line);
+  border-radius: var(--ztt-radius);
+  padding: 18px 20px;
+  box-shadow: var(--ztt-shadow);
+}
+
+.ztt_stat__label {
+  font-size: 13px;
+  color: var(--ztt-text-dim);
+}
+
+.ztt_stat__value {
+  font-size: 26px;
+  font-weight: 700;
+  margin-top: 8px;
+  color: var(--ztt-pink);
+}
+
+.ztt_stat__value--purple {
+  color: var(--ztt-purple);
+}
+
+/* ---------- 朱婷婷：工具栏与分类筛选 ---------- */
+.ztt_toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.ztt_toolbar__title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.ztt_filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ztt_filter {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--ztt-line);
+  background: #ffffff;
+  color: var(--ztt-text-dim);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ztt_filter:hover {
+  color: var(--ztt-pink);
+  border-color: var(--ztt-pink);
+}
+
+.ztt_filter.is-active {
+  background: linear-gradient(90deg, var(--ztt-pink), var(--ztt-purple));
+  border-color: transparent;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+/* ---------- 朱婷婷：作品卡片网格 ---------- */
+.ztt_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  gap: 18px;
+}
+
+.ztt_card {
+  background: var(--ztt-card);
+  border: 1px solid var(--ztt-line);
+  border-radius: var(--ztt-radius);
+  overflow: hidden;
+  box-shadow: var(--ztt-shadow);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.ztt_card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 38px rgba(139, 92, 246, 0.20);
+}
+
+/* 朱婷婷：封面用数据库里的渐变字符串渲染，不依赖任何外部图片 */
+.ztt_card__cover {
+  position: relative;
+  height: 150px;
+  background-size: cover;
+  background-position: center;
+}
+
+.ztt_card__badge {
+  position: absolute;
+  top: 10px;
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  backdrop-filter: blur(4px);
+}
+
+.ztt_card__badge--vip {
+  right: 10px;
+  background: rgba(36, 27, 47, 0.72);
+  color: #ffd76a;
+  font-weight: 700;
+}
+
+.ztt_card__badge--cat {
+  left: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #7b3fb8;
+}
+
+.ztt_card__body {
+  padding: 14px 16px 16px;
+}
+
+.ztt_card__title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ztt_card__author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ztt_card__avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--ztt-line);
+}
+
+.ztt_card__name {
+  font-size: 13px;
+  color: var(--ztt-text);
+}
+
+.ztt_level {
+  font-size: 10px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-left: auto;
+}
+
+.ztt_level--vip {
+  background: var(--ztt-pink-soft);
+  color: #d6337a;
+}
+
+.ztt_level--svip {
+  background: var(--ztt-purple-soft);
+  color: #6d3fd1;
+}
+
+.ztt_level--normal {
+  background: #f3f0f7;
+  color: var(--ztt-text-dim);
+}
+
+.ztt_card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ztt-text-dim);
+  border-top: 1px dashed var(--ztt-line);
+  padding-top: 10px;
+}
+
+.ztt_card__like {
+  color: var(--ztt-pink);
+  font-weight: 700;
+}
+
+/* ---------- 朱婷婷：加载 / 空数据 / 错误提示 ---------- */
+.ztt_tip {
+  text-align: center;
+  color: var(--ztt-text-dim);
+  font-size: 14px;
+  padding: 36px 0 10px;
+}
+
+.ztt_tip--error {
+  color: #d6337a;
+}
+
+.ztt_tip__img {
+  width: 180px;
+  margin: 0 auto 12px;
+}
+
+/* ---------- 朱婷婷：页脚 ---------- */
+.ztt_footer {
+  margin-top: 44px;
+  padding-top: 18px;
+  border-top: 1px solid var(--ztt-line);
+  text-align: center;
+  font-size: 12px;
+  color: var(--ztt-text-dim);
+  line-height: 1.9;
+}
+
+/* ---------- 朱婷婷：小屏适配 ---------- */
+@media (max-width: 640px) {
+  body { padding: 18px 14px 40px; }
+  .ztt_brand__title { font-size: 18px; }
+  .ztt_banner { padding: 22px 20px; }
+  .ztt_banner__title { font-size: 20px; }
+  .ztt_grid { grid-template-columns: 1fr; }
+}

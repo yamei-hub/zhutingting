@@ -2,7 +2,7 @@
 <!--
   作者：朱婷婷
   建立时间：2026-11-04
-  更新时间：2026-11-25
+  更新时间：2026-12-04
   使用大模型：DeepSeek-V4.1-Flash
   功能名称：《高级网页设计》全部成果物汇总目录页，用超链接跳转本目录下所有课堂实践页面
 -->
@@ -398,7 +398,96 @@
             font-size: 13px;
         }
 
+        .doc-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .doc-actions button,
+        .doc-actions a {
+            padding: 8px 14px;
+            border: 1px solid var(--green);
+            border-radius: 999px;
+            background: transparent;
+            color: var(--green);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .doc-actions button { color: #fff; background: var(--green); }
+        .doc-actions button:hover { background: #115344; }
+        .doc-actions a:hover { background: var(--mint); }
+
+        .viewer {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(23, 37, 45, .72);
+        }
+
+        .viewer.open { display: flex; }
+
+        .viewer-panel {
+            display: flex;
+            flex-direction: column;
+            width: min(1000px, 100%);
+            height: min(88vh, 900px);
+            overflow: hidden;
+            border-radius: 16px;
+            background: var(--white);
+            box-shadow: var(--shadow);
+        }
+
+        .viewer-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 18px;
+            border-bottom: 1px solid var(--line);
+            font-size: 14px;
+        }
+
+        .viewer-tools { display: flex; gap: 10px; }
+
+        .viewer-tools a,
+        .viewer-tools button {
+            padding: 6px 14px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            background: var(--paper);
+            color: var(--ink);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .viewer-tools a:hover,
+        .viewer-tools button:hover { border-color: var(--green); color: var(--green); }
+
+        .viewer iframe {
+            flex: 1;
+            width: 100%;
+            border: 0;
+            background: #f2f2f2;
+        }
+
         @media (max-width: 720px) {
+            .viewer { padding: 10px; }
+            .viewer-panel { height: 92vh; }
             .wrap { width: min(100% - 28px, 560px); }
             .topbar { padding: 18px 0; }
             .topbar nav { display: none; }
@@ -526,6 +615,39 @@
                         </div>
                         <div class="card-foot"><span>打开展示页</span><span class="arrow">↗</span></div>
                     </article>
+
+                    <article class="card">
+                        <div class="card-content">
+                            <span class="number">REPORT / LEVEL 1</span>
+                            <h3>四级项目一 · 网页元素设计报告</h3>
+                            <p>《高级网页设计I》网页元素设计项目报告，选题「美图秀秀」，共 51 页：需求分析、页面结构、视觉规范与实现过程。</p>
+                            <div class="doc-actions">
+                                <button type="button" class="doc-btn" data-pdf="./documents/高级网页四级项目一24002120525-朱婷婷.pdf" data-title="四级项目一 · 网页元素设计报告">窗口预览</button>
+                                <a href="./documents/高级网页四级项目一24002120525-朱婷婷.pdf" download>下载 PDF</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-content">
+                            <span class="number">REPORT / LLM</span>
+                            <h3>四级项目三 · LLM 应用设计报告</h3>
+                            <p>《高级网页设计I》LLM 应用设计项目报告，共 6 页：项目需求与实现、关键代码、测试记录与总结。</p>
+                            <div class="doc-actions">
+                                <button type="button" class="doc-btn" data-pdf="./documents/高级网页四级项目三24002120525-朱婷婷.pdf" data-title="四级项目三 · LLM 应用设计报告">窗口预览</button>
+                                <a href="./documents/高级网页四级项目三24002120525-朱婷婷.pdf" download>下载 PDF</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <a class="card" href="./11.27/">
+                        <div class="card-content">
+                            <span class="number">MEITU / SUPABASE</span>
+                            <h3>美图秀秀 · 作品广场</h3>
+                            <p>原生 HTML + CSS + JavaScript 作品广场页面，作品、作者、模板三类数据通过 Supabase REST API 联表获取，含分类筛选与统计条。</p>
+                        </div>
+                        <div class="card-foot"><span>打开页面</span><span class="arrow">↗</span></div>
+                    </a>
                 </div>
             </section>
 
@@ -836,5 +958,61 @@
             <span>全部成果物汇总 / 持续更新中</span>
         </footer>
     </div>
+
+    <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-title">
+        <div class="viewer-panel">
+            <div class="viewer-head">
+                <strong id="viewer-title">文档预览</strong>
+                <div class="viewer-tools">
+                    <a id="viewer-download" href="#" download>下载 PDF</a>
+                    <button type="button" id="viewer-close">关闭 ✕</button>
+                </div>
+            </div>
+            <iframe id="viewer-frame" title="文档预览窗口"></iframe>
+        </div>
+    </div>
+
+    <script>
+        // 函数功能：点击「窗口预览」时把 PDF 地址与标题写入弹窗，并显示文档预览窗口
+        function openViewer(pdfUrl, title) {
+            var viewer = document.getElementById('viewer');
+            var frame = document.getElementById('viewer-frame');
+            var download = document.getElementById('viewer-download');
+            document.getElementById('viewer-title').textContent = title;
+            download.href = pdfUrl;
+            frame.src = pdfUrl;
+            viewer.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // 函数功能：关闭文档预览窗口，清空 iframe 地址以停止加载并恢复页面滚动
+        function closeViewer() {
+            var viewer = document.getElementById('viewer');
+            var frame = document.getElementById('viewer-frame');
+            viewer.classList.remove('open');
+            frame.src = 'about:blank';
+            document.body.style.overflow = '';
+        }
+
+        // 函数功能：给所有「窗口预览」按钮绑定点击事件，按按钮上的 data-pdf 与 data-title 打开预览
+        document.querySelectorAll('.doc-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                openViewer(btn.dataset.pdf, btn.dataset.title);
+            });
+        });
+
+        // 函数功能：点击关闭按钮关闭预览窗口
+        document.getElementById('viewer-close').addEventListener('click', closeViewer);
+
+        // 函数功能：点击遮罩空白处关闭预览窗口
+        document.getElementById('viewer').addEventListener('click', function (event) {
+            if (event.target === this) { closeViewer(); }
+        });
+
+        // 函数功能：按 Esc 键关闭预览窗口
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') { closeViewer(); }
+        });
+    </script>
 </body>
 </html>
