@@ -15,6 +15,24 @@ const ztt_HEADERS = {
   Authorization: 'Bearer ' + ztt_ANON_KEY
 };
 
+/* ---------- 朱婷婷：本地演示数据（云端接口不可用时兜底展示） ---------- */
+const ztt_DEMO_TEMPLATES = [
+  { id: 1, title: '奶油人像', category: '人像美容', is_vip: true, downloads: 12800 },
+  { id: 2, title: '胶片港风', category: '胶片滤镜', is_vip: false, downloads: 9600 },
+  { id: 3, title: '九宫格拼图', category: '拼图', is_vip: false, downloads: 7400 },
+  { id: 4, title: '一键证件照', category: '证件照', is_vip: true, downloads: 15200 },
+  { id: 5, title: '清透水光', category: '人像美容', is_vip: false, downloads: 6800 }
+];
+
+const ztt_DEMO_WORKS = [
+  { title: '春日奶油人像', likes: 1286, status: '已发布', published_at: '2026-11-20', users: { nickname: '小鹿', city: '杭州', member_level: 'VIP' }, templates: { title: '奶油人像', category: '人像美容', is_vip: true, cover_gradient: 'linear-gradient(135deg,#ffd6e6,#d9c7ff)' } },
+  { title: '港风夜景胶片', likes: 968, status: '已发布', published_at: '2026-11-21', users: { nickname: '阿May', city: '广州', member_level: '超级VIP' }, templates: { title: '胶片港风', category: '胶片滤镜', is_vip: false, cover_gradient: 'linear-gradient(135deg,#f7c59f,#5f6caf)' } },
+  { title: '周末九宫格', likes: 742, status: '已发布', published_at: '2026-11-22', users: { nickname: '橙子', city: '成都', member_level: '普通' }, templates: { title: '九宫格拼图', category: '拼图', is_vip: false, cover_gradient: 'linear-gradient(135deg,#c1f0d9,#a8d8ff)' } },
+  { title: '求职证件照', likes: 658, status: '已发布', published_at: '2026-11-23', users: { nickname: '林同学', city: '南京', member_level: 'VIP' }, templates: { title: '一键证件照', category: '证件照', is_vip: true, cover_gradient: 'linear-gradient(135deg,#dbe9ff,#f5f7ff)' } },
+  { title: '水光肌自拍', likes: 531, status: '已发布', published_at: '2026-11-24', users: { nickname: '小满', city: '上海', member_level: '普通' }, templates: { title: '清透水光', category: '人像美容', is_vip: false, cover_gradient: 'linear-gradient(135deg,#ffe3f1,#e3f0ff)' } },
+  { title: '雨天氛围感', likes: 407, status: '草稿', published_at: '', users: { nickname: '十七', city: '武汉', member_level: '超级VIP' }, templates: { title: '胶片港风', category: '胶片滤镜', is_vip: false, cover_gradient: 'linear-gradient(135deg,#cfd9ff,#9fb3c8)' } }
+];
+
 /* ---------- 朱婷婷：全局状态 ---------- */
 let ztt_works = [];              // 作品数据（已联表用户与模板）
 let ztt_templates = [];          // 模板数据
@@ -71,9 +89,17 @@ async function ztt_loadData() {
 
     ztt_updateTime.textContent = '数据更新时间：' + new Date().toLocaleString('zh-CN');
   } catch (ztt_err) {
-    ztt_grid.innerHTML = '';
-    ztt_tip.className = 'ztt_tip ztt_tip--error';
-    ztt_tip.textContent = '加载失败：' + ztt_err.message + '（请检查网络，或项目是否被暂停）';
+    // 朱婷婷：云端接口不可用时改用本地演示数据，保证页面仍可完整展示
+    ztt_works = ztt_DEMO_WORKS;
+    ztt_templates = ztt_DEMO_TEMPLATES;
+
+    ztt_renderStats();
+    ztt_renderFilters();
+    ztt_renderCards();
+
+    ztt_tip.className = 'ztt_tip ztt_tip--demo';
+    ztt_tip.textContent = '云端接口暂不可用，当前展示本地演示数据';
+    ztt_updateTime.textContent = '数据来源：本地演示数据';
   }
 }
 
