@@ -1,0 +1,8 @@
+# ztt-24002120525 朱婷婷 · 美图秀秀三级项目
+node_modules/
+.env
+*.log
+.DS_Store
+Thumbs.db
+backend/uploads/
+.vscode/
