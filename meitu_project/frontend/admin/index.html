@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<!--
+  姓名：朱婷婷 | 学号：24002120525
+  作者：朱婷婷
+  建立时间：2026-12-04
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：后台仪表盘（统计卡片 + ECharts 图表，数据来自统计接口）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="美图秀秀后台管理仪表盘">
+  <title>后台仪表盘 · 美图秀秀</title>
+  <link rel="icon" href="../images/ui/ztt_logo.svg">
+  <link rel="stylesheet" href="../fonts/css/all.min.css">
+  <link rel="stylesheet" href="../css/zhutingting.css">
+</head>
+<body data-page="dashboard">
+<div class="ztt_app ztt_app--admin">
+  <header class="ztt_admin-header">
+    <a class="ztt_logo" href="index.html">
+      <img src="../images/ui/ztt_logo.svg" alt="logo">
+      <span class="ztt_logo-text">美图秀秀 · 管理后台</span>
+    </a>
+    <span class="ztt_admin-header-title">高级网页设计I 三级项目</span>
+    <div class="ztt_admin-header-right">
+      <img src="../images/ui/ztt_avatar.svg" alt="管理员头像">
+      <span id="ztt_adminName">管理员</span>
+      <button class="ztt_btn ztt_btn--soft ztt_btn--sm" type="button" id="ztt_adminLogout">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>退出
+      </button>
+    </div>
+  </header>
+
+  <div class="ztt_admin-layout">
+    <nav class="ztt_admin-tabs">
+      <a data-nav="dashboard" href="index.html"><i class="fa-solid fa-gauge-high"></i>仪表盘</a>
+      <a data-nav="works" href="works.html"><i class="fa-solid fa-images"></i>作品管理</a>
+      <a data-nav="categories" href="categories.html"><i class="fa-solid fa-layer-group"></i>分类管理</a>
+      <a data-nav="users" href="users.html"><i class="fa-solid fa-users"></i>用户管理</a>
+      <a href="../index.html"><i class="fa-solid fa-house"></i>返回前台</a>
+    </nav>
+
+    <main>
+      <section class="ztt_stat-grid">
+        <div class="ztt_stat-card"><span>作品总数</span><strong id="ztt_statWorks">-</strong></div>
+        <div class="ztt_stat-card"><span>总浏览量</span><strong id="ztt_statViews">-</strong></div>
+        <div class="ztt_stat-card"><span>总点赞数</span><strong id="ztt_statLikes">-</strong></div>
+        <div class="ztt_stat-card"><span>注册用户</span><strong id="ztt_statUsers">-</strong></div>
+      </section>
+
+      <section class="ztt_chart-grid">
+        <div class="ztt_chart-box">
+          <h3>各分类作品浏览量</h3>
+          <div class="ztt_chart" id="ztt_barChart"></div>
+        </div>
+        <div class="ztt_chart-box">
+          <h3>分类作品占比</h3>
+          <div class="ztt_chart" id="ztt_pieChart"></div>
+        </div>
+      </section>
+
+      <section class="ztt_chart-box">
+        <div class="ztt_panel-head">
+          <h2>后台快捷操作</h2>
+          <span class="ztt_badge" id="ztt_statCategories">- 个分类</span>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="ztt_btn ztt_btn--sm" href="works.html"><i class="fa-solid fa-plus"></i>管理作品</a>
+          <a class="ztt_btn ztt_btn--sm ztt_btn--ghost" href="categories.html"><i class="fa-solid fa-layer-group"></i>管理分类</a>
+          <a class="ztt_btn ztt_btn--sm ztt_btn--ghost" href="users.html"><i class="fa-solid fa-users"></i>管理用户</a>
+          <a class="ztt_btn ztt_btn--sm ztt_btn--soft" href="../index.html"><i class="fa-solid fa-arrow-up-right-from-square"></i>查看前台</a>
+        </div>
+        <p class="ztt_ai-tip" style="margin-top:14px;margin-bottom:0">
+          数据来源：<code>GET /api/admin/stat/overview</code>，图表使用本地 ECharts 绘制，刷新页面即重新统计。
+        </p>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="../js/vendor/echarts.min.js"></script>
+<script src="../js/ztt_common.js"></script>
+<script src="ztt_admin_common.js"></script>
+<script src="ztt_admin_dashboard.js"></script>
+</body>
+</html>

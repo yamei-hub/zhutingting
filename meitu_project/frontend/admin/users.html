@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<!--
+  姓名：朱婷婷 | 学号：24002120525
+  作者：朱婷婷
+  建立时间：2026-12-04
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：后台用户管理（列表、搜索、分页、新增、编辑、删除）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="美图秀秀后台用户管理">
+  <title>用户管理 · 美图秀秀后台</title>
+  <link rel="icon" href="../images/ui/ztt_logo.svg">
+  <link rel="stylesheet" href="../fonts/css/all.min.css">
+  <link rel="stylesheet" href="../css/zhutingting.css">
+</head>
+<body data-page="users">
+<div class="ztt_app ztt_app--admin">
+  <header class="ztt_admin-header">
+    <a class="ztt_logo" href="index.html">
+      <img src="../images/ui/ztt_logo.svg" alt="logo">
+      <span class="ztt_logo-text">美图秀秀 · 管理后台</span>
+    </a>
+    <span class="ztt_admin-header-title">高级网页设计I 三级项目</span>
+    <div class="ztt_admin-header-right">
+      <img src="../images/ui/ztt_avatar.svg" alt="管理员头像">
+      <span id="ztt_adminName">管理员</span>
+      <button class="ztt_btn ztt_btn--soft ztt_btn--sm" type="button" id="ztt_adminLogout">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>退出
+      </button>
+    </div>
+  </header>
+
+  <div class="ztt_admin-layout">
+    <nav class="ztt_admin-tabs">
+      <a data-nav="dashboard" href="index.html"><i class="fa-solid fa-gauge-high"></i>仪表盘</a>
+      <a data-nav="works" href="works.html"><i class="fa-solid fa-images"></i>作品管理</a>
+      <a data-nav="categories" href="categories.html"><i class="fa-solid fa-layer-group"></i>分类管理</a>
+      <a data-nav="users" href="users.html"><i class="fa-solid fa-users"></i>用户管理</a>
+      <a href="../index.html"><i class="fa-solid fa-house"></i>返回前台</a>
+    </nav>
+
+    <main>
+      <section class="ztt_chart-box">
+        <div class="ztt_panel-head">
+          <h2>用户管理</h2>
+          <div class="ztt_toolbar">
+            <input class="ztt_input" type="search" id="ztt_userSearch" placeholder="搜索用户名 / 昵称">
+            <button class="ztt_btn ztt_btn--sm" type="button" id="ztt_userSearchBtn">
+              <i class="fa-solid fa-magnifying-glass"></i>搜索
+            </button>
+            <button class="ztt_btn ztt_btn--sm" type="button" id="ztt_userAddBtn">
+              <i class="fa-solid fa-user-plus"></i>新增用户
+            </button>
+          </div>
+        </div>
+        <div class="ztt_table-wrap">
+          <table class="ztt_table">
+            <thead>
+              <tr><th>ID</th><th>用户名</th><th>昵称</th><th>手机号</th><th>邮箱</th><th>角色</th><th>状态</th><th>注册时间</th><th>操作</th></tr>
+            </thead>
+            <tbody id="ztt_userTbody">
+              <tr><td colspan="9" class="ztt_text-center ztt_muted">加载中…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="ztt_pager" id="ztt_userPager"></div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<section class="ztt_modal-mask" id="ztt_userModal">
+  <div class="ztt_modal" style="max-width:520px">
+    <h3 id="ztt_userModalTitle">新增用户</h3>
+    <form id="ztt_userForm">
+      <input type="hidden" id="ztt_userId">
+      <div class="ztt_form-grid">
+        <div class="ztt_field">
+          <label for="ztt_userUsername">用户名</label>
+          <input class="ztt_input" type="text" id="ztt_userUsername" maxlength="20" required>
+        </div>
+        <div class="ztt_field">
+          <label for="ztt_userNickname">昵称</label>
+          <input class="ztt_input" type="text" id="ztt_userNickname" maxlength="20" required>
+        </div>
+        <div class="ztt_field">
+          <label for="ztt_userPhone">手机号</label>
+          <input class="ztt_input" type="tel" id="ztt_userPhone" maxlength="11">
+        </div>
+        <div class="ztt_field">
+          <label for="ztt_userEmail">邮箱</label>
+          <input class="ztt_input" type="email" id="ztt_userEmail" maxlength="100">
+        </div>
+        <div class="ztt_field">
+          <label for="ztt_userRole">角色</label>
+          <select class="ztt_select" id="ztt_userRole">
+            <option value="user">普通用户</option>
+            <option value="admin">管理员</option>
+          </select>
+        </div>
+        <div class="ztt_field">
+          <label for="ztt_userStatus">状态</label>
+          <select class="ztt_select" id="ztt_userStatus">
+            <option value="1">正常</option>
+            <option value="0">禁用</option>
+          </select>
+        </div>
+        <div class="ztt_field ztt_field--full">
+          <label for="ztt_userPassword">密码（编辑时留空表示不修改）</label>
+          <input class="ztt_input" type="password" id="ztt_userPassword" placeholder="新增时至少 6 位" autocomplete="new-password">
+        </div>
+      </div>
+      <div class="ztt_modal-actions">
+        <button class="ztt_btn ztt_btn--soft ztt_btn--sm" type="button" data-close-modal="ztt_userModal">取消</button>
+        <button class="ztt_btn ztt_btn--sm" type="submit" id="ztt_userSaveBtn">保存</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script src="../js/ztt_common.js"></script>
+<script src="ztt_admin_common.js"></script>
+<script src="ztt_admin_users.js"></script>
+</body>
+</html>

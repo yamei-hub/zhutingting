@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<!--
+  姓名：朱婷婷 | 学号：24002120525
+  作者：朱婷婷
+  建立时间：2026-12-04
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：后台分类管理（列表、新增、编辑、删除、作品数量统计）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="美图秀秀后台分类管理">
+  <title>分类管理 · 美图秀秀后台</title>
+  <link rel="icon" href="../images/ui/ztt_logo.svg">
+  <link rel="stylesheet" href="../fonts/css/all.min.css">
+  <link rel="stylesheet" href="../css/zhutingting.css">
+</head>
+<body data-page="categories">
+<div class="ztt_app ztt_app--admin">
+  <header class="ztt_admin-header">
+    <a class="ztt_logo" href="index.html">
+      <img src="../images/ui/ztt_logo.svg" alt="logo">
+      <span class="ztt_logo-text">美图秀秀 · 管理后台</span>
+    </a>
+    <span class="ztt_admin-header-title">高级网页设计I 三级项目</span>
+    <div class="ztt_admin-header-right">
+      <img src="../images/ui/ztt_avatar.svg" alt="管理员头像">
+      <span id="ztt_adminName">管理员</span>
+      <button class="ztt_btn ztt_btn--soft ztt_btn--sm" type="button" id="ztt_adminLogout">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i>退出
+      </button>
+    </div>
+  </header>
+
+  <div class="ztt_admin-layout">
+    <nav class="ztt_admin-tabs">
+      <a data-nav="dashboard" href="index.html"><i class="fa-solid fa-gauge-high"></i>仪表盘</a>
+      <a data-nav="works" href="works.html"><i class="fa-solid fa-images"></i>作品管理</a>
+      <a data-nav="categories" href="categories.html"><i class="fa-solid fa-layer-group"></i>分类管理</a>
+      <a data-nav="users" href="users.html"><i class="fa-solid fa-users"></i>用户管理</a>
+      <a href="../index.html"><i class="fa-solid fa-house"></i>返回前台</a>
+    </nav>
+
+    <main>
+      <section class="ztt_chart-box">
+        <div class="ztt_panel-head">
+          <h2>分类管理</h2>
+          <div class="ztt_toolbar">
+            <span class="ztt_badge" id="ztt_categoryCount">0 个分类</span>
+            <button class="ztt_btn ztt_btn--sm" type="button" id="ztt_categoryAddBtn">
+              <i class="fa-solid fa-plus"></i>新增分类
+            </button>
+          </div>
+        </div>
+        <div class="ztt_table-wrap">
+          <table class="ztt_table">
+            <thead>
+              <tr><th>ID</th><th>图标</th><th>分类名称</th><th>排序值</th><th>作品数</th><th>状态</th><th>创建时间</th><th>操作</th></tr>
+            </thead>
+            <tbody id="ztt_categoryTbody">
+              <tr><td colspan="8" class="ztt_text-center ztt_muted">加载中…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<section class="ztt_modal-mask" id="ztt_categoryModal">
+  <div class="ztt_modal" style="max-width:460px">
+    <h3 id="ztt_categoryModalTitle">新增分类</h3>
+    <form id="ztt_categoryForm">
+      <input type="hidden" id="ztt_categoryId">
+      <div class="ztt_field">
+        <label for="ztt_categoryName">分类名称</label>
+        <input class="ztt_input" type="text" id="ztt_categoryName" maxlength="50" required>
+      </div>
+      <div class="ztt_field">
+        <label for="ztt_categoryIcon">图标类名（Font Awesome）</label>
+        <input class="ztt_input" type="text" id="ztt_categoryIcon" placeholder="fa-solid fa-wand-magic-sparkles" required>
+      </div>
+      <div class="ztt_field">
+        <label for="ztt_categorySort">排序值（越小越靠前）</label>
+        <input class="ztt_input" type="number" id="ztt_categorySort" value="100" min="1" max="9999" required>
+      </div>
+      <div class="ztt_field">
+        <label for="ztt_categoryStatus">状态</label>
+        <select class="ztt_select" id="ztt_categoryStatus">
+          <option value="1">启用</option>
+          <option value="0">停用</option>
+        </select>
+      </div>
+      <div class="ztt_modal-actions">
+        <button class="ztt_btn ztt_btn--soft ztt_btn--sm" type="button" data-close-modal="ztt_categoryModal">取消</button>
+        <button class="ztt_btn ztt_btn--sm" type="submit" id="ztt_categorySaveBtn">保存</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script src="../js/ztt_common.js"></script>
+<script src="ztt_admin_common.js"></script>
+<script src="ztt_admin_categories.js"></script>
+</body>
+</html>
