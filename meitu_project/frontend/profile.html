@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<!--
+  姓名：朱婷婷 | 学号：24002120525
+  作者：朱婷婷
+  建立时间：2026-12-04
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：个人中心（登录态校验、资料展示与修改、本地收藏、退出登录）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="美图秀秀个人中心：我的资料、我的收藏、账号设置">
+  <title>个人中心 · 美图秀秀</title>
+  <link rel="icon" href="images/ui/ztt_logo.svg">
+  <link rel="stylesheet" href="fonts/css/all.min.css">
+  <link rel="stylesheet" href="css/zhutingting.css">
+</head>
+<body data-page="profile">
+<div class="ztt_app">
+  <header class="ztt_header ztt_header--sub">
+    <a class="ztt_icon-btn" href="index.html" aria-label="返回首页">
+      <i class="fa-solid fa-chevron-left"></i>
+    </a>
+    <span class="ztt_header-title">个人中心</span>
+    <a class="ztt_icon-btn" href="about.html" aria-label="关于">
+      <i class="fa-regular fa-circle-question"></i>
+    </a>
+  </header>
+
+  <main>
+    <section class="ztt_profile-head">
+      <div class="ztt_profile-user">
+        <img src="images/ui/ztt_avatar.svg" alt="用户头像" id="ztt_profileAvatar">
+        <div>
+          <div class="ztt_profile-name">
+            <span id="ztt_profileName">加载中…</span>
+            <span class="ztt_profile-role" id="ztt_profileRole">用户</span>
+          </div>
+          <p class="ztt_profile-sub" id="ztt_profileSub">@--</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ztt_profile-stats">
+      <div><strong id="ztt_favCount">0</strong><span>我的收藏</span></div>
+      <div><strong id="ztt_joinDays">0</strong><span>加入天数</span></div>
+      <div><strong id="ztt_roleText">普通用户</strong><span>账号身份</span></div>
+    </div>
+
+    <section class="ztt_menu">
+      <a class="ztt_menu-item" href="#ztt_favSection">
+        <i class="fa-solid fa-heart"></i><span>我的收藏</span><i class="fa-solid fa-chevron-right ztt_arrow"></i>
+      </a>
+      <a class="ztt_menu-item" href="editor.html">
+        <i class="fa-solid fa-wand-magic-sparkles"></i><span>在线修图</span><i class="fa-solid fa-chevron-right ztt_arrow"></i>
+      </a>
+      <a class="ztt_menu-item" href="admin/index.html" id="ztt_adminEntry" style="display:none">
+        <i class="fa-solid fa-gauge-high"></i><span>后台管理</span><i class="fa-solid fa-chevron-right ztt_arrow"></i>
+      </a>
+      <button class="ztt_menu-item" type="button" id="ztt_editBtn">
+        <i class="fa-solid fa-user-pen"></i><span>编辑资料</span><i class="fa-solid fa-chevron-right ztt_arrow"></i>
+      </button>
+      <a class="ztt_menu-item" href="about.html">
+        <i class="fa-solid fa-circle-info"></i><span>关于本站</span><i class="fa-solid fa-chevron-right ztt_arrow"></i>
+      </a>
+      <button class="ztt_menu-item ztt_menu-item--danger" type="button" id="ztt_logoutBtn">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i><span>退出登录</span><i class="fa-solid fa-chevron-right ztt_arrow"></i>
+      </button>
+    </section>
+
+    <section class="ztt_panel ztt_hidden" id="ztt_editPanel">
+      <h2 class="ztt_panel-title"><i class="fa-solid fa-user-pen"></i>编辑资料</h2>
+      <form id="ztt_profileForm">
+        <div class="ztt_field">
+          <label for="ztt_editNickname">昵称</label>
+          <input class="ztt_input" type="text" id="ztt_editNickname" maxlength="20">
+        </div>
+        <div class="ztt_field">
+          <label for="ztt_editPhone">手机号</label>
+          <input class="ztt_input" type="tel" id="ztt_editPhone" maxlength="11">
+        </div>
+        <div class="ztt_field">
+          <label for="ztt_editEmail">邮箱</label>
+          <input class="ztt_input" type="email" id="ztt_editEmail" maxlength="100">
+        </div>
+        <div style="display:flex;gap:10px">
+          <button class="ztt_btn ztt_btn--block" type="submit" id="ztt_saveBtn">保存修改</button>
+          <button class="ztt_btn ztt_btn--soft" type="button" id="ztt_cancelBtn">取消</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="ztt_section" id="ztt_favSection">
+      <div class="ztt_section-head">
+        <h2 class="ztt_section-title">我的收藏</h2>
+        <span class="ztt_more" id="ztt_favTip">本地保存</span>
+      </div>
+      <div class="ztt_grid" id="ztt_favGrid"></div>
+    </section>
+
+    <footer class="ztt_footer">
+      <p>美图秀秀 · 高级网页设计I 三级项目</p>
+      <p>朱婷婷 24002120525</p>
+    </footer>
+  </main>
+
+  <nav class="ztt_bottom-nav">
+    <a class="ztt_nav-item" data-nav="home" href="index.html"><i class="fa-solid fa-house"></i><span>首页</span></a>
+    <a class="ztt_nav-item" data-nav="list" href="list.html"><i class="fa-solid fa-images"></i><span>模板</span></a>
+    <a class="ztt_nav-item" data-nav="editor" href="editor.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>修图</span></a>
+    <a class="ztt_nav-item active" data-nav="profile" href="profile.html"><i class="fa-solid fa-user"></i><span>我的</span></a>
+  </nav>
+</div>
+
+<script src="js/ztt_common.js"></script>
+<script src="js/ztt_profile.js"></script>
+</body>
+</html>

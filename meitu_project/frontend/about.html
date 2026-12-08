@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!--
+  姓名：朱婷婷 | 学号：24002120525
+  作者：朱婷婷
+  建立时间：2026-12-04
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：关于页（项目介绍、技术说明、FAQ 手风琴、联系方式）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="关于美图秀秀三级项目：项目介绍、技术栈与常见问题">
+  <title>关于本站 · 美图秀秀</title>
+  <link rel="icon" href="images/ui/ztt_logo.svg">
+  <link rel="stylesheet" href="fonts/css/all.min.css">
+  <link rel="stylesheet" href="css/zhutingting.css">
+</head>
+<body data-page="about">
+<div class="ztt_app ztt_app--plain">
+  <header class="ztt_header ztt_header--sub">
+    <a class="ztt_icon-btn" href="index.html" aria-label="返回首页">
+      <i class="fa-solid fa-chevron-left"></i>
+    </a>
+    <span class="ztt_header-title">关于本站</span>
+    <span style="width:38px"></span>
+  </header>
+
+  <main>
+    <section class="ztt_about-hero">
+      <h1>关于美图秀秀</h1>
+      <p>一个移动端图片美化社区 · 高级网页设计I 三级项目 · 朱婷婷 24002120525</p>
+    </section>
+
+    <section class="ztt_section" style="margin:0 16px">
+      <div class="ztt_panel">
+        <h2 class="ztt_panel-title"><i class="fa-solid fa-circle-info"></i>项目介绍</h2>
+        <div class="ztt_content">
+          <p>本站以“美图秀秀”App 为模仿对象，完成移动端图片美化社区的完整前后端实现：浏览模板作品、查看修图思路、搜索与收藏、在线 Canvas 修图，以及后台作品 / 分类 / 用户管理与数据看板。</p>
+          <p>前端使用原生 HTML5、CSS3 与 ES6+，后端使用 Node.js + Express + MySQL，所有图片、图标与图表库均本地化，无任何 CDN 依赖。</p>
+        </div>
+      </div>
+
+      <div class="ztt_panel">
+        <h2 class="ztt_panel-title"><i class="fa-solid fa-layer-group"></i>技术架构</h2>
+        <div class="ztt_tag-list">
+          <span class="ztt_tag">HTML5</span>
+          <span class="ztt_tag">CSS3 Flex/Grid</span>
+          <span class="ztt_tag">原生 JavaScript</span>
+          <span class="ztt_tag">Canvas 滤镜</span>
+          <span class="ztt_tag">Node.js + Express</span>
+          <span class="ztt_tag">MySQL</span>
+          <span class="ztt_tag">scrypt 密码加密</span>
+          <span class="ztt_tag">JWT 鉴权</span>
+          <span class="ztt_tag">ECharts</span>
+          <span class="ztt_tag">AI 修图建议</span>
+        </div>
+      </div>
+
+      <div class="ztt_panel">
+        <h2 class="ztt_panel-title"><i class="fa-solid fa-list-check"></i>功能清单</h2>
+        <div class="ztt_content">
+          <p>① 首页：Canvas 粒子、轮播图、快捷入口、热门模板与最新作品。</p>
+          <p>② 列表页：分类 tab 筛选、关键词搜索、分页。</p>
+          <p>③ 详情页：URL 传参、修图思路、收藏、AI 建议、相关推荐。</p>
+          <p>④ 登录/注册：正则校验、密码强度、scrypt 加密、token 登录态。</p>
+          <p>⑤ 个人中心：资料修改、本地收藏、后台入口、退出登录。</p>
+          <p>⑥ 在线修图：Canvas 实时滤镜、预设、下载。</p>
+          <p>⑦ 后台：三实体 CRUD、搜索分页、ECharts 数据看板。</p>
+        </div>
+      </div>
+
+      <div class="ztt_panel">
+        <h2 class="ztt_panel-title"><i class="fa-regular fa-circle-question"></i>常见问题</h2>
+        <div class="ztt_accordion">
+          <div class="ztt_acc-item">
+            <button class="ztt_acc-head" type="button">如何收藏喜欢的作品？<i class="fa-solid fa-plus"></i></button>
+            <div class="ztt_acc-body"><p>进入任意作品详情页，点击底部左侧爱心按钮即可收藏；收藏保存在浏览器本地，登录同一浏览器时可以随时在个人中心查看。</p></div>
+          </div>
+          <div class="ztt_acc-item">
+            <button class="ztt_acc-head" type="button">在线修图支持哪些图片格式？<i class="fa-solid fa-plus"></i></button>
+            <div class="ztt_acc-body"><p>支持 JPG、PNG、WEBP 等常见图片格式，单张不超过 8MB。建议使用 2000px 以内的图片，移动端处理更流畅。</p></div>
+          </div>
+          <div class="ztt_acc-item">
+            <button class="ztt_acc-head" type="button">AI 修图建议是怎么生成的？<i class="fa-solid fa-plus"></i></button>
+            <div class="ztt_acc-body"><p>前端把作品标题、分类与风格提交到后端，由后端代理调用大模型生成建议；未配置大模型 Key 时，会自动使用本地规则库，保证功能可演示。</p></div>
+          </div>
+          <div class="ztt_acc-item">
+            <button class="ztt_acc-head" type="button">后台管理入口在哪里？<i class="fa-solid fa-plus"></i></button>
+            <div class="ztt_acc-body"><p>使用管理员账号登录后会自动进入后台，也可以在个人中心点击“后台管理”。管理员账号见登录页演示提示。</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ztt_panel">
+        <h2 class="ztt_panel-title"><i class="fa-regular fa-envelope"></i>联系方式</h2>
+        <div class="ztt_content">
+          <p>作者：朱婷婷（学号 24002120525）</p>
+          <p>邮箱：24002120525@stu.neusoft.edu.cn</p>
+          <p>课程：高级网页设计I · 三级项目</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="ztt_footer">
+      <p>美图秀秀 · 高级网页设计I 三级项目</p>
+      <p>朱婷婷 24002120525</p>
+    </footer>
+  </main>
+</div>
+
+<script src="js/ztt_common.js"></script>
+<script src="js/ztt_about.js"></script>
+</body>
+</html>

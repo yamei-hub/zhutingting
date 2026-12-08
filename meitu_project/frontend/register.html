@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!--
+  姓名：朱婷婷 | 学号：24002120525
+  作者：朱婷婷
+  建立时间：2026-12-04
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：注册页（正则校验、密码强度、确认密码、注册入库）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="注册美图秀秀账号，开始你的修图之旅">
+  <title>注册 · 美图秀秀</title>
+  <link rel="icon" href="images/ui/ztt_logo.svg">
+  <link rel="stylesheet" href="fonts/css/all.min.css">
+  <link rel="stylesheet" href="css/zhutingting.css">
+</head>
+<body data-page="register">
+<div class="ztt_app ztt_app--plain">
+  <header class="ztt_header ztt_header--sub">
+    <a class="ztt_icon-btn" href="login.html" aria-label="返回登录">
+      <i class="fa-solid fa-chevron-left"></i>
+    </a>
+    <span class="ztt_header-title">注册</span>
+    <span style="width:38px"></span>
+  </header>
+
+  <main>
+    <div class="ztt_form-head">
+      <h1>创建账号</h1>
+      <p>加入美图秀秀，收藏喜欢的模板与修图教程</p>
+    </div>
+
+    <form class="ztt_form" id="ztt_registerForm" novalidate>
+      <div class="ztt_field" id="ztt_fieldRegUsername">
+        <label for="ztt_regUsername">用户名</label>
+        <input class="ztt_input" type="text" id="ztt_regUsername" placeholder="字母开头，4-20 位字母/数字/下划线" autocomplete="username">
+        <p class="ztt_error">用户名需以字母开头，4-20 位字母、数字或下划线</p>
+      </div>
+
+      <div class="ztt_field" id="ztt_fieldNickname">
+        <label for="ztt_regNickname">昵称</label>
+        <input class="ztt_input" type="text" id="ztt_regNickname" placeholder="给自己取个好听的名字" autocomplete="nickname">
+        <p class="ztt_error">昵称长度需为 1-20 个字符</p>
+      </div>
+
+      <div class="ztt_field" id="ztt_fieldPhone">
+        <label for="ztt_regPhone">手机号（选填）</label>
+        <input class="ztt_input" type="tel" id="ztt_regPhone" placeholder="用于找回账号，可不填" autocomplete="tel">
+        <p class="ztt_error">手机号格式不正确</p>
+      </div>
+
+      <div class="ztt_field" id="ztt_fieldRegPassword">
+        <label for="ztt_regPassword">密码</label>
+        <div class="ztt_input-wrap">
+          <input class="ztt_input" type="password" id="ztt_regPassword" placeholder="6-20 位，建议字母 + 数字组合" autocomplete="new-password">
+          <button class="ztt_eye" type="button" id="ztt_regEyeBtn" aria-label="显示密码">
+            <i class="fa-regular fa-eye"></i>
+          </button>
+        </div>
+        <div class="ztt_strength" id="ztt_strength">
+          <span></span><span></span><span></span>
+        </div>
+        <p class="ztt_error">密码长度需为 6-20 位</p>
+      </div>
+
+      <div class="ztt_field" id="ztt_fieldConfirm">
+        <label for="ztt_regConfirm">确认密码</label>
+        <input class="ztt_input" type="password" id="ztt_regConfirm" placeholder="请再次输入密码" autocomplete="new-password">
+        <p class="ztt_error">两次输入的密码不一致</p>
+      </div>
+
+      <button class="ztt_btn ztt_btn--block" type="submit" id="ztt_registerBtn">
+        <i class="fa-solid fa-user-plus"></i>注 册
+      </button>
+
+      <p class="ztt_form-tip">已有账号？<a href="login.html">返回登录</a></p>
+    </form>
+
+    <footer class="ztt_footer">
+      <p>美图秀秀 · 高级网页设计I 三级项目</p>
+      <p>朱婷婷 24002120525</p>
+    </footer>
+  </main>
+</div>
+
+<script src="js/ztt_common.js"></script>
+<script src="js/ztt_register.js"></script>
+</body>
+</html>

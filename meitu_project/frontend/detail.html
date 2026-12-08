@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!--
+  姓名：朱婷婷 | 学号：24002120525
+  作者：朱婷婷
+  建立时间：2026-12-04
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：作品详情页（URL 传参、修图思路、收藏、AI 修图建议、相关推荐）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="美图秀秀作品详情：修图参数、思路拆解与 AI 修图建议">
+  <title>作品详情 · 美图秀秀</title>
+  <link rel="icon" href="images/ui/ztt_logo.svg">
+  <link rel="stylesheet" href="fonts/css/all.min.css">
+  <link rel="stylesheet" href="css/zhutingting.css">
+</head>
+<body data-page="detail">
+<div class="ztt_app ztt_app--detail" style="padding-bottom:96px">
+  <header class="ztt_header ztt_header--sub">
+    <a class="ztt_icon-btn" href="list.html" aria-label="返回列表">
+      <i class="fa-solid fa-chevron-left"></i>
+    </a>
+    <span class="ztt_header-title">作品详情</span>
+    <a class="ztt_icon-btn" href="search.html" aria-label="搜索">
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </a>
+  </header>
+
+  <main id="ztt_detailMain">
+    <div class="ztt_detail-cover" id="ztt_detailCover">
+      <div class="ztt_skeleton" style="height:100%"></div>
+    </div>
+    <div class="ztt_detail-body">
+      <h1 class="ztt_detail-title" id="ztt_detailTitle">加载中…</h1>
+      <div class="ztt_detail-author">
+        <img src="images/ui/ztt_avatar.svg" alt="作者头像">
+        <span id="ztt_detailAuthor">--</span>
+        <span>·</span>
+        <span id="ztt_detailDate">--</span>
+      </div>
+      <div class="ztt_detail-stats">
+        <div class="ztt_stat-pill"><strong id="ztt_statLikes">0</strong><span>点赞</span></div>
+        <div class="ztt_stat-pill"><strong id="ztt_statViews">0</strong><span>浏览</span></div>
+        <div class="ztt_stat-pill"><strong id="ztt_statCategory">--</strong><span>分类</span></div>
+      </div>
+      <p class="ztt_detail-desc" id="ztt_detailDesc">正在加载作品简介…</p>
+
+      <section class="ztt_panel">
+        <h2 class="ztt_panel-title"><i class="fa-solid fa-wand-magic-sparkles"></i>修图思路</h2>
+        <div class="ztt_content" id="ztt_detailContent">
+          <p>正在加载修图参数…</p>
+        </div>
+        <div class="ztt_tag-list" id="ztt_detailTags"></div>
+      </section>
+
+      <section class="ztt_ai-box">
+        <div class="ztt_ai-head"><i class="fa-solid fa-robot"></i>AI 修图建议</div>
+        <p class="ztt_ai-tip">根据作品分类与风格生成专属参数建议（后端代理大模型，未配置 Key 时使用本地规则）。</p>
+        <button class="ztt_btn ztt_btn--sm" id="ztt_aiBtn">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>生成我的修图建议
+        </button>
+        <div class="ztt_ai-result" id="ztt_aiResult"></div>
+      </section>
+
+      <section class="ztt_section" style="margin-left:0;margin-right:0">
+        <div class="ztt_section-head">
+          <h2 class="ztt_section-title">相关推荐</h2>
+          <a class="ztt_more" href="list.html">更多 <i class="fa-solid fa-chevron-right"></i></a>
+        </div>
+        <div class="ztt_grid" id="ztt_relatedGrid"></div>
+      </section>
+
+      <footer class="ztt_footer">
+        <p>美图秀秀 · 高级网页设计I 三级项目</p>
+        <p>朱婷婷 24002120525</p>
+      </footer>
+    </div>
+  </main>
+
+  <div class="ztt_actionbar">
+    <button class="ztt_btn ztt_btn--icon" id="ztt_favBtn" aria-label="收藏">
+      <i class="fa-regular fa-heart"></i>
+    </button>
+    <a class="ztt_btn" href="editor.html" id="ztt_useBtn">
+      <i class="fa-solid fa-wand-magic-sparkles"></i>用同款模板修图
+    </a>
+  </div>
+</div>
+
+<script src="js/ztt_common.js"></script>
+<script src="js/ztt_detail.js"></script>
+</body>
+</html>

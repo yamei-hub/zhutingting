@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!--
+  姓名：朱婷婷 | 学号：24002120525
+  作者：朱婷婷
+  建立时间：2026-12-04
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：首页（品牌展示、轮播、功能入口、热门模板、最新作品）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="美图秀秀 · 移动端图片美化社区，模板、滤镜、修图教程一站体验">
+  <title>美图秀秀 · 发现更好看的自己</title>
+  <link rel="icon" href="images/ui/ztt_logo.svg">
+  <link rel="stylesheet" href="fonts/css/all.min.css">
+  <link rel="stylesheet" href="css/zhutingting.css">
+</head>
+<body data-page="home">
+<div class="ztt_app">
+  <header class="ztt_header">
+    <a class="ztt_logo" href="index.html">
+      <img src="images/ui/ztt_logo.svg" alt="美图秀秀 logo">
+      <span class="ztt_logo-text">美图秀秀</span>
+    </a>
+    <a class="ztt_header-search" href="search.html">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <span>搜索模板 / 修图教程</span>
+    </a>
+    <a class="ztt_icon-btn" href="profile.html" aria-label="个人中心">
+      <i class="fa-regular fa-user"></i>
+    </a>
+  </header>
+
+  <main>
+    <!-- 首屏：Canvas 粒子背景 -->
+    <section class="ztt_hero">
+      <canvas id="ztt_heroCanvas"></canvas>
+      <div class="ztt_hero-content">
+        <span class="ztt_hero-kicker"><i class="fa-solid fa-wand-magic-sparkles"></i> AI 修图新体验</span>
+        <h1>让每一张照片<br>都值得被分享</h1>
+        <p>一键美化 · 人像精修 · 电影感调色 · 拼图模板</p>
+        <a class="ztt_hero-btn" href="editor.html">
+          开始修图 <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </section>
+
+    <!-- 轮播图 -->
+    <section class="ztt_carousel" id="ztt_carousel" aria-label="精选推荐轮播">
+      <div class="ztt_carousel-track" id="ztt_carouselTrack">
+        <a class="ztt_slide" href="detail.html?id=1">
+          <img src="images/works/ztt_work_01.jpg" alt="奶油肌人像精修">
+          <div class="ztt_slide-mask">
+            <span class="ztt_slide-tag">FEATURED 01</span>
+            <strong class="ztt_slide-title">奶油肌人像精修</strong>
+            <span class="ztt_slide-link">查看修图思路 <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+        <a class="ztt_slide" href="detail.html?id=5">
+          <img src="images/works/ztt_work_05.jpg" alt="赛博雨夜霓虹调色">
+          <div class="ztt_slide-mask">
+            <span class="ztt_slide-tag">FEATURED 02</span>
+            <strong class="ztt_slide-title">赛博雨夜霓虹调色</strong>
+            <span class="ztt_slide-link">查看修图思路 <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+        <a class="ztt_slide" href="detail.html?id=7">
+          <img src="images/works/ztt_work_07.jpg" alt="海边日落情侣剪影">
+          <div class="ztt_slide-mask">
+            <span class="ztt_slide-tag">FEATURED 03</span>
+            <strong class="ztt_slide-title">海边日落情侣剪影</strong>
+            <span class="ztt_slide-link">查看修图思路 <i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </a>
+      </div>
+      <div class="ztt_dots" id="ztt_carouselDots"></div>
+    </section>
+
+    <!-- 快捷工具 -->
+    <section class="ztt_tools" aria-label="快捷功能">
+      <a class="ztt_tool" href="list.html?category_id=1">
+        <i class="fa-solid fa-user"></i><span>人像美容</span>
+      </a>
+      <a class="ztt_tool" href="list.html?category_id=2">
+        <i class="fa-solid fa-mountain-sun"></i><span>风景调色</span>
+      </a>
+      <a class="ztt_tool" href="list.html?category_id=3">
+        <i class="fa-solid fa-mug-hot"></i><span>美食滤镜</span>
+      </a>
+      <a class="ztt_tool" href="list.html?category_id=5">
+        <i class="fa-solid fa-table-cells-large"></i><span>拼图模板</span>
+      </a>
+      <a class="ztt_tool" href="editor.html">
+        <i class="fa-solid fa-sliders"></i><span>在线修图</span>
+      </a>
+    </section>
+
+    <!-- 热门模板 -->
+    <section class="ztt_section">
+      <div class="ztt_section-head">
+        <h2 class="ztt_section-title">热门模板</h2>
+        <a class="ztt_more" href="list.html">全部模板 <i class="fa-solid fa-chevron-right"></i></a>
+      </div>
+      <div class="ztt_grid" id="ztt_hotGrid">
+        <div class="ztt_skeleton ztt_skeleton-card"></div>
+        <div class="ztt_skeleton ztt_skeleton-card"></div>
+        <div class="ztt_skeleton ztt_skeleton-card"></div>
+        <div class="ztt_skeleton ztt_skeleton-card"></div>
+      </div>
+    </section>
+
+    <!-- 最新作品 -->
+    <section class="ztt_section">
+      <div class="ztt_section-head">
+        <h2 class="ztt_section-title">最新作品</h2>
+        <a class="ztt_more" href="list.html">查看更多 <i class="fa-solid fa-chevron-right"></i></a>
+      </div>
+      <div class="ztt_row-list" id="ztt_newList">
+        <div class="ztt_skeleton" style="height:98px"></div>
+        <div class="ztt_skeleton" style="height:98px"></div>
+        <div class="ztt_skeleton" style="height:98px"></div>
+      </div>
+    </section>
+
+    <footer class="ztt_footer">
+      <p>美图秀秀 · 高级网页设计I 三级项目</p>
+      <p>朱婷婷 24002120525</p>
+      <p><a href="about.html">关于本站</a>·<a href="login.html">登录</a>·<a href="admin/index.html">后台管理</a></p>
+    </footer>
+  </main>
+
+  <nav class="ztt_bottom-nav">
+    <a class="ztt_nav-item active" data-nav="home" href="index.html"><i class="fa-solid fa-house"></i><span>首页</span></a>
+    <a class="ztt_nav-item" data-nav="list" href="list.html"><i class="fa-solid fa-images"></i><span>模板</span></a>
+    <a class="ztt_nav-item" data-nav="editor" href="editor.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>修图</span></a>
+    <a class="ztt_nav-item" data-nav="profile" href="profile.html"><i class="fa-regular fa-user"></i><span>我的</span></a>
+  </nav>
+</div>
+
+<script src="js/ztt_common.js"></script>
+<script src="js/ztt_home.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!--
+  姓名：朱婷婷 | 学号：24002120525
+  作者：朱婷婷
+  建立时间：2026-12-04
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：搜索页（关键词搜索、搜索历史本地存储、结果列表）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="美图秀秀搜索：模板、修图教程、作者">
+  <title>搜索 · 美图秀秀</title>
+  <link rel="icon" href="images/ui/ztt_logo.svg">
+  <link rel="stylesheet" href="fonts/css/all.min.css">
+  <link rel="stylesheet" href="css/zhutingting.css">
+</head>
+<body data-page="search">
+<div class="ztt_app">
+  <header class="ztt_header ztt_header--sub">
+    <a class="ztt_icon-btn" href="index.html" aria-label="返回首页">
+      <i class="fa-solid fa-chevron-left"></i>
+    </a>
+    <span class="ztt_header-title">搜索</span>
+    <a class="ztt_icon-btn" href="profile.html" aria-label="个人中心">
+      <i class="fa-regular fa-user"></i>
+    </a>
+  </header>
+
+  <main>
+    <form class="ztt_searchbar" id="ztt_searchForm" role="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="search" id="ztt_searchInput" placeholder="搜索模板、作者或关键词" autocomplete="off">
+      <button type="submit">搜索</button>
+    </form>
+
+    <section class="ztt_section" id="ztt_historyBox">
+      <div class="ztt_section-head">
+        <h2 class="ztt_section-title">搜索历史</h2>
+        <button class="ztt_more" id="ztt_clearHistory" type="button">
+          <i class="fa-regular fa-trash-can"></i>清空
+        </button>
+      </div>
+      <div class="ztt_tag-list" id="ztt_historyTags"></div>
+    </section>
+
+    <section class="ztt_section">
+      <div class="ztt_section-head">
+        <h2 class="ztt_section-title">热门搜索</h2>
+      </div>
+      <div class="ztt_tag-list">
+        <button class="ztt_tag ztt_hot-tag" data-kw="人像">人像精修</button>
+        <button class="ztt_tag ztt_hot-tag" data-kw="调色">电影感调色</button>
+        <button class="ztt_tag ztt_hot-tag" data-kw="美食">美食滤镜</button>
+        <button class="ztt_tag ztt_hot-tag" data-kw="猫">萌宠日常</button>
+        <button class="ztt_tag ztt_hot-tag" data-kw="拼图">拼图模板</button>
+        <button class="ztt_tag ztt_hot-tag" data-kw="证件照">证件照</button>
+      </div>
+    </section>
+
+    <section class="ztt_section" id="ztt_resultBox" style="display:none">
+      <div class="ztt_section-head">
+        <h2 class="ztt_section-title" id="ztt_resultTitle">搜索结果</h2>
+        <span class="ztt_more" id="ztt_resultCount">共 0 条</span>
+      </div>
+      <div class="ztt_row-list" id="ztt_searchList"></div>
+      <div class="ztt_pager" id="ztt_searchPager"></div>
+    </section>
+
+    <footer class="ztt_footer">
+      <p>美图秀秀 · 高级网页设计I 三级项目</p>
+      <p>朱婷婷 24002120525</p>
+    </footer>
+  </main>
+</div>
+
+<script src="js/ztt_common.js"></script>
+<script src="js/ztt_search.js"></script>
+</body>
+</html>

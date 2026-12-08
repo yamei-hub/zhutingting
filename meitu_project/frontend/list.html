@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!--
+  姓名：朱婷婷 | 学号：24002120525
+  作者：朱婷婷
+  建立时间：2026-12-04
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：模板列表页（分类筛选、关键词搜索、分页）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="美图秀秀模板库：人像美容、风景调色、美食滤镜、拼图模板">
+  <title>模板库 · 美图秀秀</title>
+  <link rel="icon" href="images/ui/ztt_logo.svg">
+  <link rel="stylesheet" href="fonts/css/all.min.css">
+  <link rel="stylesheet" href="css/zhutingting.css">
+</head>
+<body data-page="list">
+<div class="ztt_app">
+  <header class="ztt_header">
+    <a class="ztt_logo" href="index.html">
+      <img src="images/ui/ztt_logo.svg" alt="美图秀秀 logo">
+      <span class="ztt_logo-text">美图秀秀</span>
+    </a>
+    <a class="ztt_header-search" href="search.html">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <span>搜索模板 / 修图教程</span>
+    </a>
+    <a class="ztt_icon-btn" href="profile.html" aria-label="个人中心">
+      <i class="fa-regular fa-user"></i>
+    </a>
+  </header>
+
+  <main>
+    <div class="ztt_filter-wrap">
+      <div class="ztt_filter" id="ztt_categoryTabs"></div>
+    </div>
+
+    <form class="ztt_searchbar" id="ztt_listSearch" role="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input type="search" id="ztt_keyword" placeholder="搜索模板标题、作者或关键词" autocomplete="off">
+      <button type="submit">搜索</button>
+    </form>
+
+    <section class="ztt_section" style="margin-top:16px">
+      <div class="ztt_section-head">
+        <h2 class="ztt_section-title" id="ztt_listTitle">全部模板</h2>
+        <span class="ztt_more" id="ztt_totalTip">共 0 个</span>
+      </div>
+      <div class="ztt_grid" id="ztt_workGrid">
+        <div class="ztt_skeleton ztt_skeleton-card"></div>
+        <div class="ztt_skeleton ztt_skeleton-card"></div>
+        <div class="ztt_skeleton ztt_skeleton-card"></div>
+        <div class="ztt_skeleton ztt_skeleton-card"></div>
+      </div>
+      <div class="ztt_pager" id="ztt_pager"></div>
+    </section>
+
+    <footer class="ztt_footer">
+      <p>美图秀秀 · 高级网页设计I 三级项目</p>
+      <p>朱婷婷 24002120525</p>
+      <p><a href="about.html">关于本站</a>·<a href="login.html">登录</a></p>
+    </footer>
+  </main>
+
+  <nav class="ztt_bottom-nav">
+    <a class="ztt_nav-item" data-nav="home" href="index.html"><i class="fa-solid fa-house"></i><span>首页</span></a>
+    <a class="ztt_nav-item active" data-nav="list" href="list.html"><i class="fa-solid fa-images"></i><span>模板</span></a>
+    <a class="ztt_nav-item" data-nav="editor" href="editor.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>修图</span></a>
+    <a class="ztt_nav-item" data-nav="profile" href="profile.html"><i class="fa-regular fa-user"></i><span>我的</span></a>
+  </nav>
+</div>
+
+<script src="js/ztt_common.js"></script>
+<script src="js/ztt_list.js"></script>
+</body>
+</html>
