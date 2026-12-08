@@ -411,12 +411,13 @@ ol {
 /* ============ 作品卡片 ============ */
 .ztt_grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
 }
 
 .ztt_card {
   display: block;
+  min-width: 0;
   background: var(--ztt-card);
   border-radius: 18px;
   overflow: hidden;
@@ -750,13 +751,14 @@ ol {
 }
 
 .ztt_detail-stats {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 16px;
 }
 
 .ztt_stat-pill {
-  flex: 1;
+  min-width: 0;
   padding: 10px;
   border-radius: 14px;
   background: #fff;
