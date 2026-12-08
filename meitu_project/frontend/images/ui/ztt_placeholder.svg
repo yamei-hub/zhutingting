@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <desc>ztt-24002120525 朱婷婷 · 图片占位图</desc>
+  <defs>
+    <linearGradient id="ph" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2eef8"/>
+      <stop offset="1" stop-color="#e8e0f5"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#ph)"/>
+  <circle cx="118" cy="112" r="22" fill="#d9cdf0"/>
+  <path d="M60 240l78-76 54 50 42-38 106 64z" fill="#cfc1ec"/>
+</svg>
