@@ -165,3 +165,9 @@
 - 模型：DeepSeek-V4.1-Flash
 - 提示词内容：继续完成审计发现的缺失项修复：实现 database.html 数据库连接测试验收页；隔离辅助调试页避免被判为无关文件；登记新接口文档；本地启动验证。
 - 产出/修改：① 新建 frontend/database.html（页头注释/viewport/页头主体页脚齐全）+ css/ztt_database.css + js/ztt_database.js，调用 POST /api/db/test-connection，成功显示 MySQL 版本、失败显示错误信息、不白屏、控制台输出 [数据库测试] 日志；② backend/app.js 新增 POST /api/db/test-connection 路由，config/ztt_db.js 新增 ztt_testCustomConnection（一次性连接、不污染连接池，开启 allowPublicKeyRetrieval 以兼容 MySQL 8/9 默认 caching_sha2_password），ztt_interface.md 追加第 14 节接口说明；③ api-test.html / db-schema.html / git-log.html 移至 frontend/devtools/ 并修正相对路径为 ../，about.html 新增「开发与验收」面板、index.html 顶部加低干扰 DB 小入口，AGENTS.md 14.3 同步为完成态；④ 本地启动验证：/api/health 返回 db=connected，正确凭据返回 version=9.0.1，错误密码返回 Access denied，浏览器冒烟测试渲染/失败提示/控制台日志 3/3 PASS。
+
+## 2026-12-09 19:30:00
+
+- 模型：DeepSeek-V4.1-Flash
+- 提示词内容：好的，按这个方案改（按指导书逐项检查报告与代码后确认的修复方案）
+- 产出/修改：① README.md 补发布链接（GitHub + 在线 + 本地地址），鉴权描述由「自定义 HMAC token」更正为 JWT（jsonwebtoken），Node.js 版本要求改为 24 及以上；② ztt_interface.md 追加「五、补充与更正」：接口总清单 23 条、补齐查询/修改个人资料与后台 CRUD 的请求参数和响应示例、更正统计示例为 8 用户 8 分类；③ ztt_database.md 追加「六、数据现状与完整初始化数据」：8 用户 / 8 分类 / 8 作品完整 INSERT，可按执行顺序重建；④ list.html、detail.html、profile.html、admin/index.html、admin/categories.html、admin/users.html、admin/works.html 共 10 个静态 img 补 onerror 本地占位图；⑤ 同步更新 24002120525-朱婷婷-interface.md、-database.md 提交版；⑥ 页面连通性复查 5/5 返回 200，img onerror 复查全部通过。
