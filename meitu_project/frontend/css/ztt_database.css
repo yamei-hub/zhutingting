@@ -1,0 +1,150 @@
+/**
+ * 姓名：朱婷婷 | 学号：24002120525
+ * 时间：2026-12-09 | 大模型：DeepSeek-V4.1-Flash
+ * 文件：数据库连接测试页样式（database.html）
+ */
+
+/* 页面容器：移动端手机宽度居中 */
+.ztt_db-page {
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #fff0f5 0%, #f6f0ff 100%);
+  padding-bottom: 40px;
+}
+
+/* 页头 */
+.ztt_db-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 16px 14px;
+  background: linear-gradient(135deg, #ff5c8a 0%, #a06bff 100%);
+  color: #fff;
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 8px 24px rgba(160, 107, 255, 0.25);
+}
+.ztt_db-back {
+  color: #fff;
+  text-decoration: none;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.95;
+}
+.ztt_db-back:hover { opacity: 1; }
+.ztt_db-title h1 { font-size: 18px; margin: 0; font-weight: 700; }
+.ztt_db-title p { font-size: 12px; margin: 2px 0 0; opacity: 0.9; }
+
+/* 主体 */
+.ztt_db-main { padding: 18px 16px 0; }
+
+.ztt_db-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 18px 16px;
+  box-shadow: 0 6px 20px rgba(160, 107, 255, 0.1);
+  margin-bottom: 16px;
+}
+.ztt_db-card h2 {
+  font-size: 15px;
+  margin: 0 0 12px;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ztt_db-card h2 i { color: #a06bff; }
+
+.ztt_db-field { margin-bottom: 12px; }
+.ztt_db-field label {
+  display: block;
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 6px;
+}
+.ztt_db-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #e5dff0;
+  border-radius: 12px;
+  font-size: 14px;
+  background: #faf8ff;
+  color: #333;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.ztt_db-field input:focus {
+  outline: none;
+  border-color: #a06bff;
+  box-shadow: 0 0 0 3px rgba(160, 107, 255, 0.15);
+}
+
+.ztt_db-row { display: flex; gap: 10px; }
+.ztt_db-row .ztt_db-field { flex: 1; }
+
+.ztt_db-btn {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #ff5c8a 0%, #a06bff 100%);
+  cursor: pointer;
+  transition: transform 0.15s, opacity 0.2s;
+  box-shadow: 0 6px 16px rgba(255, 92, 138, 0.3);
+}
+.ztt_db-btn:hover { opacity: 0.95; }
+.ztt_db-btn:active { transform: scale(0.98); }
+.ztt_db-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.ztt_db-tip {
+  font-size: 12px;
+  color: #999;
+  line-height: 1.7;
+  margin-top: 10px;
+}
+
+/* 结果区 */
+.ztt_db-result {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.8;
+  display: none;
+}
+.ztt_db-result.show { display: block; animation: ztt_db_fade 0.3s ease; }
+.ztt_db-result--ok { background: #eafaf0; color: #1e7a3c; border: 1px solid #b8e6c6; }
+.ztt_db-result--fail { background: #fdecec; color: #b42318; border: 1px solid #f3c2c2; }
+.ztt_db-result strong { font-weight: 700; }
+
+@keyframes ztt_db_fade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ztt_db-loading {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,0.5);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: ztt_db_spin 0.8s linear infinite;
+  vertical-align: -2px;
+  margin-right: 6px;
+}
+@keyframes ztt_db_spin { to { transform: rotate(360deg); } }
+
+/* 页脚 */
+.ztt_db-footer {
+  text-align: center;
+  font-size: 12px;
+  color: #aaa;
+  padding: 18px 16px 0;
+  line-height: 1.8;
+}

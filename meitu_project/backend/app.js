@@ -8,7 +8,7 @@ require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 const express = require('express');
 const cors = require('cors');
-const { ztt_pool, ztt_testConnection } = require('./config/ztt_db');
+const { ztt_pool, ztt_testConnection, ztt_testCustomConnection } = require('./config/ztt_db');
 
 const app = express();
 const PORT = Number(process.env.PORT) || 8525;
@@ -27,6 +27,16 @@ app.get('/api/health', async (req, res) => {
     res.json({ code: 0, msg: '服务正常', data: { port: PORT, db: 'connected' } });
   } catch (err) {
     res.json({ code: 500, msg: '数据库连接失败', data: { error: err.message } });
+  }
+});
+
+// 数据库连接测试（database.html 验收页）：用前端传入的凭据尝试连接，成功返回版本，失败返回错误
+app.post('/api/db/test-connection', async (req, res) => {
+  try {
+    const result = await ztt_testCustomConnection(req.body || {});
+    res.json({ code: 0, msg: '数据库连接成功', data: result });
+  } catch (err) {
+    res.json({ code: 500, msg: '数据库连接失败：' + (err.message || err), data: { connected: false } });
   }
 });
 

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!--
+  姓名：朱婷婷 | 学号：24002120525
+  作者：朱婷婷
+  建立时间：2026-12-09
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：数据库连接测试页（输入 MySQL 凭据测试连通性，成功显示版本、失败显示错误）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="美图秀秀三级项目 · 数据库连接测试页">
+  <title>数据库连接测试 · 美图秀秀</title>
+  <link rel="icon" href="images/ui/ztt_logo.svg">
+  <link rel="stylesheet" href="fonts/css/all.min.css">
+  <link rel="stylesheet" href="css/zhutingting.css">
+  <link rel="stylesheet" href="css/ztt_database.css">
+</head>
+<body>
+<div class="ztt_db-page">
+
+  <header class="ztt_db-header">
+    <a class="ztt_db-back" href="about.html"><i class="fa-solid fa-arrow-left"></i> 返回</a>
+    <div class="ztt_db-title">
+      <h1>数据库连接测试</h1>
+      <p>高级网页设计I 三级项目 · 朱婷婷 24002120525</p>
+    </div>
+  </header>
+
+  <main class="ztt_db-main">
+    <div class="ztt_db-card">
+      <h2><i class="fa-solid fa-database"></i>MySQL 连接信息</h2>
+      <form id="ztt_dbForm" autocomplete="off">
+        <div class="ztt_db-row">
+          <div class="ztt_db-field">
+            <label for="ztt_dbHost">主机 Host</label>
+            <input type="text" id="ztt_dbHost" name="host" placeholder="localhost">
+          </div>
+          <div class="ztt_db-field">
+            <label for="ztt_dbPort">端口 Port</label>
+            <input type="text" id="ztt_dbPort" name="port" placeholder="3306">
+          </div>
+        </div>
+        <div class="ztt_db-field">
+          <label for="ztt_dbName">数据库名 Database</label>
+          <input type="text" id="ztt_dbName" name="database" placeholder="ztt_meitu">
+        </div>
+        <div class="ztt_db-field">
+          <label for="ztt_dbUser">用户名 User</label>
+          <input type="text" id="ztt_dbUser" name="user" placeholder="root">
+        </div>
+        <div class="ztt_db-field">
+          <label for="ztt_dbPwd">密码 Password</label>
+          <input type="password" id="ztt_dbPwd" name="password" placeholder="请输入数据库密码">
+        </div>
+        <button class="ztt_db-btn" type="submit" id="ztt_dbTestBtn">
+          <i class="fa-solid fa-plug-circle-check"></i> 测试连接
+        </button>
+        <p class="ztt_db-tip">说明：凭据仅用于本次连接测试，不会被保存；成功将显示 MySQL 版本号，失败将显示具体错误信息。服务端接口：POST /api/db/test-connection。</p>
+        <div id="ztt_dbResult" class="ztt_db-result" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="ztt_db-footer">
+    <p>数据来源：Node.js + Express + MySQL（端口 8525）</p>
+    <p>美图秀秀 · 高级网页设计I 三级项目 · 朱婷婷 24002120525</p>
+  </footer>
+</div>
+
+<script src="js/ztt_common.js"></script>
+<script src="js/ztt_database.js"></script>
+</body>
+</html>
