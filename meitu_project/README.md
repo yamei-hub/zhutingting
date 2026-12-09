@@ -22,13 +22,13 @@
 | 数据交互 | fetch + JSON，统一响应 `{ code, msg, data }` |
 | 后端 | Node.js + Express，RESTful 风格，MVC 分层 |
 | 数据库 | MySQL 9.0，库名 `ztt_meitu`，表前缀 `ztt_` |
-| 鉴权 | scrypt 密码哈希 + 自定义 HMAC token + localStorage 登录态 |
+| 鉴权 | scrypt 密码哈希 + JWT（jsonwebtoken）+ localStorage 登录态 |
 | 图表 | 本地 ECharts（`frontend/js/vendor/echarts.min.js`） |
 | AI 能力 | 后端代理调用大模型，未配置 Key 时本地降级 |
 
 ## 本地运行步骤
 
-1. 安装 Node.js（建议 22+）与 MySQL，启动 MySQL 服务。
+1. 安装 Node.js（24 及以上）与 MySQL，启动 MySQL 服务。
 2. 进入 `backend/`，复制 `.env.example` 为 `.env`，填写本机数据库密码与 LLM Key（可选）。
 3. 初始化数据库（任选一种）：
    - 命令行：`mysql -uroot -p < backend/sql/ztt_init.sql`
@@ -51,8 +51,9 @@ npm start
 
 ## 发布链接
 
-- GitHub / Gitee：待发布后填写
-- 在线访问地址：待发布后填写
+- GitHub：https://github.com/yamei-hub/zhutingting （公开仓库，含完整提交记录）
+- 在线访问地址：https://37ongflqex1y8q9r0yl.traesite.cn/index.html
+- 本地访问地址：http://localhost:8525/index.html
 
 ## 开发过程记录
 
