@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<!--
+  姓名：朱婷婷 | 学号：24002120525
+  作者：朱婷婷
+  建立时间：2026-12-09
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：数据库表结构说明页（读取 ztt_meitu 真实表结构生成，用于项目报告 2.2.3 截图）
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>美图秀秀 · 数据库表结构</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #eef1f6; color: #1f2937; padding: 28px 16px 60px;
+  }
+  .ztt_db-wrap { max-width: 1020px; margin: 0 auto; background: #fff; border-radius: 6px; box-shadow: 0 10px 40px rgba(15, 30, 60, .12); overflow: hidden; }
+  .ztt_db-head { background: #14213d; color: #fff; padding: 26px 34px 22px; }
+  .ztt_db-head h1 { font-size: 24px; letter-spacing: 1px; }
+  .ztt_db-head p { margin-top: 8px; font-size: 12.5px; color: #b9c6e2; line-height: 1.8; }
+  .ztt_db-meta { background: #f5f7fb; border-bottom: 1px solid #e3e8f0; padding: 12px 34px; font-size: 12.5px; color: #4b5a75; }
+  .ztt_db-meta b { color: #14213d; }
+  .ztt_db-body { padding: 8px 34px 34px; }
+  .ztt_db-block { margin-top: 26px; }
+  .ztt_db-sub { font-size: 17px; color: #14213d; margin: 22px 0 10px; padding-left: 10px; border-left: 4px solid #ff5c8a; }
+  .ztt_db-tname { font-size: 14.5px; color: #14213d; margin: 20px 0 8px; }
+  .ztt_db-tdesc { font-size: 12px; color: #7b879c; font-weight: 400; }
+  .ztt_db-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .ztt_db-table th { background: #f2f5fa; color: #24344f; text-align: left; font-weight: 600; padding: 8px 10px; border: 1px solid #dde3ec; white-space: nowrap; }
+  .ztt_db-table td { padding: 7px 10px; border: 1px solid #e6ebf2; color: #38465e; vertical-align: top; }
+  .ztt_db-table tbody tr:nth-child(even) { background: #fafbfd; }
+  .ztt_db-mono { font-family: Consolas, "Courier New", monospace; color: #1d4ed8; }
+  .ztt_db-num { text-align: center; }
+  .ztt_db-key { display: inline-block; background: #e8f0ff; color: #1d4ed8; border-radius: 3px; padding: 0 6px; font-size: 11px; }
+  .ztt_db-foot { text-align: center; font-size: 11.5px; color: #97a2b5; padding: 16px; }
+</style>
+</head>
+<body>
+<div class="ztt_db-wrap">
+  <header class="ztt_db-head">
+    <h1>美图秀秀 · 数据库表结构</h1>
+    <p>姓名：朱婷婷 ｜ 学号：24002120525 ｜ 生成时间：2026-12-09<br>数据库：ztt_meitu（MySQL 9.0）｜ 共 3 张表，合计 19 条记录</p>
+  </header>
+  <div class="ztt_db-meta">
+    技术栈：Node.js + Express + MySQL ｜ 表前缀 <b>ztt_</b> ｜ 数据来源：<b>information_schema</b> 实时读取
+  </div>
+  <div class="ztt_db-body">
+    <h2 class="ztt_db-sub">表清单</h2>
+    <table class="ztt_db-table">
+      <thead><tr><th>表名</th><th>说明</th><th>字段数</th><th>记录数</th></tr></thead>
+      <tbody><tr>
+      <td class="ztt_db-mono">ztt_users</td>
+      <td>用户表</td>
+      <td class="ztt_db-num">10</td>
+      <td class="ztt_db-num">5</td>
+    </tr><tr>
+      <td class="ztt_db-mono">ztt_categories</td>
+      <td>作品分类表</td>
+      <td class="ztt_db-num">6</td>
+      <td class="ztt_db-num">6</td>
+    </tr><tr>
+      <td class="ztt_db-mono">ztt_works</td>
+      <td>作品表</td>
+      <td class="ztt_db-num">13</td>
+      <td class="ztt_db-num">8</td>
+    </tr></tbody>
+    </table>
+    <h2 class="ztt_db-sub">字段结构</h2>
+    <section class="ztt_db-block">
+      <h3 class="ztt_db-tname">ztt_users <span class="ztt_db-tdesc">· 用户表 · 10 字段 · 5 条数据</span></h3>
+      <table class="ztt_db-table">
+        <thead><tr><th>字段</th><th>类型</th><th>键</th><th>空值</th><th>默认</th><th>说明</th></tr></thead>
+        <tbody><tr>
+        <td class="ztt_db-mono">id</td>
+        <td class="ztt_db-mono">int unsigned</td>
+        <td><span class="ztt_db-key">PK</span></td>
+        <td>NO</td>
+        <td class="ztt_db-mono"></td>
+        <td>用户ID</td>
+      </tr><tr>
+        <td class="ztt_db-mono">username</td>
+        <td class="ztt_db-mono">varchar(50)</td>
+        <td><span class="ztt_db-key">UK</span></td>
+        <td>NO</td>
+        <td class="ztt_db-mono"></td>
+        <td>登录账号</td>
+      </tr><tr>
+        <td class="ztt_db-mono">password</td>
+        <td class="ztt_db-mono">varchar(255)</td>
+        <td></td>
+        <td>NO</td>
+        <td class="ztt_db-mono"></td>
+        <td>scrypt 加盐哈希密码</td>
+      </tr><tr>
+        <td class="ztt_db-mono">nickname</td>
+        <td class="ztt_db-mono">varchar(50)</td>
+        <td></td>
+        <td>NO</td>
+        <td class="ztt_db-mono"></td>
+        <td>昵称</td>
+      </tr><tr>
+        <td class="ztt_db-mono">avatar</td>
+        <td class="ztt_db-mono">varchar(255)</td>
+        <td></td>
+        <td>NO</td>
+        <td class="ztt_db-mono">/images/ui/ztt_avatar.svg</td>
+        <td>头像</td>
+      </tr><tr>
+        <td class="ztt_db-mono">phone</td>
+        <td class="ztt_db-mono">varchar(20)</td>
+        <td></td>
+        <td>YES</td>
+        <td class="ztt_db-mono"></td>
+        <td>手机号</td>
+      </tr><tr>
+        <td class="ztt_db-mono">email</td>
+        <td class="ztt_db-mono">varchar(100)</td>
+        <td></td>
+        <td>YES</td>
+        <td class="ztt_db-mono"></td>
+        <td>邮箱</td>
+      </tr><tr>
+        <td class="ztt_db-mono">role</td>
+        <td class="ztt_db-mono">enum('user','admin')</td>
+        <td></td>
+        <td>NO</td>
+        <td class="ztt_db-mono">user</td>
+        <td>角色</td>
+      </tr><tr>
+        <td class="ztt_db-mono">status</td>
+        <td class="ztt_db-mono">tinyint</td>
+        <td></td>
+        <td>NO</td>
+        <td class="ztt_db-mono">1</td>
+        <td>状态：1正常 0禁用</td>
+      </tr><tr>
+        <td class="ztt_db-mono">created_at</td>
+        <td class="ztt_db-mono">datetime</td>
+        <td></td>
+        <td>NO</td>
+        <td class="ztt_db-mono">CURRENT_TIMESTAMP</td>
+        <td>创建时间</td>
+      </tr></tbody>
+      </table>
+    </section><section class="ztt_db-block">
+      <h3 class="ztt_db-tname">ztt_categories <span class="ztt_db-tdesc">· 作品分类表 · 6 字段 · 6 条数据</span></h3>
+      <table class="ztt_db-table">
+        <thead><tr><th>字段</th><th>类型</th><th>键</th><th>空值</th><th>默认</th><th>说明</th></tr></thead>
+        <tbody><tr>
+        <td class="ztt_db-mono">id</td>
+        <td class="ztt_db-mono">int unsigned</td>
+        <td><span class="ztt_db-key">PK</span></td>
+        <td>NO</td>
+        <td class="ztt_db-mono"></td>
+        <td>分类ID</td>
+      </tr><tr>
+        <td class="ztt_db-mono">name</td>
+        <td class="ztt_db-mono">varchar(50)</td>
+        <td><span class="ztt_db-key">UK</span></td>
+        <td>NO</td>
+        <td class="ztt_db-mono"></td>
+        <td>分类名称</td>
+      </tr><tr>
+        <td class="ztt_db-mono">icon</td>
+        <td class="ztt_db-mono">varchar(100)</td>
+        <td></td>
+        <td>NO</td>
+        <td class="ztt_db-mono">fa-solid fa-wand-magic-sparkles</td>
+        <td>图标类名</td>
+      </tr><tr>
+        <td class="ztt_db-mono">sort_no</td>
+        <td class="ztt_db-mono">int</td>
+        <td></td>
+        <td>NO</td>
+        <td class="ztt_db-mono">100</td>
+        <td>排序值，越小越前</td>
+      </tr><tr>
+        <td class="ztt_db-mono">status</td>
+        <td class="ztt_db-mono">tinyint</td>
+        <td></td>
+        <td>NO</td>
+        <td class="ztt_db-mono">1</td>
+        <td>状态：1启用 0停用</td>
+      </tr><tr>
+        <td class="ztt_db-mono">created_at</td>
+        <td class="ztt_db-mono">datetime</td>
+        <td></td>
+        <td>NO</td>
+        <td class="ztt_db-mono">CURRENT_TIMESTAMP</td>
+        <td>创建时间</td>
+      </tr></tbody>
+      </table>
+    </section><section class="ztt_db-block">
+      <h3 class="ztt_db-tname">ztt_works <span class="ztt_db-tdesc">· 作品表 · 13 字段 · 8 条数据</span></h3>
+      <table class="ztt_db-table">
+        <thead><tr><th>字段</th><th>类型</th><th>键</th><th>空值</th><th>默认</th><th>说明</th></tr></thead>
+        <tbody><tr>
+        <td class="ztt_db-mono">id</td>
+        <td class="ztt_db-mono">int unsigned</td>
+        <td><span class="ztt_db-key">PK</span></td>
+        <td>NO</td>
+        <td class="ztt_db-mono"></td>
+        <td>作品ID</td>
+      </tr><tr>
+        <td class="ztt_db-mono">title</td>
+        <td class="ztt_db-mono">varchar(100)</td>
+        <td></td>
+        <td>NO</td>
+        <td class="ztt_db-mono"></td>
+        <td>作品标题</td>
+      </tr><tr>
+        <td class="ztt_db-mono">description</td>
+        <td class="ztt_db-mono">varchar(500)</td>
+        <td></td>
+        <td>NO</td>
+        <td class="ztt_db-mono"></td>
+        <td>一句话简介</td>
+      </tr><tr>
+        <td class="ztt_db-mono">content</td>
+        <td class="ztt_db-mono">text</td>
+        <td></td>
+        <td>NO</td>
+        <td class="ztt_db-mono"></td>
+        <td>修图思路/详细介绍</td>
+      </tr><tr>
+        <td class="ztt_db-mono">cover_img</td>
+        <td class="ztt_db-mono">varchar(255)</td>
+        <td></td>
+        <td>NO</td>
+        <td class="ztt_db-mono"></td>
+        <td>封面图路径</td>
+      </tr><tr>
+        <td class="ztt_db-mono">category_id</td>
+        <td class="ztt_db-mono">int unsigned</td>
+        <td><span class="ztt_db-key">IDX</span></td>
+        <td>NO</td>
+        <td class="ztt_db-mono"></td>
+        <td>分类ID</td>
+      </tr><tr>
+        <td class="ztt_db-mono">author_name</td>
+        <td class="ztt_db-mono">varchar(50)</td>
+        <td></td>
+        <td>NO</td>
+        <td class="ztt_db-mono"></td>
+        <td>作者昵称</td>
+      </tr><tr>
+        <td class="ztt_db-mono">likes</td>
+        <td class="ztt_db-mono">int unsigned</td>
+        <td></td>
+        <td>NO</td>
+        <td class="ztt_db-mono">0</td>
+        <td>点赞数</td>
+      </tr><tr>
+        <td class="ztt_db-mono">views</td>
+        <td class="ztt_db-mono">int unsigned</td>
+        <td></td>
+        <td>NO</td>
+        <td class="ztt_db-mono">0</td>
+        <td>浏览量</td>
+      </tr><tr>
+        <td class="ztt_db-mono">is_featured</td>
+        <td class="ztt_db-mono">tinyint</td>
+        <td></td>
+        <td>NO</td>
+        <td class="ztt_db-mono">0</td>
+        <td>是否精选：1是 0否</td>
+      </tr><tr>
+        <td class="ztt_db-mono">status</td>
+        <td class="ztt_db-mono">tinyint</td>
+        <td><span class="ztt_db-key">IDX</span></td>
+        <td>NO</td>
+        <td class="ztt_db-mono">1</td>
+        <td>状态：1上架 0下架</td>
+      </tr><tr>
+        <td class="ztt_db-mono">created_at</td>
+        <td class="ztt_db-mono">datetime</td>
+        <td></td>
+        <td>NO</td>
+        <td class="ztt_db-mono">CURRENT_TIMESTAMP</td>
+        <td>创建时间</td>
+      </tr><tr>
+        <td class="ztt_db-mono">updated_at</td>
+        <td class="ztt_db-mono">datetime</td>
+        <td></td>
+        <td>NO</td>
+        <td class="ztt_db-mono">CURRENT_TIMESTAMP</td>
+        <td>更新时间</td>
+      </tr></tbody>
+      </table>
+    </section>
+  </div>
+  <div class="ztt_db-foot">高级网页设计I 三级项目 · 美图秀秀移动端全栈网站</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+  姓名：朱婷婷 | 学号：24002120525
+  作者：朱婷婷
+  建立时间：2026-12-09
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：接口测试可视化页面（一键请求全部接口并展示状态码、耗时与返回 JSON）
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="美图秀秀项目接口测试可视化页面">
+  <title>接口测试 · 美图秀秀</title>
+  <link rel="icon" href="../images/ui/ztt_logo.svg">
+  <link rel="stylesheet" href="../fonts/css/all.min.css">
+  <link rel="stylesheet" href="../css/zhutingting.css">
+  <link rel="stylesheet" href="../css/ztt_api_test.css">
+</head>
+<body class="ztt_api-body">
+<div class="ztt_api-wrap">
+
+  <header class="ztt_api-header">
+    <a class="ztt_api-back" href="../about.html"><i class="fa-solid fa-arrow-left"></i> 返回</a>
+    <div class="ztt_api-title">
+      <h1>接口测试</h1>
+      <p>高级网页设计I 三级项目 · 朱婷婷 24002120525</p>
+    </div>
+  </header>
+
+  <section class="ztt_api-toolbar">
+    <button class="ztt_api-btn ztt_api-btn--primary" type="button" id="ztt_runAll">
+      <i class="fa-solid fa-play"></i> 一键运行全部接口
+    </button>
+    <button class="ztt_api-btn" type="button" id="ztt_clearAll">
+      <i class="fa-solid fa-eraser"></i> 清空结果
+    </button>
+    <div class="ztt_api-summary" id="ztt_apiSummary">
+      <span>通过 <strong id="ztt_passCount">0</strong> / <span id="ztt_totalCount">0</span></span>
+      <span>平均耗时 <strong id="ztt_avgTime">-</strong></span>
+    </div>
+  </section>
+
+  <section class="ztt_api-note">
+    <i class="fa-solid fa-circle-info"></i>
+    点击每个接口右侧的「运行」可单独测试；「一键运行」会先登录管理员账号再请求统计接口，页面不会改动你的登录状态。
+  </section>
+
+  <main id="ztt_apiList" class="ztt_api-list"></main>
+
+  <footer class="ztt_api-footer">
+    <p>数据来源：Express + MySQL（端口 8525）· 统一响应格式 { code, msg, data }</p>
+  </footer>
+</div>
+
+<script src="../js/ztt_common.js"></script>
+<script src="../js/ztt_api_test.js"></script>
+</body>
+</html>

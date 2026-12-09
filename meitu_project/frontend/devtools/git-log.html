@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<!--
+  姓名：朱婷婷 | 学号：24002120525
+  作者：朱婷婷
+  建立时间：2026-12-09
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：Git 提交记录页（读取本地 git log 生成，用于项目报告 2.2.6 截图）
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Git 提交记录 · 朱婷婷 24002120525</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f6f8fa; color: #1f2328; padding: 26px 16px 50px;
+  }
+  .ztt_gl-wrap { max-width: 900px; margin: 0 auto; background: #fff; border: 1px solid #d0d7de; border-radius: 8px; overflow: hidden; }
+  .ztt_gl-head { background: #14213d; color: #fff; padding: 20px 24px; }
+  .ztt_gl-head h1 { font-size: 20px; }
+  .ztt_gl-head p { font-size: 12.5px; color: #b9c6e2; margin-top: 6px; line-height: 1.7; }
+  .ztt_gl-bar { display: flex; align-items: center; gap: 10px; padding: 12px 24px; border-bottom: 1px solid #d8dee4; background: #f6f8fa; font-size: 13px; color: #57606a; flex-wrap: wrap; }
+  .ztt_gl-branch { display: inline-flex; align-items: center; gap: 6px; background: #ddf4ff; color: #0969da; border-radius: 6px; padding: 3px 10px; font-weight: 600; font-size: 12px; }
+  .ztt_gl-count { margin-left: auto; }
+  .ztt_gl-list { list-style: none; padding: 8px 24px 18px; }
+  .ztt_gl-item { display: flex; gap: 12px; }
+  .ztt_gl-line { position: relative; width: 14px; flex: none; display: flex; justify-content: center; padding-top: 18px; }
+  .ztt_gl-dot { width: 10px; height: 10px; border-radius: 50%; background: #1f883d; border: 2px solid #dafbe1; flex: none; }
+  .ztt_gl-connector { position: absolute; top: 28px; bottom: -18px; width: 2px; background: #d8dee4; }
+  .ztt_gl-main { flex: 1; padding: 12px 0 14px; border-bottom: 1px solid #eaeef2; min-width: 0; }
+  .ztt_gl-item:last-child .ztt_gl-main { border-bottom: none; }
+  .ztt_gl-msg { font-size: 14px; font-weight: 600; color: #1f2328; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ztt_gl-badge { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 1px 9px; color: #fff; background: #57606a; }
+  .ztt_gl-badge--feat { background: #1f883d; }
+  .ztt_gl-badge--fix { background: #cf222e; }
+  .ztt_gl-badge--docs { background: #0969da; }
+  .ztt_gl-badge--style { background: #8250df; }
+  .ztt_gl-badge--refactor { background: #bc4c00; }
+  .ztt_gl-meta { margin-top: 6px; font-size: 12px; color: #57606a; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .ztt_gl-author { font-weight: 600; color: #1f2328; }
+  .ztt_gl-hash { font-family: Consolas, monospace; background: #eff2f5; border-radius: 4px; padding: 1px 7px; color: #0969da; font-size: 11.5px; }
+  .ztt_gl-foot { text-align: center; font-size: 11.5px; color: #8c959f; padding: 14px; border-top: 1px solid #d8dee4; background: #f6f8fa; }
+</style>
+</head>
+<body>
+<div class="ztt_gl-wrap">
+  <header class="ztt_gl-head">
+    <h1>Git 提交记录 · 高级网页设计I 三级项目</h1>
+    <p>仓库：yamei-hub/zhutingting ｜ 姓名：朱婷婷 ｜ 学号：24002120525 ｜ 导出时间：2026-12-09<br>说明：按功能分次提交，commit message 使用 feat / fix / docs 前缀</p>
+  </header>
+  <div class="ztt_gl-bar">
+    <span class="ztt_gl-branch">⎇ ztt-525-level3</span>
+    <span class="ztt_gl-count">共 28 次提交</span>
+  </div>
+  <ul class="ztt_gl-list">
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--feat">feat</span>
+        feat: AI 修图页改为对话式修图与快捷指令
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-12-09 10:57</span>
+        <span class="ztt_gl-hash">ec949e0</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--feat">feat</span>
+        feat: 图库页增加配方标签、同款使用与收藏交互
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-12-09 10:57</span>
+        <span class="ztt_gl-hash">8a8e80e</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--feat">feat</span>
+        feat: 新增设计室页面并接入首页与底部导航
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-12-09 10:56</span>
+        <span class="ztt_gl-hash">1abdeb9</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--docs">docs</span>
+        docs: 补充美图秀秀首页参考截图
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-12-08 22:20</span>
+        <span class="ztt_gl-hash">7979100</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--docs">docs</span>
+        docs: 补充项目报告运行截图
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-12-08 22:10</span>
+        <span class="ztt_gl-hash">24dd5f2</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--fix">fix</span>
+        fix: 修复移动端列表与详情页横向溢出
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-12-08 22:10</span>
+        <span class="ztt_gl-hash">3ab800b</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--docs">docs</span>
+        docs: 成果汇总页新增三级项目入口
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-12-08 22:05</span>
+        <span class="ztt_gl-hash">ecbd847</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--feat">feat</span>
+        feat: 完成后台作品/分类/用户管理与 ECharts 仪表盘
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-12-08 22:05</span>
+        <span class="ztt_gl-hash">140d4ff</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--feat">feat</span>
+        feat: 完成前台 9 个页面与列表/详情/搜索交互
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-12-08 22:04</span>
+        <span class="ztt_gl-hash">5ef458f</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--feat">feat</span>
+        feat: 完成移动端全站样式、公共脚本与本地化资源
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-12-08 22:04</span>
+        <span class="ztt_gl-hash">860ace6</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--feat">feat</span>
+        feat: 实现美图秀秀三级项目 Express + MySQL 后端与鉴权接口
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-12-08 22:04</span>
+        <span class="ztt_gl-hash">b34eed7</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--docs">docs</span>
+        docs: 补充三级项目规则、README、启动脚本与提示词记录
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-12-08 22:04</span>
+        <span class="ztt_gl-hash">6459587</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--commit">commit</span>
+        朱婷婷：11.27 页面静态资源加版本号，避免缓存旧脚本
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-12-04 13:57</span>
+        <span class="ztt_gl-hash">5415cb3</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--commit">commit</span>
+        朱婷婷：11.27 作品广场增加本地演示数据兜底
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-12-04 13:54</span>
+        <span class="ztt_gl-hash">44da13e</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--commit">commit</span>
+        朱婷婷：新增四级项目一/三报告窗口预览与 11.27 美图秀秀作品广场
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-12-04 13:48</span>
+        <span class="ztt_gl-hash">42842c9</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--commit">commit</span>
+        朱婷婷：发布成果物汇总首页并补充 llm/swiper 目录页面
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-12-04 13:38</span>
+        <span class="ztt_gl-hash">cccd03c</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--commit">commit</span>
+        朱婷婷：新增 LLM 应用作业文档与实践测试展示页，补全课程作业三步、知识库/图像识别/语音识别模块与验收清单；整理成果汇总入口
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-11-25 15:28</span>
+        <span class="ztt_gl-hash">87ef60c</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--commit">commit</span>
+        朱婷婷：新增移动端触摸事件课堂实践四任务（任务一二三四）及验收视频
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-11-18 14:21</span>
+        <span class="ztt_gl-hash">aadb530</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--commit">commit</span>
+        朱婷婷：撤销 task3 外置 JS，恢复内联脚本
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-11-13 14:35</span>
+        <span class="ztt_gl-hash">4438944</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--commit">commit</span>
+        朱婷婷：新增 .gitignore，忽略编辑器分享缓存目录
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-11-13 14:34</span>
+        <span class="ztt_gl-hash">54df08a</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--commit">commit</span>
+        朱婷婷：合并 zhutingting525 项目源码（去除内层仓库，统一归入主仓库）
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-11-13 14:33</span>
+        <span class="ztt_gl-hash">0e6705f</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--commit">commit</span>
+        朱婷婷：任务一二三 JS 拆分为外部文件（swiper/js/ztt-task1~3.js）
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-11-13 14:32</span>
+        <span class="ztt_gl-hash">9c961aa</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--commit">commit</span>
+        朱婷婷：将 swiper 展示台移至仓库根目录 swiper/，缩短作业访问链接
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-11-13 14:23</span>
+        <span class="ztt_gl-hash">21cdc90</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--commit">commit</span>
+        朱婷婷：提交剩余页面与资源（诗词图鉴、字体图标样本、数据服务器与 Swiper 库）
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-11-13 14:17</span>
+        <span class="ztt_gl-hash">3bbdaa8</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--commit">commit</span>
+        朱婷婷：提交高级网页任务一二三 swiper 系列页面（三大任务与轮播图素材）
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-11-13 14:15</span>
+        <span class="ztt_gl-hash">80df994</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--commit">commit</span>
+        Merge branch 'main' of https://github.com/yamei-hub/zhutingting into main
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-11-04 11:13</span>
+        <span class="ztt_gl-hash">759b6b3</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      <span class="ztt_gl-connector"></span>
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--commit">commit</span>
+        网页作业提交
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-11-04 11:06</span>
+        <span class="ztt_gl-hash">9339e0d</span>
+      </div>
+    </div>
+  </li>
+  <li class="ztt_gl-item">
+    <div class="ztt_gl-line">
+      <span class="ztt_gl-dot"></span>
+      
+    </div>
+    <div class="ztt_gl-main">
+      <div class="ztt_gl-msg">
+        <span class="ztt_gl-badge ztt_gl-badge--commit">commit</span>
+        Initial commit
+      </div>
+      <div class="ztt_gl-meta">
+        <span class="ztt_gl-author">朱婷婷</span>
+        <span>提交于 2026-11-04 11:02</span>
+        <span class="ztt_gl-hash">338ded7</span>
+      </div>
+    </div>
+  </li></ul>
+  <div class="ztt_gl-foot">美图秀秀移动端全栈网站 · Node.js + Express + MySQL</div>
+</div>
+</body>
+</html>
