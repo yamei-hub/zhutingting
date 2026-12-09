@@ -1,7 +1,7 @@
 /**
  * 姓名：朱婷婷 | 学号：24002120525
  * 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
- * 文件：在线编辑器脚本（Canvas 滤镜、预设、下载、AI 建议）
+ * 文件：AI 修图脚本（Canvas 滤镜、预设、下载、AI 对话建议）
  */
 
 const ztt_editorImage = new Image();
@@ -119,48 +119,105 @@ function ztt_reset() {
   ztt_toast('已恢复原图效果');
 }
 
-// 函数功能：调用 AI 接口生成修图建议
-async function ztt_editorAi() {
-  const title = document.getElementById('ztt_aiTitle').value.trim() || '我的修图作品';
-  const category = document.getElementById('ztt_aiCategory').value;
-  const style = document.getElementById('ztt_aiStyle').value;
-  const btn = document.getElementById('ztt_aiBtn');
-  const result = document.getElementById('ztt_aiResult');
-  btn.disabled = true;
-  btn.innerHTML = '<i class="fa-solid fa-spinner ztt_spin"></i> 生成中…';
-  result.classList.add('show');
-  result.textContent = 'AI 正在分析，请稍候…';
-  const res = await ztt_request('/ai/suggest', {
-    method: 'POST',
-    body: JSON.stringify({ title, category, style })
-  });
-  btn.disabled = false;
-  btn.innerHTML = '<i class="fa-solid fa-wand-magic-sparkles"></i>生成建议';
-  result.textContent = res.code === 0
-    ? (res.data.source === 'llm' ? '【大模型生成】\n' : '') + res.data.content
-    : '生成失败：' + (res.msg || '请稍后重试');
+// 函数功能：向 AI 对话区追加一条消息，返回消息元素
+function ztt_addAiMessage(role, text) {
+  const log = document.getElementById('ztt_aiChatLog');
+  const msg = document.createElement('div');
+  msg.className = 'ztt_ai-msg ztt_ai-msg--' + role;
+  msg.textContent = text;
+  log.appendChild(msg);
+  log.scrollTop = log.scrollHeight;
+  return msg;
 }
 
-// 函数功能：从详情页跳转带入同款作品封面与信息
+// 函数功能：根据用户描述推断作品分类
+function ztt_inferCategory(text) {
+  if (/风景|天空|山|海|日落|晚霞/.test(text)) return '风景调色';
+  if (/美食|蛋糕|咖啡|甜品|食物/.test(text)) return '美食滤镜';
+  if (/猫|狗|宠物/.test(text)) return '萌宠日常';
+  return '人像美容';
+}
+
+// 函数功能：根据用户描述推断修图风格
+function ztt_inferStyle(text) {
+  if (/胶片/.test(text)) return '日系胶片';
+  if (/赛博|霓虹/.test(text)) return '赛博潮流';
+  if (/电影/.test(text)) return '电影感';
+  if (/奶油|甜/.test(text)) return '奶油甜妹';
+  return '自然清透';
+}
+
+// 函数功能：发送一句话修图需求，调用大模型并显示建议
+async function ztt_sendAiPrompt(prompt) {
+  const text = (prompt || '').trim();
+  if (!text) {
+    ztt_toast('先说说你想怎么修', 'error');
+    return;
+  }
+  ztt_addAiMessage('user', text);
+  const reply = ztt_addAiMessage('bot', 'AI 正在分析，请稍候…');
+  try {
+    const res = await ztt_request('/ai/suggest', {
+      method: 'POST',
+      body: JSON.stringify({
+        title: text,
+        category: ztt_inferCategory(text),
+        style: ztt_inferStyle(text)
+      })
+    });
+    if (res.code === 0) {
+      const prefix = res.data.source === 'llm' ? '【大模型生成】\n' : '【本地建议】\n';
+      reply.textContent = prefix + res.data.content;
+    } else {
+      reply.textContent = '生成失败：' + (res.msg || '请稍后重试');
+    }
+  } catch (error) {
+    reply.textContent = '网络异常，请确认后端服务已启动';
+  }
+  const log = document.getElementById('ztt_aiChatLog');
+  log.scrollTop = log.scrollHeight;
+}
+
+// 函数功能：绑定 AI 对话输入框与快捷指令
+function ztt_bindAiChat() {
+  document.getElementById('ztt_aiForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const input = document.getElementById('ztt_aiPrompt');
+    const value = input.value.trim();
+    input.value = '';
+    ztt_sendAiPrompt(value);
+  });
+  document.querySelectorAll('#ztt_aiChips button').forEach(btn => {
+    btn.addEventListener('click', () => ztt_sendAiPrompt(btn.dataset.prompt));
+  });
+}
+
+// 函数功能：从详情页或设计室带入作品封面、标题或提示词
 async function ztt_loadFromWork() {
   const workId = ztt_getQuery('work');
-  if (!workId) return;
-  const res = await ztt_request('/works/detail?id=' + encodeURIComponent(workId));
-  if (res.code !== 0) return;
-  const detail = res.data.detail;
-  document.getElementById('ztt_aiTitle').value = detail.title;
-  document.getElementById('ztt_aiCategory').value = detail.category_name;
-  ztt_showImage(detail.cover_img);
+  if (workId) {
+    const res = await ztt_request('/works/detail?id=' + encodeURIComponent(workId));
+    if (res.code === 0) {
+      const detail = res.data.detail;
+      ztt_showImage(detail.cover_img);
+      ztt_addAiMessage('bot', '已载入「' + detail.title + '」，可以继续告诉我你想怎么修。');
+    }
+  }
+  const prompt = ztt_getQuery('prompt');
+  if (prompt) {
+    document.getElementById('ztt_aiPrompt').value = prompt;
+    ztt_sendAiPrompt(prompt);
+  }
 }
 
-// 函数功能：编辑器初始化入口
+// 函数功能：AI 修图页初始化入口
 function ztt_editorInit() {
   ztt_bindUpload();
   ztt_bindPresets();
   ztt_bindSliders();
+  ztt_bindAiChat();
   document.getElementById('ztt_downloadBtn').addEventListener('click', ztt_download);
   document.getElementById('ztt_resetBtn').addEventListener('click', ztt_reset);
-  document.getElementById('ztt_aiBtn').addEventListener('click', ztt_editorAi);
   ztt_syncSliderText();
   ztt_loadFromWork();
 }

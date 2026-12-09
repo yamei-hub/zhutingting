@@ -4,14 +4,14 @@
   作者：朱婷婷
   建立时间：2026-12-04
   使用大模型：DeepSeek-V4.1-Flash
-  功能名称：在线图片编辑器（Canvas 实时滤镜、预设、下载、AI 修图建议）
+  功能名称：AI 修图页（Canvas 实时滤镜、预设、下载、AI 对话修图建议）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="description" content="美图秀秀在线修图：亮度、对比度、饱和度实时调节，一键下载">
-  <title>在线修图 · 美图秀秀</title>
+  <meta name="description" content="美图秀秀 AI 修图：上传图片，用一句话描述修图需求，实时滤镜调节并下载">
+  <title>AI 修图 · 美图秀秀</title>
   <link rel="icon" href="images/ui/ztt_logo.svg">
   <link rel="stylesheet" href="fonts/css/all.min.css">
   <link rel="stylesheet" href="css/zhutingting.css">
@@ -22,7 +22,7 @@
     <a class="ztt_icon-btn" href="index.html" aria-label="返回首页">
       <i class="fa-solid fa-chevron-left"></i>
     </a>
-    <span class="ztt_header-title">在线修图</span>
+    <span class="ztt_header-title">AI 修图</span>
     <button class="ztt_icon-btn" type="button" id="ztt_resetBtn" aria-label="重置">
       <i class="fa-solid fa-rotate-left"></i>
     </button>
@@ -32,7 +32,7 @@
     <section class="ztt_editor-stage" id="ztt_stage">
       <div class="ztt_editor-empty" id="ztt_editorEmpty">
         <i class="fa-regular fa-image"></i>
-        上传一张照片，开始你的修图
+        上传一张照片，或直接对 AI 说出修图需求
         <br>
         <label class="ztt_upload-btn" for="ztt_fileInput">
           <i class="fa-solid fa-arrow-up-from-bracket"></i> 选择图片
@@ -76,33 +76,29 @@
       <p class="ztt_ai-tip" style="margin:0">提示：先上传图片，再拖动滑杆实时预览；移动端建议使用 2000px 以内的图片。</p>
     </section>
 
-    <section class="ztt_ai-box">
-      <div class="ztt_ai-head"><i class="fa-solid fa-robot"></i>AI 修图建议</div>
-      <p class="ztt_ai-tip">填写作品信息，获取专属参数建议（未配置大模型 Key 时自动使用本地规则）。</p>
-      <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:8px;margin-bottom:8px">
-        <input class="ztt_input" type="text" id="ztt_aiTitle" placeholder="作品标题，如：夏日人像" style="height:40px">
-        <select class="ztt_select" id="ztt_aiCategory" style="height:40px">
-          <option value="人像美容">人像美容</option>
-          <option value="风景调色">风景调色</option>
-          <option value="美食滤镜">美食滤镜</option>
-          <option value="萌宠日常">萌宠日常</option>
-          <option value="拼图模板">拼图模板</option>
-          <option value="证件照">证件照</option>
-        </select>
+    <section class="ztt_ai-chat">
+      <div class="ztt_ai-chat-head">
+        <span><i class="fa-solid fa-wand-magic-sparkles"></i> 美图秀秀 AI 助手</span>
+        <small>一句话，简单出片</small>
       </div>
-      <div style="display:flex;gap:8px">
-        <select class="ztt_select" id="ztt_aiStyle" style="height:40px;flex:1">
-          <option value="自然清透">自然清透</option>
-          <option value="电影感">电影感</option>
-          <option value="日系胶片">日系胶片</option>
-          <option value="赛博潮流">赛博潮流</option>
-          <option value="奶油甜妹">奶油甜妹</option>
-        </select>
-        <button class="ztt_btn ztt_btn--sm" type="button" id="ztt_aiBtn" style="height:40px">
-          <i class="fa-solid fa-wand-magic-sparkles"></i>生成建议
+      <div class="ztt_ai-chat-log" id="ztt_aiChatLog">
+        <div class="ztt_ai-msg ztt_ai-msg--bot">上传图片，或直接告诉我你想怎么修，例如“把背景换成晚霞”。</div>
+      </div>
+      <div class="ztt_ai-chips" id="ztt_aiChips">
+        <button type="button" data-prompt="让照片变清晰">变清晰</button>
+        <button type="button" data-prompt="把照片扩图到 16:9">扩图</button>
+        <button type="button" data-prompt="消除路人杂物">路人杂物消除</button>
+        <button type="button" data-prompt="自动抠出人物">抠图</button>
+      </div>
+      <form class="ztt_ai-inputbar" id="ztt_aiForm">
+        <label class="ztt_ai-upload" for="ztt_fileInput" aria-label="上传图片">
+          <i class="fa-regular fa-image"></i>
+        </label>
+        <input type="text" id="ztt_aiPrompt" placeholder="上传图片或发送修图要求" autocomplete="off">
+        <button type="submit" aria-label="发送">
+          <i class="fa-solid fa-arrow-up"></i>
         </button>
-      </div>
-      <div class="ztt_ai-result" id="ztt_aiResult"></div>
+      </form>
     </section>
 
     <footer class="ztt_footer">
@@ -115,6 +111,7 @@
     <a class="ztt_nav-item" data-nav="home" href="index.html"><i class="fa-solid fa-house"></i><span>首页</span></a>
     <a class="ztt_nav-item" data-nav="list" href="list.html"><i class="fa-solid fa-images"></i><span>模板</span></a>
     <a class="ztt_nav-item active" data-nav="editor" href="editor.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>修图</span></a>
+    <a class="ztt_nav-item" data-nav="design" href="design.html"><i class="fa-solid fa-palette"></i><span>设计室</span></a>
     <a class="ztt_nav-item" data-nav="profile" href="profile.html"><i class="fa-regular fa-user"></i><span>我的</span></a>
   </nav>
 </div>
