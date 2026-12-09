@@ -368,6 +368,74 @@ ol {
 .ztt_tool:nth-child(4) i { color: #3fb6c9; }
 .ztt_tool:nth-child(5) i { color: #e0559b; }
 
+/* ============ 首页设计室入口 ============ */
+.ztt_design-entry {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 18px 16px 0;
+  padding: 20px 20px;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #2b1745, #7a3f8f 55%, #ff5c8a);
+  color: #fff;
+  box-shadow: 0 14px 28px rgba(76, 43, 120, 0.2);
+  overflow: hidden;
+  position: relative;
+}
+
+.ztt_design-entry::after {
+  content: "";
+  position: absolute;
+  right: -30px;
+  top: -40px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.ztt_design-entry > div {
+  position: relative;
+  z-index: 1;
+}
+
+.ztt_design-entry-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+.ztt_design-entry h3 {
+  margin: 8px 0 4px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.ztt_design-entry p {
+  font-size: 11px;
+  opacity: 0.82;
+}
+
+.ztt_design-entry > i {
+  position: relative;
+  z-index: 1;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  flex-shrink: 0;
+}
+
 /* ============ 分区标题 ============ */
 .ztt_section {
   margin: 24px 16px 0;
@@ -575,6 +643,119 @@ ol {
   color: #fff;
   font-size: 12px;
   font-weight: 600;
+}
+
+/* ============ 图库顶部标签 ============ */
+.ztt_gallery-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 16px 0;
+}
+
+.ztt_gallery-tabs {
+  flex: 1;
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ztt_gallery-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.ztt_gallery-tabs button {
+  position: relative;
+  flex-shrink: 0;
+  padding: 6px 0 8px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #9b91aa;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+.ztt_gallery-tabs button.active {
+  color: var(--ztt-deep);
+}
+
+.ztt_gallery-tabs button.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 18px;
+  height: 3px;
+  border-radius: 3px;
+  transform: translateX(-50%);
+  background: var(--ztt-gradient);
+}
+
+.ztt_gallery-search {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ztt-pink);
+  box-shadow: 0 4px 12px rgba(76, 43, 120, 0.08);
+  flex-shrink: 0;
+}
+
+.ztt_card-link {
+  display: block;
+  color: inherit;
+}
+
+.ztt_card-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px 10px;
+}
+
+.ztt_card-star {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--ztt-line);
+  color: #b4a9c2;
+  flex-shrink: 0;
+}
+
+.ztt_card-star.active {
+  color: #ffb300;
+  border-color: #ffe1a1;
+}
+
+.ztt_card-use-num {
+  flex: 1;
+  font-size: 10px;
+  color: var(--ztt-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ztt_card-use {
+  padding: 5px 12px;
+  border-radius: 14px;
+  background: var(--ztt-gradient);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ztt_card-body {
+  padding-bottom: 8px;
 }
 
 /* ============ 分页 ============ */
@@ -1340,6 +1521,144 @@ ol {
 .ztt_ai-result.show {
   display: block;
   animation: ztt_fadeUp 0.4s ease;
+}
+
+/* ============ AI 对话修图 ============ */
+.ztt_ai-chat {
+  margin: 14px 16px 0;
+  padding: 16px;
+  border-radius: 22px;
+  background: linear-gradient(150deg, #fff2f7, #efe8ff);
+  border: 1px solid #ffe0ec;
+}
+
+.ztt_ai-chat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--ztt-deep);
+}
+
+.ztt_ai-chat-head i {
+  color: var(--ztt-purple);
+  margin-right: 5px;
+}
+
+.ztt_ai-chat-head small {
+  font-size: 10px;
+  font-weight: 500;
+  color: #9b8bab;
+}
+
+.ztt_ai-chat-log {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 190px;
+  overflow-y: auto;
+  margin: 12px 0 10px;
+  padding-right: 2px;
+}
+
+.ztt_ai-msg {
+  max-width: 88%;
+  padding: 9px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  line-height: 1.75;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ztt_ai-msg--bot {
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.9);
+  color: #5c526b;
+  border-bottom-left-radius: 4px;
+  box-shadow: 0 4px 12px rgba(76, 43, 120, 0.05);
+}
+
+.ztt_ai-msg--user {
+  align-self: flex-end;
+  background: var(--ztt-gradient);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.ztt_ai-chips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+}
+
+.ztt_ai-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.ztt_ai-chips button {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid #ffe0ec;
+  font-size: 11px;
+  color: #7a5f86;
+}
+
+.ztt_ai-chips button:hover {
+  background: #fff;
+  color: var(--ztt-pink);
+}
+
+.ztt_ai-inputbar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 10px;
+  padding: 5px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(76, 43, 120, 0.08);
+}
+
+.ztt_ai-upload {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff0f6;
+  color: var(--ztt-pink);
+  font-size: 14px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.ztt_ai-inputbar input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: 12px;
+  color: var(--ztt-text);
+}
+
+.ztt_ai-inputbar button[type="submit"] {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--ztt-gradient);
+  color: #fff;
+  font-size: 14px;
+  flex-shrink: 0;
 }
 
 /* ============ 关于页 ============ */

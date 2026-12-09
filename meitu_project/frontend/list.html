@@ -4,7 +4,7 @@
   作者：朱婷婷
   建立时间：2026-12-04
   使用大模型：DeepSeek-V4.1-Flash
-  功能名称：模板列表页（分类筛选、关键词搜索、分页）
+  功能名称：图库模板列表页（配方分类、搜索、分页、同款使用）
 -->
 <html lang="zh-CN">
 <head>
@@ -33,6 +33,18 @@
   </header>
 
   <main>
+    <div class="ztt_gallery-head">
+      <div class="ztt_gallery-tabs" id="ztt_galleryTabs">
+        <button type="button" class="active" data-view="recipe">配方</button>
+        <button type="button" data-view="material">素材库</button>
+        <button type="button" data-view="gallery">画廊</button>
+        <button type="button" data-view="new">最新玩法</button>
+      </div>
+      <a class="ztt_gallery-search" href="search.html" aria-label="搜索">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </a>
+    </div>
+
     <div class="ztt_filter-wrap">
       <div class="ztt_filter" id="ztt_categoryTabs"></div>
     </div>
@@ -68,6 +80,7 @@
     <a class="ztt_nav-item" data-nav="home" href="index.html"><i class="fa-solid fa-house"></i><span>首页</span></a>
     <a class="ztt_nav-item active" data-nav="list" href="list.html"><i class="fa-solid fa-images"></i><span>模板</span></a>
     <a class="ztt_nav-item" data-nav="editor" href="editor.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>修图</span></a>
+    <a class="ztt_nav-item" data-nav="design" href="design.html"><i class="fa-solid fa-palette"></i><span>设计室</span></a>
     <a class="ztt_nav-item" data-nav="profile" href="profile.html"><i class="fa-regular fa-user"></i><span>我的</span></a>
   </nav>
 </div>

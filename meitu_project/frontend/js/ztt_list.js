@@ -1,7 +1,7 @@
 /**
  * 姓名：朱婷婷 | 学号：24002120525
  * 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
- * 文件：模板列表页脚本（分类 tab、搜索、分页）
+ * 文件：图库列表页脚本（顶部配方标签、分类筛选、搜索、分页、同款使用）
  */
 
 const ztt_listState = {
@@ -9,8 +9,40 @@ const ztt_listState = {
   size: 6,
   categoryId: ztt_getQuery('category_id'),
   keyword: ztt_getQuery('keyword'),
-  categoryName: '全部模板'
+  categoryName: '全部配方',
+  view: ztt_getQuery('view') || 'recipe'
 };
+
+let ztt_categoriesCache = [];
+
+const ztt_viewConfig = {
+  recipe: { category: '', keyword: '', title: '全部配方' },
+  material: { category: '美食滤镜', keyword: '', title: '素材库' },
+  gallery: { category: '风景调色', keyword: '', title: '画廊' },
+  new: { category: '潮流滤镜', keyword: '', title: '最新玩法' }
+};
+
+// 函数功能：切换图库顶部标签的选中状态
+function ztt_setGalleryActive(view) {
+  document.querySelectorAll('#ztt_galleryTabs button').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.view === view);
+  });
+}
+
+// 函数功能：按顶部标签切换图库内容并重新请求接口
+function ztt_applyView(view) {
+  const config = ztt_viewConfig[view] || ztt_viewConfig.recipe;
+  ztt_listState.view = view;
+  ztt_listState.page = 1;
+  ztt_listState.keyword = config.keyword;
+  const hit = ztt_categoriesCache.find(item => item.name === config.category);
+  ztt_listState.categoryId = hit ? String(hit.id) : '';
+  ztt_listState.categoryName = hit ? hit.name : config.title;
+  ztt_setGalleryActive(view);
+  ztt_renderCategoryTabs(ztt_categoriesCache);
+  ztt_updateUrl();
+  ztt_loadWorks();
+}
 
 // 函数功能：渲染分类筛选胶囊按钮
 function ztt_renderCategoryTabs(categories) {
@@ -26,7 +58,9 @@ function ztt_renderCategoryTabs(categories) {
     btn.addEventListener('click', () => {
       ztt_listState.categoryId = btn.dataset.id;
       ztt_listState.page = 1;
-      ztt_listState.categoryName = btn.dataset.name || '全部模板';
+      ztt_listState.categoryName = btn.dataset.name || '全部配方';
+      ztt_listState.view = 'custom';
+      ztt_setGalleryActive('');
       box.querySelectorAll('.ztt_chip').forEach(b => b.classList.toggle('active', b === btn));
       ztt_updateUrl();
       ztt_loadWorks();
@@ -39,6 +73,7 @@ function ztt_updateUrl() {
   const params = new URLSearchParams();
   if (ztt_listState.categoryId) params.set('category_id', ztt_listState.categoryId);
   if (ztt_listState.keyword) params.set('keyword', ztt_listState.keyword);
+  if (ztt_listState.view && ztt_listState.view !== 'recipe') params.set('view', ztt_listState.view);
   const qs = params.toString();
   history.replaceState(null, '', 'list.html' + (qs ? '?' + qs : ''));
 }
@@ -48,6 +83,7 @@ async function ztt_loadCategories() {
   const res = await ztt_request('/categories');
   if (res.code === 0) {
     const list = res.data.list || [];
+    ztt_categoriesCache = list;
     ztt_renderCategoryTabs(list);
     if (ztt_listState.categoryId) {
       const hit = list.find(item => String(item.id) === String(ztt_listState.categoryId));
@@ -118,19 +154,36 @@ async function ztt_loadWorks() {
     return;
   }
   grid.innerHTML = list.map(item => `
-    <a class="ztt_card ztt_reveal" href="detail.html?id=${item.id}">
-      <div class="ztt_card-cover">
-        <img src="${ztt_escapeHtml(item.cover_img)}" alt="${ztt_escapeHtml(item.title)}" onerror="this.onerror=null;this.src='/images/ui/ztt_placeholder.svg'">
-        ${Number(item.is_featured) === 1 ? '<span class="ztt_card-badge">精选</span>' : ''}
-      </div>
-      <div class="ztt_card-body">
-        <h3 class="ztt_card-title">${ztt_escapeHtml(item.title)}</h3>
-        <div class="ztt_card-meta">
-          <span><i class="fa-solid fa-heart"></i>${ztt_fmtNum(item.likes)}</span>
-          <span>${ztt_escapeHtml(item.category_name || '')}</span>
+    <article class="ztt_card ztt_reveal">
+      <a class="ztt_card-link" href="detail.html?id=${item.id}">
+        <div class="ztt_card-cover">
+          <img src="${ztt_escapeHtml(item.cover_img)}" alt="${ztt_escapeHtml(item.title)}" onerror="this.onerror=null;this.src='/images/ui/ztt_placeholder.svg'">
+          ${Number(item.is_featured) === 1 ? '<span class="ztt_card-badge">精选</span>' : ''}
         </div>
+        <div class="ztt_card-body">
+          <h3 class="ztt_card-title">${ztt_escapeHtml(item.title)}</h3>
+          <div class="ztt_card-meta">
+            <span><i class="fa-solid fa-heart"></i>${ztt_fmtNum(item.likes)}</span>
+            <span>${ztt_escapeHtml(item.category_name || '')}</span>
+          </div>
+        </div>
+      </a>
+      <div class="ztt_card-foot">
+        <button class="ztt_card-star" type="button" aria-label="收藏">
+          <i class="fa-regular fa-star"></i>
+        </button>
+        <span class="ztt_card-use-num">${ztt_fmtNum(item.views || 0)} 人使用</span>
+        <a class="ztt_card-use" href="editor.html?work=${item.id}">使用</a>
       </div>
-    </a>`).join('');
+    </article>`).join('');
+  grid.querySelectorAll('.ztt_card-star').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.classList.toggle('active');
+      const active = btn.classList.contains('active');
+      btn.querySelector('i').className = active ? 'fa-solid fa-star' : 'fa-regular fa-star';
+      ztt_toast(active ? '已收藏，可在个人中心查看' : '已取消收藏');
+    });
+  });
   ztt_renderPager(ztt_listState.page, ztt_listState.size, total);
 }
 
@@ -148,11 +201,24 @@ function ztt_bindListSearch() {
   });
 }
 
+// 函数功能：绑定图库顶部配方、素材库、画廊、最新玩法标签
+function ztt_bindGalleryTabs() {
+  document.querySelectorAll('#ztt_galleryTabs button').forEach(btn => {
+    btn.addEventListener('click', () => ztt_applyView(btn.dataset.view));
+  });
+}
+
 // 函数功能：列表页初始化入口
 async function ztt_listInit() {
   ztt_bindListSearch();
+  ztt_bindGalleryTabs();
   await ztt_loadCategories();
-  ztt_loadWorks();
+  if (!ztt_listState.categoryId && !ztt_listState.keyword) {
+    ztt_applyView(ztt_listState.view);
+  } else {
+    ztt_setGalleryActive('custom');
+    ztt_loadWorks();
+  }
 }
 
 document.addEventListener('DOMContentLoaded', ztt_listInit);
