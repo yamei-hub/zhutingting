@@ -1,0 +1,460 @@
+@charset "UTF-8";
+/*
+  姓名：朱婷婷 | 学号：24002120525
+  建立时间：2026-12-09
+  使用大模型：DeepSeek-V4.1-Flash
+  功能名称：设计室页面样式（深色 Hero、提示词卡片、分类胶囊、工具九宫格、模板卡片）
+*/
+
+/* ============ 页面外壳 ============ */
+.ztt_design-app {
+  overflow-x: hidden;
+}
+
+.ztt_design-app main {
+  padding: 0 16px;
+}
+
+.ztt_design-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ============ 头部 VIP 徽标 ============ */
+.ztt_design-vip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffd479 0%, #f7a83c 100%);
+  color: #6b3d03;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 10px rgba(221, 152, 45, 0.32);
+}
+
+.ztt_design-vip i {
+  font-size: 10px;
+}
+
+/* ============ 深色渐变 Hero ============ */
+.ztt_design-hero {
+  position: relative;
+  margin-top: 14px;
+  padding: 22px 20px 20px;
+  border-radius: 24px;
+  overflow: hidden;
+  color: #fff;
+  background: linear-gradient(140deg, #2a1f3d 0%, #4a2b64 52%, #8b3f86 100%);
+  box-shadow: 0 18px 36px rgba(74, 43, 100, 0.28);
+  isolation: isolate;
+}
+
+.ztt_design-hero-glow {
+  position: absolute;
+  top: -40%;
+  right: -22%;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 122, 168, 0.55) 0%, rgba(160, 107, 255, 0) 68%);
+  z-index: -1;
+}
+
+.ztt_design-hero-deco {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  font-size: 54px;
+  color: rgba(255, 255, 255, 0.08);
+  transform: rotate(-8deg);
+  z-index: -1;
+}
+
+.ztt_design-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+}
+
+.ztt_design-hero-badge i {
+  color: #ffd479;
+  font-size: 10px;
+}
+
+.ztt_design-hero-title {
+  margin: 12px 0 4px;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  line-height: 1.28;
+}
+
+.ztt_design-hero-sub {
+  margin: 0 0 16px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.ztt_design-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 19px;
+  background: #fff;
+  color: #a2337b;
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(255, 255, 255, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ztt_design-hero-btn:active {
+  transform: scale(0.96);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.16);
+}
+
+.ztt_design-hero-btn i {
+  font-size: 11px;
+  transition: transform 0.2s ease;
+}
+
+.ztt_design-hero-btn:hover i {
+  transform: translateX(3px);
+}
+
+/* ============ 提示词卡片 ============ */
+.ztt_design-prompt {
+  margin-top: 14px;
+  padding: 12px 14px 10px;
+  border-radius: 20px;
+  background: var(--ztt-card);
+  border: 1px solid var(--ztt-line);
+  box-shadow: var(--ztt-shadow);
+}
+
+.ztt_design-input {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  max-height: 96px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ztt-text);
+  resize: none;
+}
+
+.ztt_design-input::placeholder {
+  color: #b3aac0;
+}
+
+.ztt_design-prompt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.ztt_design-agent {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 14px;
+  background: var(--ztt-purple-soft);
+  color: #7c52d6;
+  font-size: 11px;
+  font-weight: 700;
+  transition: transform 0.2s ease;
+}
+
+.ztt_design-agent:active {
+  transform: scale(0.95);
+}
+
+.ztt_design-send {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--ztt-gradient);
+  color: #fff;
+  font-size: 13px;
+  box-shadow: 0 6px 14px rgba(255, 92, 138, 0.34);
+  transition: transform 0.2s ease;
+}
+
+.ztt_design-send:active {
+  transform: scale(0.92);
+}
+
+/* ============ 分类胶囊 ============ */
+.ztt_design-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.ztt_design-pill {
+  height: 30px;
+  padding: 0 14px;
+  border-radius: 15px;
+  background: #fff;
+  border: 1px solid var(--ztt-line);
+  color: var(--ztt-muted);
+  font-size: 12px;
+  transition: color 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.ztt_design-pill.active {
+  background: var(--ztt-pink-soft);
+  border-color: #ffc6d8;
+  color: var(--ztt-pink);
+  font-weight: 700;
+}
+
+/* ============ 工具九宫格（4 列 2 行） ============ */
+.ztt_design-tools {
+  margin-top: 18px;
+  padding: 16px 8px 10px;
+  border-radius: 20px;
+  background: var(--ztt-card);
+  box-shadow: var(--ztt-shadow);
+}
+
+.ztt_design-tools-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px 4px;
+}
+
+.ztt_design-tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  min-width: 0;
+}
+
+.ztt_design-tool-icon {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  background: linear-gradient(150deg, #fff0f5 0%, #f3edff 100%);
+  color: #b1549a;
+  font-size: 17px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ztt_design-tool:hover .ztt_design-tool-icon,
+.ztt_design-tool:active .ztt_design-tool-icon {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 8px 16px rgba(160, 107, 255, 0.18);
+}
+
+.ztt_design-tool-name {
+  font-size: 11px;
+  color: var(--ztt-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+/* ============ 模板区 ============ */
+.ztt_design-tpl {
+  margin-top: 20px;
+}
+
+.ztt_design-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ztt_design-tab {
+  position: relative;
+  padding: 5px 2px;
+  margin-right: 10px;
+  font-size: 12px;
+  color: var(--ztt-muted);
+  transition: color 0.2s ease;
+}
+
+.ztt_design-tab.active {
+  color: var(--ztt-text);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.ztt_design-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -1px;
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--ztt-gradient);
+  transform: translateX(-50%);
+}
+
+.ztt_design-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.ztt_design-card {
+  min-width: 0;
+  padding: 6px 6px 8px;
+  border-radius: 16px;
+  background: var(--ztt-card);
+  border: 1px solid var(--ztt-line);
+  box-shadow: 0 6px 16px rgba(76, 43, 120, 0.06);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.ztt_design-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 22px rgba(76, 43, 120, 0.12);
+}
+
+.ztt_design-card-media {
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f4f1f9;
+}
+
+.ztt_design-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ztt_design-card-title {
+  margin: 7px 1px 2px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ztt-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ztt_design-card-meta {
+  margin: 0 1px 7px;
+  font-size: 10px;
+  color: var(--ztt-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ztt_design-card-meta i {
+  margin-right: 3px;
+  font-size: 9px;
+}
+
+.ztt_design-card-btn {
+  display: block;
+  height: 26px;
+  line-height: 26px;
+  text-align: center;
+  border-radius: 13px;
+  background: var(--ztt-pink-soft);
+  color: var(--ztt-pink);
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ztt_design-card-btn:hover {
+  background: var(--ztt-gradient);
+  color: #fff;
+}
+
+/* ============ 轻提示 ============ */
+.ztt_design-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 108px;
+  transform: translate(-50%, 16px);
+  max-width: 76%;
+  padding: 9px 18px;
+  border-radius: 20px;
+  background: rgba(36, 28, 49, 0.9);
+  color: #fff;
+  font-size: 12px;
+  text-align: center;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s ease;
+}
+
+.ztt_design-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ============ 小屏适配（390–480px） ============ */
+@media (max-width: 400px) {
+  .ztt_design-app main {
+    padding: 0 12px;
+  }
+
+  .ztt_design-hero-title {
+    font-size: 22px;
+  }
+
+  .ztt_design-hero-deco {
+    display: none;
+  }
+
+  .ztt_design-cards {
+    gap: 8px;
+  }
+
+  .ztt_design-tool-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .ztt_design-tool-name {
+    font-size: 10px;
+  }
+}
