@@ -135,3 +135,33 @@
 - 产出/修改：查看参考截图，按移动端信息架构继续优化前台页面。
 
 ---
+
+## 2026-12-09 13:47:24
+
+- 模型：DeepSeek-V4.1-Flash
+- 提示词内容：好的，创建可视化页面
+- 产出：新增接口测试可视化页面（api-test.html + ztt_api_test.css + ztt_api_test.js）
+
+## 2026-12-09 14:09:42
+
+- 模型：DeepSeek-V4.1-Flash
+- 提示词内容：我的github又打不开了（2.2.6 Git 提交记录截图）
+- 产出：新增本地 Git 提交记录页面 git-log.html，无需 GitHub 即可截图
+
+## 2026-12-09 14:14:29
+
+- 模型：DeepSeek-V4.1-Flash
+- 提示词内容：这个是Git 提交记录截图吗，需要全部截完吗。发布网址在线访问截图呢。
+- 产出：部署美图秀秀项目到公网 https://37ongflqex1y8q9r0yl.traesite.cn（FunctionWeb，云端 mock 数据），确认 Git 截图无需全截
+
+## 2026-12-09 15:20:47
+
+- 模型：DeepSeek-V4.1-Flash
+- 提示词内容：根据指导书检查项目报告还缺少什么、有什么错误；全栈 AGENTS 的内容根据三级项目的要求再加一些规则，然后检查这些规则有没有严格符合；查看我有什么错误、缺少；参考全栈初始化课程 https://spontaneous-valkyrie-4e4229.netlify.app/fullstack-init-lesson
+- 产出/修改：① 对照指导书 + 全栈课程全面审计项目报告与代码合规性；② AGENTS.md 新增第十四节（Node.js 24+、每表 ≥8 条测试数据、/api/health、start.bat 规范、密钥安全含 Git 远程禁嵌 Token、database.html 验收、提交前自查清单）；③ ztt_init.sql 补足 ztt_users 至 8 条、ztt_categories 至 8 条，并同步追加 ztt_database.md；④ 清除 Git 远程地址中的明文 Token。
+
+## 2026-12-09 15:35:00
+
+- 模型：DeepSeek-V4.1-Flash
+- 提示词内容：继续完成审计发现的缺失项修复：实现 database.html 数据库连接测试验收页；隔离辅助调试页避免被判为无关文件；登记新接口文档；本地启动验证。
+- 产出/修改：① 新建 frontend/database.html（页头注释/viewport/页头主体页脚齐全）+ css/ztt_database.css + js/ztt_database.js，调用 POST /api/db/test-connection，成功显示 MySQL 版本、失败显示错误信息、不白屏、控制台输出 [数据库测试] 日志；② backend/app.js 新增 POST /api/db/test-connection 路由，config/ztt_db.js 新增 ztt_testCustomConnection（一次性连接、不污染连接池，开启 allowPublicKeyRetrieval 以兼容 MySQL 8/9 默认 caching_sha2_password），ztt_interface.md 追加第 14 节接口说明；③ api-test.html / db-schema.html / git-log.html 移至 frontend/devtools/ 并修正相对路径为 ../，about.html 新增「开发与验收」面板、index.html 顶部加低干扰 DB 小入口，AGENTS.md 14.3 同步为完成态；④ 本地启动验证：/api/health 返回 db=connected，正确凭据返回 version=9.0.1，错误密码返回 Access denied，浏览器冒烟测试渲染/失败提示/控制台日志 3/3 PASS。

@@ -5,6 +5,7 @@
 > 统一响应格式：`{ "code": 0, "msg": "提示", "data": {} }`；`code=0` 成功，`401` 未登录，`403` 无权限。
 > 需要登录的接口统一携带请求头：`Authorization: Bearer <token>`。
 > 服务地址：`http://localhost:8525`
+> 字段说明：指导书示例的统一响应提示字段写作 `message`，本项目为保持前后端内部一致，统一使用 `msg`（含义与 `message` 完全相同），所有接口均统一为此字段。
 
 ## 一、公共接口
 
@@ -217,3 +218,30 @@
 修改记录：
 
 - 2026-12-04 14:40 初版：完成前台作品/分类/用户/注册登录/AI 与后台三实体 CRUD、统计接口。
+- 2026-12-09 新增数据库连接测试接口（用于 database.html 验收页），并在文档头部说明本项目统一响应提示字段为 `msg`。
+
+### 14. 数据库连接测试（database.html 验收页）
+
+- 路径：`POST /api/db/test-connection`
+- 鉴权：否（公开，仅用于连接测试）
+- 请求体（JSON）：
+
+| 字段 | 类型 | 必填 | 说明 |
+|---|---|---|---|
+| host | string | 否 | 主机，默认 localhost |
+| port | number | 否 | 端口，默认 3306 |
+| database | string | 否 | 数据库名 |
+| user | string | 是 | 用户名 |
+| password | string | 否 | 密码 |
+
+- 成功响应示例：
+
+```json
+{ "code": 0, "msg": "数据库连接成功", "data": { "connected": true, "version": "8.0.33" } }
+```
+
+- 失败响应示例：
+
+```json
+{ "code": 500, "msg": "数据库连接失败：Access denied for user 'root'@'localhost'", "data": { "connected": false } }
+```
