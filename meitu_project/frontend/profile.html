@@ -31,7 +31,7 @@
   <main>
     <section class="ztt_profile-head">
       <div class="ztt_profile-user">
-        <img src="images/ui/ztt_avatar.svg" alt="用户头像" id="ztt_profileAvatar">
+        <img src="images/ui/ztt_avatar.svg" alt="用户头像" id="ztt_profileAvatar" onerror="this.onerror=null;this.src='images/ui/ztt_placeholder.svg';">
         <div>
           <div class="ztt_profile-name">
             <span id="ztt_profileName">加载中…</span>
@@ -59,7 +59,7 @@
         <i class="fa-solid fa-gauge-high"></i><span>后台管理</span><i class="fa-solid fa-chevron-right ztt_arrow"></i>
       </a>
       <button class="ztt_menu-item" type="button" id="ztt_editBtn">
-        <i class="fa-solid fa-user-pen"></i><span>编辑资料</span><i class="fa-solid fa-chevron-right ztt_arrow"></i>
+        <i class="fa-regular fa-user-pen"></i><span>编辑资料</span><i class="fa-solid fa-chevron-right ztt_arrow"></i>
       </button>
       <a class="ztt_menu-item" href="about.html">
         <i class="fa-solid fa-circle-info"></i><span>关于本站</span><i class="fa-solid fa-chevron-right ztt_arrow"></i>
@@ -70,7 +70,7 @@
     </section>
 
     <section class="ztt_panel ztt_hidden" id="ztt_editPanel">
-      <h2 class="ztt_panel-title"><i class="fa-solid fa-user-pen"></i>编辑资料</h2>
+      <h2 class="ztt_panel-title"><i class="fa-regular fa-user-pen"></i>编辑资料</h2>
       <form id="ztt_profileForm">
         <div class="ztt_field">
           <label for="ztt_editNickname">昵称</label>
@@ -107,10 +107,10 @@
 
   <nav class="ztt_bottom-nav">
     <a class="ztt_nav-item" data-nav="home" href="index.html"><i class="fa-solid fa-house"></i><span>首页</span></a>
-    <a class="ztt_nav-item" data-nav="list" href="list.html"><i class="fa-solid fa-images"></i><span>模板</span></a>
-    <a class="ztt_nav-item" data-nav="editor" href="editor.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>修图</span></a>
+    <a class="ztt_nav-item" data-nav="list" href="list.html"><i class="fa-solid fa-images"></i><span>图库</span></a>
+    <a class="ztt_nav-item" data-nav="editor" href="editor.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI 修图</span></a>
     <a class="ztt_nav-item" data-nav="design" href="design.html"><i class="fa-solid fa-palette"></i><span>设计室</span></a>
-    <a class="ztt_nav-item active" data-nav="profile" href="profile.html"><i class="fa-solid fa-user"></i><span>我的</span></a>
+    <a class="ztt_nav-item active" data-nav="profile" href="profile.html"><i class="fa-regular fa-user"></i><span>我</span></a>
   </nav>
 </div>
 
