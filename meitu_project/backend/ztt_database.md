@@ -143,3 +143,20 @@ CREATE TABLE ztt_works (
 ## 五、变更记录
 
 - 2026-12-04 14:40 初版：创建 ztt_users、ztt_categories、ztt_works 三张表；写入 4 个用户、6 个分类、8 条作品；执行成功并验证前后端接口可读。
+- 2026-12-09 补足测试数据至每表不少于 8 条（依据《三级项目实验指导书》与全栈课程"每表至少 8 条有意义测试数据"要求）。新增 SQL 如下（已同步写入 `backend/sql/ztt_init.sql`，该文件为权威可执行脚本）：
+
+```sql
+-- ztt_users 新增 4 条（密码均为 ztt123456，复用同一 scrypt 哈希）
+INSERT INTO ztt_users (username, password, nickname, avatar, phone, email, role) VALUES
+('ztt_yu',   'scrypt$67502f9a2689f7dd57579eb1f0c0e830$3a82bd16985b5bf0be3ef2b5e905523a6650bf3c07d9b9740085355be1b05d43e367e614a930dd65f88673119dd461f5c65f6633689ca5c119aa021751728248', '小鱼', '/images/ui/ztt_avatar.svg', '13866667777', 'yu@ztt-meitu.com',   'user'),
+('ztt_qi',   'scrypt$67502f9a2689f7dd57579eb1f0c0e830$3a82bd16985b5bf0be3ef2b5e905523a6650bf3c07d9b9740085355be1b05d43e367e614a930dd65f88673119dd461f5c65f6633689ca5c119aa021751728248', '琪琪', '/images/ui/ztt_avatar.svg', '13877778888', 'qi@ztt-meitu.com',   'user'),
+('ztt_feng', 'scrypt$67502f9a2689f7dd57579eb1f0c0e830$3a82bd16985b5bf0be3ef2b5e905523a6650bf3c07d9b9740085355be1b05d43e367e614a930dd65f88673119dd461f5c65f6633689ca5c119aa021751728248', '风风', '/images/ui/ztt_avatar.svg', '13888889999', 'feng@ztt-meitu.com', 'user'),
+('ztt_chen', 'scrypt$67502f9a2689f7dd57579eb1f0c0e830$3a82bd16985b5bf0be3ef2b5e905523a6650bf3c07d9b9740085355be1b05d43e367e614a930dd65f88673119dd461f5c65f6633689ca5c119aa021751728248', '晨晨', '/images/ui/ztt_avatar.svg', '13899990000', 'chen@ztt-meitu.com', 'user');
+
+-- ztt_categories 新增 2 条
+INSERT INTO ztt_categories (name, icon, sort_no, status) VALUES
+('黑白胶片', 'fa-solid fa-camera-retro', 70, 1),
+('证件照',   'fa-solid fa-id-card',      80, 1);
+```
+
+> 至此三张表测试数据均为 8 条：ztt_users 8、ztt_categories 8、ztt_works 8，满足每表 ≥8 条要求。完整重建请直接执行 `backend/sql/ztt_init.sql`。

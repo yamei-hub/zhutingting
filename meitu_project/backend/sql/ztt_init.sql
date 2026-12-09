@@ -81,7 +81,11 @@ INSERT INTO ztt_users (username, password, nickname, avatar, phone, email, role)
 ('ztt_admin', 'scrypt$6a3eadf8f678af0e6529baae0b6248ba$8e4146426582f14abf2aba192f16a20cc4dc0bd67786a4bdb12e046e5900a9c96513d18e7c4855679549a05000d4a4b3f73cdac6c21afec03640749ee5f8ae26', '美图管理员', '/images/ui/ztt_avatar.svg', '13800000000', 'admin@ztt-meitu.com', 'admin'),
 ('ztt_ting', 'scrypt$67502f9a2689f7dd57579eb1f0c0e830$3a82bd16985b5bf0be3ef2b5e905523a6650bf3c07d9b9740085355be1b05d43e367e614a930dd65f88673119dd461f5c65f6633689ca5c119aa021751728248', '婷婷', '/images/ui/ztt_avatar.svg', '13811112222', 'ting@ztt-meitu.com', 'user'),
 ('ztt_man', 'scrypt$67502f9a2689f7dd57579eb1f0c0e830$3a82bd16985b5bf0be3ef2b5e905523a6650bf3c07d9b9740085355be1b05d43e367e614a930dd65f88673119dd461f5c65f6633689ca5c119aa021751728248', '小满', '/images/ui/ztt_avatar.svg', '13833334444', 'man@ztt-meitu.com', 'user'),
-('ztt_lu', 'scrypt$67502f9a2689f7dd57579eb1f0c0e830$3a82bd16985b5bf0be3ef2b5e905523a6650bf3c07d9b9740085355be1b05d43e367e614a930dd65f88673119dd461f5c65f6633689ca5c119aa021751728248', '鹿鹿', '/images/ui/ztt_avatar.svg', '13855556666', 'lu@ztt-meitu.com', 'user');
+('ztt_lu', 'scrypt$67502f9a2689f7dd57579eb1f0c0e830$3a82bd16985b5bf0be3ef2b5e905523a6650bf3c07d9b9740085355be1b05d43e367e614a930dd65f88673119dd461f5c65f6633689ca5c119aa021751728248', '鹿鹿', '/images/ui/ztt_avatar.svg', '13855556666', 'lu@ztt-meitu.com', 'user'),
+('ztt_yu', 'scrypt$67502f9a2689f7dd57579eb1f0c0e830$3a82bd16985b5bf0be3ef2b5e905523a6650bf3c07d9b9740085355be1b05d43e367e614a930dd65f88673119dd461f5c65f6633689ca5c119aa021751728248', '小鱼', '/images/ui/ztt_avatar.svg', '13866667777', 'yu@ztt-meitu.com', 'user'),
+('ztt_qi', 'scrypt$67502f9a2689f7dd57579eb1f0c0e830$3a82bd16985b5bf0be3ef2b5e905523a6650bf3c07d9b9740085355be1b05d43e367e614a930dd65f88673119dd461f5c65f6633689ca5c119aa021751728248', '琪琪', '/images/ui/ztt_avatar.svg', '13877778888', 'qi@ztt-meitu.com', 'user'),
+('ztt_feng', 'scrypt$67502f9a2689f7dd57579eb1f0c0e830$3a82bd16985b5bf0be3ef2b5e905523a6650bf3c07d9b9740085355be1b05d43e367e614a930dd65f88673119dd461f5c65f6633689ca5c119aa021751728248', '风风', '/images/ui/ztt_avatar.svg', '13888889999', 'feng@ztt-meitu.com', 'user'),
+('ztt_chen', 'scrypt$67502f9a2689f7dd57579eb1f0c0e830$3a82bd16985b5bf0be3ef2b5e905523a6650bf3c07d9b9740085355be1b05d43e367e614a930dd65f88673119dd461f5c65f6633689ca5c119aa021751728248', '晨晨', '/images/ui/ztt_avatar.svg', '13899990000', 'chen@ztt-meitu.com', 'user');
 
 -- -------------------------------------------------------------
 -- 5. 初始化数据：分类
@@ -92,7 +96,9 @@ INSERT INTO ztt_categories (name, icon, sort_no, status) VALUES
 ('美食滤镜', 'fa-solid fa-mug-hot', 30, 1),
 ('萌宠日常', 'fa-solid fa-paw', 40, 1),
 ('拼图模板', 'fa-solid fa-table-cells-large', 50, 1),
-('潮流滤镜', 'fa-solid fa-wand-magic-sparkles', 60, 1);
+('潮流滤镜', 'fa-solid fa-wand-magic-sparkles', 60, 1),
+('黑白胶片', 'fa-solid fa-camera-retro', 70, 1),
+('证件照', 'fa-solid fa-id-card', 80, 1);
 
 -- -------------------------------------------------------------
 -- 6. 初始化数据：作品
