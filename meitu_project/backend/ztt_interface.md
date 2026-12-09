@@ -245,3 +245,69 @@
 ```json
 { "code": 500, "msg": "数据库连接失败：Access denied for user 'root'@'localhost'", "data": { "connected": false } }
 ```
+
+---
+
+## 五、补充与更正（2026-12-09）
+
+> 本节为按《三级项目实验指导书》"每个接口含路径、方法、请求参数与响应示例"要求补充的内容，仅追加，不改动上文历史记录。
+
+### 15. 接口总清单（共 21 个业务接口 + 2 个基础接口）
+
+| 序号 | 方法 | 路径 | 鉴权 |
+|---|---|---|---|
+| 1 | GET | /api/health | 否 |
+| 2 | POST | /api/db/test-connection | 否 |
+| 3 | GET | /api/works | 否 |
+| 4 | GET | /api/works/detail | 否 |
+| 5 | GET | /api/categories | 否 |
+| 6 | POST | /api/user/register | 否 |
+| 7 | POST | /api/user/login | 否 |
+| 8 | GET | /api/user/profile | 是 |
+| 9 | PUT | /api/user/profile | 是 |
+| 10 | POST | /api/ai/suggest | 否 |
+| 11 | GET | /api/admin/stat/overview | 管理员 |
+| 12 | GET | /api/admin/works | 管理员 |
+| 13 | POST | /api/admin/works | 管理员 |
+| 14 | PUT | /api/admin/works/:id | 管理员 |
+| 15 | DELETE | /api/admin/works/:id | 管理员 |
+| 16 | GET | /api/admin/categories | 管理员 |
+| 17 | POST | /api/admin/categories | 管理员 |
+| 18 | PUT | /api/admin/categories/:id | 管理员 |
+| 19 | DELETE | /api/admin/categories/:id | 管理员 |
+| 20 | GET | /api/admin/users | 管理员 |
+| 21 | POST | /api/admin/users | 管理员 |
+| 22 | PUT | /api/admin/users/:id | 管理员 |
+| 23 | DELETE | /api/admin/users/:id | 管理员 |
+
+### 16. 上文缺失接口的请求参数与响应示例
+
+查询个人资料：
+- 请求参数：无（需请求头 `Authorization: Bearer <token>`）
+- 响应示例：
+
+```json
+{ "code": 0, "msg": "操作成功", "data": { "user": { "id": 2, "username": "ztt_ting", "nickname": "婷婷", "avatar": "/images/ui/ztt_avatar.svg", "phone": "13800002222", "email": "ting@ztt-meitu.com", "role": "user" } } }
+```
+
+修改个人资料：
+- 请求参数（JSON）：`nickname` 昵称、`phone` 手机号、`email` 邮箱（均可选）
+- 响应示例：
+
+```json
+{ "code": 0, "msg": "资料已更新", "data": { "user": { "id": 2, "username": "ztt_ting", "nickname": "婷婷", "phone": "13800002222", "email": "ting@ztt-meitu.com" } } }
+```
+
+后台三实体管理接口的通用响应：
+- 列表：`data` 含 `page`、`size`、`total`、`list`，其中 list 元素为对应实体字段
+- 新增/编辑：`{ "code": 0, "msg": "新增成功" }` 或 `{ "code": 0, "msg": "保存成功" }`
+- 删除：`{ "code": 0, "msg": "删除成功" }`
+- 请求体字段：作品为 title、description、content、cover_img、category_id、author_name、is_featured、status；分类为 name、icon、sort_no、status；用户为 username、nickname、phone、email、role、status、password（编辑时留空不修改密码）
+
+### 17. 统计接口示例数值更正
+
+数据已补足为 8 个用户、8 个分类、8 条作品，上文章节 10 中示例的 `categories: 6`、`users: 4` 为初始版本数值，现应为：
+
+```json
+{ "code": 0, "data": { "overview": { "works": 8, "views": 22560, "likes": 2624, "categories": 8, "users": 8 } } }
+```

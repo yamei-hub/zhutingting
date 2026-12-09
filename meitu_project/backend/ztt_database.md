@@ -160,3 +160,50 @@ INSERT INTO ztt_categories (name, icon, sort_no, status) VALUES
 ```
 
 > 至此三张表测试数据均为 8 条：ztt_users 8、ztt_categories 8、ztt_works 8，满足每表 ≥8 条要求。完整重建请直接执行 `backend/sql/ztt_init.sql`。
+
+## 六、数据现状与完整初始化数据（2026-12-09 补充）
+
+> 本节按《三级项目实验指导书》"建表 SQL 按执行顺序记录、每表含测试数据、仅凭文档可重建"要求补齐。上文第三节为初版（4 用户 / 6 分类）记录，以本节为当前准确数据。
+
+当前数据量：用户 8 条、分类 8 条、作品 8 条，与后台仪表盘截图一致。
+
+执行顺序：建库 → 建表（用户 → 分类 → 作品）→ 写入用户 → 写入分类 → 写入作品。
+
+完整可执行脚本以 `backend/sql/ztt_init.sql` 为准；以下为该文件中的全部初始化数据语句。
+
+```sql
+-- 4. 初始化数据：用户（密码均为 ztt123456，scrypt 加盐哈希）
+INSERT INTO ztt_users (username, password, nickname, avatar, phone, email, role) VALUES
+('ztt_admin', 'scrypt$6a3eadf8f678af0e6529baae0b6248ba$8e4146426582f14abf2aba192f16a20cc4dc0bd67786a4bdb12e046e5900a9c96513d18e7c4855679549a05000d4a4b3f73cdac6c21afec03640749ee5f8ae26', '美图管理员', '/images/ui/ztt_avatar.svg', '13800000000', 'admin@ztt-meitu.com', 'admin'),
+('ztt_ting', 'scrypt$67502f9a2689f7dd57579eb1f0c0e830$3a82bd16985b5bf0be3ef2b5e905523a6650bf3c07d9b9740085355be1b05d43e367e614a930dd65f88673119dd461f5c65f6633689ca5c119aa021751728248', '婷婷', '/images/ui/ztt_avatar.svg', '13811112222', 'ting@ztt-meitu.com', 'user'),
+('ztt_man', 'scrypt$67502f9a2689f7dd57579eb1f0c0e830$3a82bd16985b5bf0be3ef2b5e905523a6650bf3c07d9b9740085355be1b05d43e367e614a930dd65f88673119dd461f5c65f6633689ca5c119aa021751728248', '小满', '/images/ui/ztt_avatar.svg', '13833334444', 'man@ztt-meitu.com', 'user'),
+('ztt_lu', 'scrypt$67502f9a2689f7dd57579eb1f0c0e830$3a82bd16985b5bf0be3ef2b5e905523a6650bf3c07d9b9740085355be1b05d43e367e614a930dd65f88673119dd461f5c65f6633689ca5c119aa021751728248', '鹿鹿', '/images/ui/ztt_avatar.svg', '13855556666', 'lu@ztt-meitu.com', 'user'),
+('ztt_yu', 'scrypt$67502f9a2689f7dd57579eb1f0c0e830$3a82bd16985b5bf0be3ef2b5e905523a6650bf3c07d9b9740085355be1b05d43e367e614a930dd65f88673119dd461f5c65f6633689ca5c119aa021751728248', '小鱼', '/images/ui/ztt_avatar.svg', '13866667777', 'yu@ztt-meitu.com', 'user'),
+('ztt_qi', 'scrypt$67502f9a2689f7dd57579eb1f0c0e830$3a82bd16985b5bf0be3ef2b5e905523a6650bf3c07d9b9740085355be1b05d43e367e614a930dd65f88673119dd461f5c65f6633689ca5c119aa021751728248', '琪琪', '/images/ui/ztt_avatar.svg', '13877778888', 'qi@ztt-meitu.com', 'user'),
+('ztt_feng', 'scrypt$67502f9a2689f7dd57579eb1f0c0e830$3a82bd16985b5bf0be3ef2b5e905523a6650bf3c07d9b9740085355be1b05d43e367e614a930dd65f88673119dd461f5c65f6633689ca5c119aa021751728248', '风风', '/images/ui/ztt_avatar.svg', '13888889999', 'feng@ztt-meitu.com', 'user'),
+('ztt_chen', 'scrypt$67502f9a2689f7dd57579eb1f0c0e830$3a82bd16985b5bf0be3ef2b5e905523a6650bf3c07d9b9740085355be1b05d43e367e614a930dd65f88673119dd461f5c65f6633689ca5c119aa021751728248', '晨晨', '/images/ui/ztt_avatar.svg', '13899990000', 'chen@ztt-meitu.com', 'user');
+
+-- 5. 初始化数据：分类（8 条）
+INSERT INTO ztt_categories (name, icon, sort_no, status) VALUES
+('人像美容', 'fa-solid fa-user', 10, 1),
+('风景调色', 'fa-solid fa-mountain-sun', 20, 1),
+('美食滤镜', 'fa-solid fa-mug-hot', 30, 1),
+('萌宠日常', 'fa-solid fa-paw', 40, 1),
+('拼图模板', 'fa-solid fa-table-cells-large', 50, 1),
+('潮流滤镜', 'fa-solid fa-wand-magic-sparkles', 60, 1),
+('黑白胶片', 'fa-solid fa-camera-retro', 70, 1),
+('证件照', 'fa-solid fa-id-card', 80, 1);
+
+-- 6. 初始化数据：作品（8 条，覆盖人像美容、风景调色、美食滤镜、萌宠日常、潮流滤镜）
+INSERT INTO ztt_works (title, description, content, cover_img, category_id, author_name, likes, views, is_featured, status) VALUES
+('奶油肌人像精修', '三步调出通透奶油肌，保留皮肤质感不假面。', '先用人像美容磨皮保留纹理，强度约 35%；肤色统一压制泛红；最后叠暖调柔光。参数：磨皮 35、肤色 20、锐化 10、暖色滤镜 25。', '/images/works/ztt_work_01.jpg', 1, '婷婷', 268, 1860, 1, 1),
+('落日山湖电影感调色', '橙紫渐变天空，一键拥有电影截图质感。', '提高对比度找回层次，色温 +15、色调偏洋红 8，高光加柔焦，阴影提亮，暗角收拢视线。', '/images/works/ztt_work_02.jpg', 2, '小满', 412, 3260, 1, 1),
+('草莓蛋糕甜品滤镜', '低饱和奶油粉，甜品照片温柔又高级。', '整体饱和度 -10，单独提升红色明度，叠奶油白滤镜，俯拍留白。', '/images/works/ztt_work_03.jpg', 3, '鹿鹿', 189, 1420, 0, 1),
+('橘猫暖光氛围照', '暖调背景虚化，把主子拍成杂志封面。', '窗边逆光拍摄，色温调暖形成金色光斑，局部提亮眼睛高光，轻加颗粒。', '/images/works/ztt_work_04.jpg', 4, '婷婷', 356, 2780, 1, 1),
+('赛博雨夜霓虹调色', '青洋红撞色，雨夜街头秒变赛博朋克。', '降曝光 15，阴影推青、高光推洋红，保留雨地反光并提高清晰度。', '/images/works/ztt_work_05.jpg', 6, '小满', 521, 4100, 1, 1),
+('春日花朵柔焦特写', '低对比柔焦，拍出日系杂志的呼吸感。', '对比度 -10、阴影 +12，叠柔光滤镜，避免过度锐化。', '/images/works/ztt_work_06.jpg', 2, '鹿鹿', 233, 1670, 0, 1),
+('海边日落情侣剪影', '逆光剪影 + 暖橙天空，旅行照片的氛围密码。', '逆光对焦天空形成剪影，压回高光保留云层，色温推暖，人物置于黄金分割点。', '/images/works/ztt_work_07.jpg', 1, '婷婷', 478, 3520, 1, 1),
+('咖啡馆午后静物', '暖木色调 + 窗边光影，记录慢生活。', '保留窗边斜射光，略提亮阴影，叠低饱和复古滤镜，降低绿色饱和度。', '/images/works/ztt_work_08.jpg', 3, '小满', 167, 1180, 0, 1);
+```
+
+说明：作品表中 category_id 取值 1 人像美容、2 风景调色、3 美食滤镜、4 萌宠日常、5 拼图模板、6 潮流滤镜、7 黑白胶片、8 证件照；黑白胶片与证件照暂无作品，故后台分类统计中该两项作品数为 0。
