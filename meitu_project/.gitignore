@@ -6,3 +6,8 @@ node_modules/
 Thumbs.db
 backend/uploads/
 .vscode/
+*.zip
+docs/screenshots/*.jpg
+docs/screenshots/*.png
+docs/screenshots/*.jpeg
+backend/config/ztt_mock.js

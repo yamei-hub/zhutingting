@@ -9,6 +9,7 @@
 - 实现：一人一题、独立完成；前端原生 HTML5 + CSS3 + ES6+，后端 Node.js + Express + MySQL
 - 端与路径：**移动端**（不要求响应式，桌面端居中显示手机宽度容器）；后端走**路径 A（真实后端 + 真实 MySQL 数据库）**
 - 端口：固定 `8525`（学号 24002120525 后三位 525）
+- 运行环境：Node.js 24+；安装依赖前建议先设置国内镜像 `npm config set registry https://registry.npmmirror.com`
 - 数据库：MySQL，库名 `ztt_meitu`；凭据只写入 `backend/.env`
 
 ## 二、项目结构与技术栈
@@ -94,6 +95,8 @@ meitu_project/
 
 - 主数据由 MySQL 提供，接口风格接近 RESTful，统一响应格式。
 - 必备接口：列表（分页 total+list）、详情（按 id）、搜索（关键词+分页）、登录、注册。
+- 每张业务表的初始化/测试数据 **不少于 8 条**，且具有真实业务意义（不得用无意义占位数据）；新增/修改数据时同步追加到 `backend/ztt_database.md`。
+- 必须提供 `GET /api/health` 健康检查接口，返回统一格式 `{code,msg,data}`，用于验收服务与数据库连通性。
 - 后台每个实体（作品、分类、用户，至少 3 个）具备：列表、搜索、分页、新增、编辑、删除；管理接口必须校验 token 与管理员角色。
 - 仪表盘图表数据必须来自统计接口 `/api/admin/stat/overview`，**禁止写死**。
 - 接口文档 `backend/ztt_interface.md` 必须包含路径、方法、请求参数示例、响应 JSON 示例、修改时间。
@@ -158,3 +161,35 @@ meitu_project/
 - 新建 HTML 页面后，在 `frontend/index.html` 追加入口链接（详情页除外），同时按工作区规则在根目录 `index.html` 汇总页补入口。
 - 页面主色：美图秀秀粉紫渐变（`#ff5c8a` → `#a06bff`）；圆角 16–24px、柔和阴影、留白充足；桌面端居中 `max-width: 480px` 手机容器。
 - 所有页面引用同一个外部样式 `css/zhutingting.css`，不允许页内大段重复样式（页面特有样式可少量内联）。
+
+## 十四、全栈课程补充规则与提交前自查
+
+> 本节依据《高级网页设计I 三级项目实验指导书》及「全栈项目初始化」课程（fullstack-init-lesson）补充，与上文冲突时以指导书为准。
+
+### 14.1 启动脚本与健康检查
+- 根目录 `start.bat` 必须满足：① `chcp 65001` 切换 UTF-8 避免中文日志乱码；② `cd /d %~dp0backend` 切换到后端目录（双击不受当前路径影响）；③ 启动命令与 `backend/package.json` 脚本一致（`npm run dev` 或 `node app.js`）；④ 结尾加 `pause`，报错时窗口不关闭。
+- 后端依赖固定为 `express`、`mysql2`、`cors`、`dotenv`、`jsonwebtoken`，全部写入 `backend/package.json`。
+- `GET /api/health` 必须同时验证数据库连通性，成功返回 `data.db = connected`，失败返回可读错误。
+
+### 14.2 环境变量与密钥安全
+- `backend/.env` 变量名固定为：`DB_HOST`、`DB_USER`、`DB_PASSWORD`、`DB_NAME`、`JWT_SECRET`、`PORT`、`LLM_API_KEY`、`LLM_BASE_URL`、`LLM_MODEL`；`backend/.env.example` 列出同名变量但不含真实值。
+- **任何密钥（数据库密码、JWT 密钥、LLM API Key、Git Token 等）一律不得出现在代码、文档、提交记录或 Git 远程地址中**。Git 远程地址禁止嵌入 Token（应改用 SSH 或系统凭据管理器）；一旦发现泄露，立即在对应平台吊销/轮换，并清理本地 `.git/config`。
+- `.env`、`node_modules/`、日志文件必须写入 `.gitignore`，提交前用 `git status` 确认未被跟踪。
+
+### 14.3 页面与全栈课程验收项
+- 全栈课程要求提供 `frontend/database.html`：输入用户名/密码测试 MySQL 连接，成功显示数据库版本、失败显示错误信息（页面不白屏、控制台输出详情），并在 `frontend/index.html` 加入口。
+- 与课程网站无关的辅助调试页（`api-test.html`、`db-schema.html`、`git-log.html`）已隔离至 `frontend/devtools/`，通过 `about.html`「开发与验收」面板入口访问，不计入前台评分页、不混入前台根目录，避免被判定为"项目中有无关文件"。
+
+### 14.4 提交前自查清单（对照 20 项评分标准逐项打钩）
+- [ ] 前台 ≥8 页且含必选 6 页（首页/列表/详情/登录/注册/个人中心），每页 viewport 正确、含页头/主体/页脚、报告中配运行截图与说明。
+- [ ] 详情页通过 `detail.html?id=xx` URL 传参加载，详情内容多于列表项。
+- [ ] 无 CDN 链接、无 Vue/React/jQuery/Bootstrap；图片/图标/字体全部本地；自定义图标 ≥3 处。
+- [ ] 命名统一 `ztt_` 前缀；文件头注释含姓名/学号/时间；无汉字文件名/目录名。
+- [ ] 前端接口 ≥5 个且统一响应；后台 ≥3 实体各具备列表/搜索/分页/增/改/删；管理接口鉴权，未登录返回 401，前端统一拦截跳转登录页。
+- [ ] 仪表盘图表数据来自 `/api/admin/stat/overview`，未写死。
+- [ ] 密码 `crypto.scrypt` 加盐哈希；登录态 token 保持（localStorage）。
+- [ ] LLM 走后端代理 `/api/ai/suggest`、密钥在 `.env`、未配置时本地降级不报错不白屏。
+- [ ] 提示词 ≥10 条；接口文档含请求参数与响应示例；数据库文档可据此重建、每表 ≥8 条测试数据。
+- [ ] Git 提交 ≥3 次且 message 用 `feat:/fix:/docs:/style:/refactor:` 前缀；源码包不含 `node_modules`/`.env`，大小 <50M。
+- [ ] 演示视频 MP4、1–3 分钟、本人出镜或语音、出镜画面固定右下角、真实运行不剪辑拼接。
+- [ ] 报告含 Git/发布链接、原型稿或参考截图、提示词截图；JS 效果与动画在报告中标注用途/触发方式/时长/缓动。
