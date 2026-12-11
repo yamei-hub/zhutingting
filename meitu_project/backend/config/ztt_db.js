@@ -19,6 +19,7 @@ let ztt_dbOk = false;
 // MySQL 连接池：统一从 .env 读取配置，避免在代码中硬编码密码
 const ztt_pool = mysql.createPool({
   host: process.env.DB_HOST || 'localhost',
+  port: Number(process.env.DB_PORT || 3306),
   user: process.env.DB_USER || 'root',
   password: process.env.DB_PASSWORD || '',
   database: process.env.DB_NAME || 'ztt_meitu',
@@ -26,7 +27,11 @@ const ztt_pool = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0,
   charset: 'utf8mb4',
-  dateStrings: true
+  dateStrings: true,
+  // MySQL 8/9 默认 caching_sha2_password，非 TLS 连接需允许获取服务器公钥才能通过密码校验
+  allowPublicKeyRetrieval: true,
+  // 远程托管数据库（如 TiDB Cloud）强制走 TLS：设置 DB_SSL=true 时启用证书校验
+  ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: true } : undefined
 });
 
 // 函数功能：测试数据库连通性，供启动时打印状态使用
