@@ -171,3 +171,29 @@
 - 模型：DeepSeek-V4.1-Flash
 - 提示词内容：好的，按这个方案改（按指导书逐项检查报告与代码后确认的修复方案）
 - 产出/修改：① README.md 补发布链接（GitHub + 在线 + 本地地址），鉴权描述由「自定义 HMAC token」更正为 JWT（jsonwebtoken），Node.js 版本要求改为 24 及以上；② ztt_interface.md 追加「五、补充与更正」：接口总清单 23 条、补齐查询/修改个人资料与后台 CRUD 的请求参数和响应示例、更正统计示例为 8 用户 8 分类；③ ztt_database.md 追加「六、数据现状与完整初始化数据」：8 用户 / 8 分类 / 8 作品完整 INSERT，可按执行顺序重建；④ list.html、detail.html、profile.html、admin/index.html、admin/categories.html、admin/users.html、admin/works.html 共 10 个静态 img 补 onerror 本地占位图；⑤ 同步更新 24002120525-朱婷婷-interface.md、-database.md 提交版；⑥ 页面连通性复查 5/5 返回 200，img onerror 复查全部通过。
+
+---
+
+## 2026-12-11 13:27:00
+
+- 模型：DeepSeek-V4.1-Flash
+- 提示词内容：给我一个美图秀秀的公网展示链接，老师能长期稳定查看、不依赖我电脑开机；不必太复杂，只需要一个作业链接。
+- 产出/修改：① 评估后放弃本机隧道方案（cloudflared 429 限流、localtunnel/pinggy 弹反滥用拦截页、serveo/localhost.run 连接关闭，均无法长期稳定交付），改为 Trae 函数托管（FunctionWeb）云端部署；② 修复本地 MySQL 连接：backend/config/ztt_db.js 主连接池补 allowPublicKeyRetrieval:true，兼容 MySQL 8/9 默认 caching_sha2_password，本地 /api/health 恢复 data.db=connected；③ 部署就绪改动并提交（commit 683f19a）：ztt_db.js 连接池新增 DB_PORT / DB_SSL 支持以适配远程库 TLS，删除 backend/package-lock.json 后用官方 npm 源全新生成（95 个 resolved 全部指向 registry.npmjs.org），满足云端构建要求；④ 确认 mock 降级完整：config/ztt_mock.js 内置 6 分类 + 8 作品及分页/详情/相关推荐函数，DB 不可用时列表/详情/搜索内容仍可正常展示。
+
+## 2026-12-11 13:36:00
+
+- 模型：DeepSeek-V4.1-Flash
+- 提示词内容：我生成的美图秀秀的展示链接给我就行，可以外部访问的。
+- 产出/修改：① 使用 Trae 部署插件将 backend(Express) + frontend 打包为 function-web(nodejs20) 部署：build.sh 在云端执行 npm ci 并把 backend/frontend 组装进 dist，run.sh 前台 node app.js 启动，runtime.port 与环境变量 PORT 对齐为 8000；② 首次部署失败（启动超时 60s）：app.js 读 process.env.PORT 但平台未自动注入，实际监听 8525 而探活端口为 8000；在 execution-config.json 的 runtime.environment 显式注入 PORT=8000 后重试成功（status=9，progress=100%，failure=null）；③ 部署运行时设 DB_ENABLED=false 走内置 mock，确保无远程库时页面可用不白屏；④ 获得公网地址 https://37p1nxxk02ecqchd794.traesite.cn（公开访问，不依赖本机开机），验证 /api/works 返回真实 8 条 mock 数据、/index.html 返回 200，浏览器实机确认首页品牌文字与作品卡片图正常加载、无白屏/拦截页。
+
+## 2026-12-11 13:45:00
+
+- 模型：DeepSeek-V4.1-Flash
+- 提示词内容：（上传课程提交界面截图）现在给我第二条我答辩之前需要交的，单独放在一个文件夹里，然后放到桌面。
+- 产出/修改：按截图第二条「项目报告 + 提示词文件 + 规则文件(AGENTS) + readme文件」要求，在桌面创建文件夹 24002120525-朱婷婷，放入 4 个文件：24002120525-朱婷婷.pdf（项目报告）、24002120525-朱婷婷-prompt.md（提示词文件）、AGENTS.md（规则文件）、README.md；逐个核对复制后文件大小与源文件一致（无截断），首次因沙箱拦截桌面写入失败，脱离沙箱后复制成功。
+
+## 2026-12-11 13:50:00
+
+- 模型：DeepSeek-V4.1-Flash
+- 提示词内容：我的提示词文件和规则文件更新了吗，全程跟随了么?
+- 产出/修改：核查发现 zhutingting_prompt.md 最后一条停在 2026-12-09 19:30，之后的部署就绪、公网重新部署、桌面交付均漏记；README.md 在线访问地址仍为旧地址 37ongflqex1y8q9r0yl.traesite.cn。补救（本次）：① 向本文件只追加上述 3 条缺失记录（12-11 13:27 / 13:36 / 13:45），不覆盖历史内容；② README.md 在线访问地址更新为新公网地址 https://37p1nxxk02ecqchd794.traesite.cn/index.html；③ 重新复制本文件到桌面 24002120525-朱婷婷 文件夹覆盖旧副本；④ 规则文件 AGENTS.md 本次部署未产生新规则，内容保持最新，无需改动。

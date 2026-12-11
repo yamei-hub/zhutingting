@@ -52,7 +52,7 @@ npm start
 ## 发布链接
 
 - GitHub：https://github.com/yamei-hub/zhutingting （公开仓库，含完整提交记录）
-- 在线访问地址：https://37ongflqex1y8q9r0yl.traesite.cn/index.html
+- 在线访问地址：https://37p1nxxk02ecqchd794.traesite.cn/index.html
 - 本地访问地址：http://localhost:8525/index.html
 
 ## 开发过程记录
