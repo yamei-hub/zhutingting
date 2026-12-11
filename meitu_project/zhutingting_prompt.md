@@ -197,3 +197,11 @@
 - 模型：DeepSeek-V4.1-Flash
 - 提示词内容：我的提示词文件和规则文件更新了吗，全程跟随了么?
 - 产出/修改：核查发现 zhutingting_prompt.md 最后一条停在 2026-12-09 19:30，之后的部署就绪、公网重新部署、桌面交付均漏记；README.md 在线访问地址仍为旧地址 37ongflqex1y8q9r0yl.traesite.cn。补救（本次）：① 向本文件只追加上述 3 条缺失记录（12-11 13:27 / 13:36 / 13:45），不覆盖历史内容；② README.md 在线访问地址更新为新公网地址 https://37p1nxxk02ecqchd794.traesite.cn/index.html；③ 重新复制本文件到桌面 24002120525-朱婷婷 文件夹覆盖旧副本；④ 规则文件 AGENTS.md 本次部署未产生新规则，内容保持最新，无需改动。
+
+---
+
+## 2026-12-11 14:20:00
+
+- 模型：DeepSeek-V4.1-Flash
+- 提示词内容：我答辩的时候老师都会问什么问题，前端后端是什么。都给我讲一下这些文件都是什么，数据库在哪。我都不知道，全部都告诉我，方便我答辩。
+- 产出/修改：基于项目真实代码逐一核实后生成《24002120525-朱婷婷-答辩指南.docx》并放桌面，内容全部锚定现有实现、不编造：① 读取 backend/ztt_interface.md 确认 23 个接口与统一响应格式；② 读取 backend/sql/ztt_init.sql 确认 3 张表（ztt_users/ztt_categories/ztt_works）各 8 条数据及字段；③ 读取 config/ztt_db.js 确认连接池与 mock 降级、middleware/ztt_auth.js 确认 JWT 签发/校验/管理员权限、controllers/ztt_aiController.js 确认 LLM 代理 + 本地规则降级；④ 生成 Word 含：项目速览、整体架构、前端/后端文件清单与功能、数据库详解（含测试账号 ztt_admin/ztt123456）、接口体系、鉴权与安全、AI 能力、JS 效果与动画、老师高频 20 问与回答话术、演示视频录制流程；⑤ 验证为有效 docx（PK 头、含 word/document.xml）。
