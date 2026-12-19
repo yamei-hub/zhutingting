@@ -4,6 +4,7 @@
  * 文件：用户注册、登录、个人资料接口控制器
  */
 const { ztt_ok, ztt_fail, ztt_async, ztt_hashPassword, ztt_verifyPassword } = require('../utils/ztt_helpers');
+const { ztt_isDbReady } = require('../config/ztt_db');
 const {
   ztt_findUserByUsername,
   ztt_findUserById,
@@ -35,6 +36,22 @@ const ztt_register = ztt_async(async (req, res) => {
   if (msg) return ztt_fail(res, 400, msg);
 
   const username = req.body.username.trim();
+
+  if (!ztt_isDbReady()) {
+    // mock 模式下模拟注册成功，返回虚拟 id 与 token
+    const mockUser = {
+      id: 100,
+      username,
+      nickname: req.body.nickname.trim(),
+      avatar: '',
+      role: 'user',
+      status: 1
+    };
+    const token = ztt_signToken(mockUser);
+    console.log(`[注册·mock] username=${username}`);
+    return ztt_ok(res, { id: mockUser.id, username, token, user: mockUser }, '注册成功，请登录');
+  }
+
   const exists = await ztt_findUserByUsername(username);
   if (exists) return ztt_fail(res, 409, '该用户名已被注册');
 
@@ -55,6 +72,24 @@ const ztt_login = ztt_async(async (req, res) => {
   const password = (req.body.password || '').trim();
   if (!username || !password) return ztt_fail(res, 400, '请输入用户名和密码');
 
+  if (!ztt_isDbReady()) {
+    // mock 模式下直接放行，返回虚拟用户与 token
+    const mockUser = {
+      id: 1,
+      username,
+      nickname: username === 'admin' ? '管理员' : '我的昵称',
+      avatar: '',
+      role: username === 'admin' ? 'admin' : 'user',
+      status: 1
+    };
+    const token = ztt_signToken(mockUser);
+    console.log(`[登录·mock] username=${username}`);
+    return ztt_ok(res, {
+      token,
+      user: { id: mockUser.id, username: mockUser.username, nickname: mockUser.nickname, avatar: mockUser.avatar, role: mockUser.role }
+    }, '登录成功');
+  }
+
   const user = await ztt_findUserByUsername(username);
   if (!user || !ztt_verifyPassword(password, user.password)) {
     return ztt_fail(res, 401, '用户名或密码错误');
@@ -71,6 +106,9 @@ const ztt_login = ztt_async(async (req, res) => {
 
 // 函数功能：GET /api/user/profile 查询当前登录用户资料
 const ztt_profile = ztt_async(async (req, res) => {
+  if (!ztt_isDbReady()) {
+    return ztt_ok(res, { user: { id: req.ztt_user.id, username: req.ztt_user.username, nickname: req.ztt_user.nickname, avatar: '', role: req.ztt_user.role } });
+  }
   const user = await ztt_findUserById(req.ztt_user.id);
   if (!user) return ztt_fail(res, 404, '用户不存在');
   ztt_ok(res, { user });
@@ -80,6 +118,12 @@ const ztt_profile = ztt_async(async (req, res) => {
 const ztt_updateMe = ztt_async(async (req, res) => {
   const nickname = (req.body.nickname || '').trim();
   if (nickname.length < 1 || nickname.length > 20) return ztt_fail(res, 400, '昵称长度需为 1-20 个字符');
+
+  if (!ztt_isDbReady()) {
+    console.log(`[资料更新·mock] id=${req.ztt_user.id}`);
+    return ztt_ok(res, { user: { ...req.ztt_user, nickname } }, '资料已更新');
+  }
+
   await ztt_updateProfile(req.ztt_user.id, {
     nickname,
     phone: (req.body.phone || '').trim(),
