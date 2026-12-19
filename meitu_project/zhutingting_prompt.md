@@ -236,3 +236,10 @@
 - 模型：DeepSeek-V4.1-Flash
 - 提示词内容：我要截图这样的放到我的报告里。（附示范截图：Chrome 移动端模拟模式，地址栏为 localhost:学号后三位端口/index.html，右侧 DevTools Elements 面板显示页面源码，红框标注地址栏并配红字「实现图截图url中包含8+学号后三位端口号」，红框标注设备切换图标并配红字「移动端模式下」）
 - 产出/修改：为报告生成同款格式截图（1028×741）：顶部浏览器地址栏显示 localhost:8525/页面名.html（8525=8+学号后三位525），左侧 iPhone 16 Pro Max 440×956 移动端模拟视口内嵌真实页面，右侧 DevTools Elements 面板读取真实 DOM 显示页面源码与 Styles，红框+红字标注同示范图；输出到 docs/report_screenshots/ 共 11 张（首页、图库、设计室深/浅、个人中心、登录、详情、搜索、编辑器、注册、关于），截图生成临时页使用后删除。
+---
+
+## 2026-12-19 23:05:00
+
+- 模型：DeepSeek-V4.1-Flash
+- 提示词内容：现在把这些都发布到github，然后我要截屏。还要给我发布网址，我要截屏在线情况。
+- 产出/修改：① 按功能拆分 3 次提交并推送到 GitHub（main）：bca33d3 feat 前端按6张手机原图重做首页/图库/设计室/个人中心/登录页与动效、5b20dd6 feat 同步作品测试数据并补充离线 mock 降级与资料更新校验、5304c35 docs 更新接口/数据库文档与提示词记录；Git 远程改用 SSH（git@github.com:yamei-hub/zhutingting.git）解决 HTTPS 连接被重置；② 使用 Trae 部署插件重新部署最新版到原公网站点 37p1nxxk02ecqchd794（Deployment: dep_6b269be6d3c7f8423ac0797d，FunctionWeb nodejs20，PORT=8000、DB_ENABLED=false），部署成功并验证 https://37p1nxxk02ecqchd794.traesite.cn/index.html 已引用新版 ztt_app.css / ztt_app.js / ztt_home_hero.jpg 与 ztt_snow_canvas。
