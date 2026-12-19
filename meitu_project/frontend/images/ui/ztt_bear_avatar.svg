@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+  <desc>ztt-525 个人中心粉色小熊头像（朱婷婷 24002120525）</desc>
+  <defs>
+    <linearGradient id="ztt_bear_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd0de"/>
+      <stop offset="1" stop-color="#ff9cb8"/>
+    </linearGradient>
+    <linearGradient id="ztt_bear_face" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9db8"/>
+      <stop offset="1" stop-color="#ff7fa2"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="100" fill="url(#ztt_bear_bg)"/>
+  <circle cx="52" cy="54" r="26" fill="#ff8fae"/>
+  <circle cx="148" cy="54" r="26" fill="#ff8fae"/>
+  <circle cx="52" cy="54" r="13" fill="#ffd4e0"/>
+  <circle cx="148" cy="54" r="13" fill="#ffd4e0"/>
+  <ellipse cx="100" cy="108" rx="62" ry="58" fill="url(#ztt_bear_face)"/>
+  <ellipse cx="72" cy="98" rx="7" ry="9" fill="#3b2a33"/>
+  <ellipse cx="128" cy="98" rx="7" ry="9" fill="#3b2a33"/>
+  <circle cx="70" cy="95" r="2.4" fill="#ffffff"/>
+  <circle cx="126" cy="95" r="2.4" fill="#ffffff"/>
+  <ellipse cx="58" cy="118" rx="11" ry="7" fill="#ff5f8b" opacity="0.45"/>
+  <ellipse cx="142" cy="118" rx="11" ry="7" fill="#ff5f8b" opacity="0.45"/>
+  <ellipse cx="100" cy="126" rx="28" ry="21" fill="#fff3f6"/>
+  <ellipse cx="100" cy="118" rx="9" ry="6" fill="#4a3038"/>
+  <path d="M100 124v7M100 131c-5 6-13 5-16 0M100 131c5 6 13 5 16 0" stroke="#4a3038" stroke-width="4" stroke-linecap="round" fill="none"/>
+  <circle cx="160" cy="152" r="7" fill="#fff3f6" opacity="0.75"/>
+</svg>

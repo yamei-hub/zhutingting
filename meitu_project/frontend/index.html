@@ -1,239 +1,174 @@
-<!doctype html>
+<!DOCTYPE html>
 <!--
   姓名：朱婷婷 | 学号：24002120525
   作者：朱婷婷
-  建立时间：2026-12-04（2026-12-09 对齐美图秀秀 App 真实首页截图重写）
+  建立时间：2026-12-19
   使用大模型：DeepSeek-V4.1-Flash
-  功能名称：首页（严格还原美图秀秀 App 移动端主界面）
+  功能名称：首页 / 美图秀秀深色冬日主题（状态栏、搜索、冬日闪光主视觉、蓝色快捷入口、两行工具、冬日氛围推荐、文字底部导航）
 -->
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
-    />
-    <meta
-      name="description"
-      content="美图秀秀 · 图片美化、修图、拼图，一键出片"
-    />
-    <title>美图秀秀 · 冬日闪光</title>
-    <link rel="icon" href="images/ui/ztt_logo.svg" />
-    <link rel="stylesheet" href="fonts/css/all.min.css" />
-    <link rel="stylesheet" href="css/zhutingting.css" />
-    <link rel="stylesheet" href="css/ztt_home.css" />
-  </head>
-  <body data-page="home" class="ztt_home-body">
-    <div class="ztt_app ztt_home-app">
-      <!-- 顶部状态栏 + 搜索栏 -->
-      <header class="ztt_home-header">
-        <div class="ztt_home-topbar">
-          <a class="ztt_home-logo" href="index.html">
-            <svg viewBox="0 0 40 40" width="22" height="22">
-              <circle cx="20" cy="20" r="19" fill="#ff5c8a" />
-              <text
-                x="20"
-                y="26"
-                text-anchor="middle"
-                fill="#fff"
-                font-size="14"
-                font-weight="bold"
-                font-family="sans-serif"
-              >
-                美
-              </text>
-            </svg>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>美图秀秀 · 首页</title>
+  <link rel="stylesheet" href="fonts/css/all.min.css">
+  <link rel="stylesheet" href="css/zhutingting.css">
+  <link rel="stylesheet" href="css/ztt_app.css">
+  <link rel="stylesheet" href="css/ztt_home.css">
+</head>
+<body class="ztt_body--dark" data-page="home">
+  <div class="ztt_app ztt_app--dark ztt_app--home" id="ztt_app_home">
+    <div class="ztt_shell">
+
+      <!-- 页头：冬日主视觉（含实时状态栏、搜索、冬日闪光标题、雪花 Canvas） -->
+      <header class="ztt_home-hero ztt_parallax-scope" id="ztt_home_hero">
+        <img class="ztt_home-hero-img" src="images/app/ztt_home_hero.jpg" alt="冬日闪光" onerror="ztt_imgError(this)">
+
+        <div class="ztt_statusbar ztt_statusbar--overlay">
+          <span class="ztt_sb-time" data-ztt-clock>22:04</span>
+          <span class="ztt_sb-pill">
+            <img src="images/ui/ztt_app_icon.svg" alt="美图秀秀" onerror="ztt_imgError(this)">
             <span>美图秀秀</span>
-          </a>
-          <a href="database.html" class="ztt_home-devlink" title="数据库连接测试" aria-label="数据库连接测试"
-            style="font-size:10px;color:#c9c1d4;text-decoration:none;padding:2px 6px;border:1px solid #ece6f5;border-radius:8px;margin-left:8px;align-self:center">DB</a>
-          <a
-            class="ztt_home-header-avatar"
-            href="profile.html"
-            aria-label="个人中心"
-          >
-            <i class="fa-regular fa-user"></i>
-          </a>
+          </span>
+          <span class="ztt_sb-right">
+            <span class="ztt_sb-signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span>5G</span>
+            <span class="ztt_sb-battery">79<i class="fa-solid fa-bolt" style="font-size:8px"></i></span>
+          </span>
         </div>
-        <a class="ztt_home-search" href="search.html">
+
+        <div class="ztt_home-hero-shade"></div>
+        <canvas class="ztt_snow-canvas" id="ztt_snow_canvas" aria-hidden="true"></canvas>
+
+        <button class="ztt_home-search" type="button" data-ztt-depth="1.6" onclick="location.href='search.html'" aria-label="搜索作品与配方">
           <i class="fa-solid fa-magnifying-glass"></i>
           <span>搜索</span>
-        </a>
+        </button>
+
+        <h1 class="ztt_home-title" data-ztt-depth="1.2">
+          <span>冬日</span>
+          <span>闪光</span>
+        </h1>
+        <i class="fa-solid fa-star ztt_home-spark ztt_home-spark--one" aria-hidden="true"></i>
+        <i class="fa-solid fa-star ztt_home-spark ztt_home-spark--two" aria-hidden="true"></i>
+        <i class="fa-solid fa-asterisk ztt_home-spark ztt_home-spark--three" aria-hidden="true"></i>
       </header>
 
-      <main>
-        <!-- 主视觉大图 + 艺术字 -->
-        <section class="ztt_home-hero">
-          <img
-            src="images/works/ztt_work_07.jpg"
-            alt="冬日主视觉"
-            onerror="
-              this.onerror = null;
-              this.src = 'images/ui/ztt_placeholder.svg';
-            "
-          />
-          <div class="ztt_home-hero-overlay">
-            <div class="ztt_home-hero-title">
-              <span>冬日</span>
-              <span class="ztt_home-hero-title-big">闪光</span>
-              <span class="ztt_home-hero-sparkle">✨</span>
-            </div>
+      <!-- 主体 -->
+      <main class="ztt_home-main" id="ztt_home_main">
+
+        <!-- 蓝色快捷入口：两行（2 大 + 4 小） -->
+        <section class="ztt_home-quick" aria-label="快捷入口">
+          <div class="ztt_home-quick-row ztt_home-quick-row--top">
+            <button class="ztt_home-tile ztt_home-tile--big ztt_ripple" type="button" style="--ztt-delay:0ms" onclick="location.href='editor.html'">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>图片美化</span>
+            </button>
+            <button class="ztt_home-tile ztt_home-tile--big ztt_ripple" type="button" style="--ztt-delay:70ms" onclick="location.href='editor.html?tool=camera'">
+              <i class="fa-solid fa-camera"></i>
+              <span>相机</span>
+            </button>
+          </div>
+          <div class="ztt_home-quick-row ztt_home-quick-row--bottom">
+            <button class="ztt_home-tile ztt_home-tile--small ztt_ripple" type="button" style="--ztt-delay:110ms" onclick="location.href='editor.html?tool=portrait'">
+              <i class="fa-solid fa-user"></i>
+              <span>人像美容</span>
+            </button>
+            <button class="ztt_home-tile ztt_home-tile--small ztt_ripple" type="button" style="--ztt-delay:160ms" onclick="location.href='editor.html?tool=collage'">
+              <i class="fa-solid fa-table-cells-large"></i>
+              <span>拼图</span>
+            </button>
+            <button class="ztt_home-tile ztt_home-tile--small ztt_ripple" type="button" style="--ztt-delay:210ms" onclick="location.href='editor.html?tool=live'">
+              <i class="fa-regular fa-circle-dot"></i>
+              <span>修Live</span>
+            </button>
+            <button class="ztt_home-tile ztt_home-tile--small ztt_ripple" type="button" style="--ztt-delay:260ms" onclick="location.href='editor.html?tool=video'">
+              <i class="fa-solid fa-clapperboard"></i>
+              <span>修视频</span>
+            </button>
           </div>
         </section>
 
-        <!-- 两大主按钮：图片美化 / 相机 -->
-        <section class="ztt_home-primary">
-          <a class="ztt_home-pbtn" href="editor.html">
-            <i class="fa-solid fa-wand-magic-sparkles"></i>
-            <span>图片美化</span>
-          </a>
-          <a class="ztt_home-pbtn" href="editor.html">
-            <i class="fa-solid fa-camera"></i>
-            <span>相机</span>
-          </a>
-        </section>
-
-        <!-- 第一行功能（4个） -->
-        <section class="ztt_home-tools-row" aria-label="修图工具">
-          <a class="ztt_home-tool" href="list.html?category_id=1">
-            <i class="fa-solid fa-user-pen"></i>
-            <span>人像美容</span>
-          </a>
-          <a class="ztt_home-tool" href="list.html?category_id=5">
-            <i class="fa-solid fa-border-all"></i>
-            <span>拼图</span>
-          </a>
-          <a class="ztt_home-tool" href="editor.html">
-            <i class="fa-solid fa-video"></i>
-            <span>修 Live</span>
-          </a>
-          <a class="ztt_home-tool" href="editor.html">
-            <i class="fa-solid fa-play"></i>
-            <span>修视频</span>
-          </a>
-        </section>
-
-        <!-- 第二行功能（5个，小一点） -->
-        <section class="ztt_home-tools-row ztt_home-tools-row--sm">
-          <a class="ztt_home-tool-sm" href="design.html">
-            <i class="fa-solid fa-id-card"></i>
-            <span>证件照</span>
-          </a>
-          <a class="ztt_home-tool-sm" href="editor.html">
-            <span class="ztt_home-tool-sm-badge">HD</span>
-            <span>画质修复</span>
-          </a>
-          <a class="ztt_home-tool-sm" href="editor.html">
-            <span class="ztt_home-tool-sm-ab"
-              >A<span class="ztt_home-tool-sm-ab-divider">B</span></span
-            >
-            <span>无痕改字</span>
-          </a>
-          <a class="ztt_home-tool-sm" href="editor.html">
-            <i class="fa-solid fa-stamp"></i>
-            <span>智能去印</span>
-          </a>
-          <a class="ztt_home-tool-sm" href="editor.html">
-            <i class="fa-solid fa-heart"></i>
-            <span>帮我修</span>
-          </a>
-        </section>
-
-        <!-- 第三行功能（5个） -->
-        <section class="ztt_home-tools-row ztt_home-tools-row--sm">
-          <a class="ztt_home-tool-sm" href="editor.html">
-            <i class="fa-solid fa-eraser"></i>
-            <span>AI 消除</span>
-          </a>
-          <a class="ztt_home-tool-sm" href="editor.html">
-            <i class="fa-solid fa-scissors"></i>
-            <span>智能抠图</span>
-          </a>
-          <a class="ztt_home-tool-sm" href="design.html">
-            <i class="fa-solid fa-poster"></i>
-            <span>海报模板</span>
-          </a>
-          <a class="ztt_home-tool-sm" href="design.html">
-            <i class="fa-solid fa-wand-sparkles"></i>
-            <span>脑洞特效</span>
-          </a>
-          <a class="ztt_home-tool-sm" href="design.html">
-            <i class="fa-solid fa-shapes"></i>
-            <span>AI 形状</span>
-          </a>
-        </section>
-
-        <!-- 温馨提示条 -->
-        <div class="ztt_home-tip">
-          <span class="ztt_home-tip-icon">🌟</span>
-          <span>这才是我想要的冬日氛围感照！</span>
-        </div>
-
-        <!-- 作品网格（3列） -->
-        <section class="ztt_home-works" aria-label="热门作品">
-          <a class="ztt_home-work" href="detail.html?id=1">
-            <div class="ztt_home-work-img-wrap">
-              <img
-                src="images/works/ztt_work_01.jpg"
-                alt="奶油肌人像精修"
-                onerror="
-                  this.onerror = null;
-                  this.src = 'images/ui/ztt_placeholder.svg';
-                "
-              />
-              <span class="ztt_home-work-tag">失焦</span>
+        <!-- 工具宫格：两页可左右滑动 -->
+        <section class="ztt_home-tools-wrap" aria-label="常用工具">
+          <div class="ztt_home-tools-scroller" id="ztt_tools_scroller">
+            <div class="ztt_home-tools-page">
+              <button class="ztt_home-tool" type="button" data-ztt-tool="idphoto"><i class="fa-solid fa-id-card"></i><span>证件照</span></button>
+              <button class="ztt_home-tool" type="button" data-ztt-tool="hd"><i class="fa-solid fa-photo-film"></i><span>画质修复</span></button>
+              <button class="ztt_home-tool" type="button" data-ztt-tool="text"><i class="fa-solid fa-font"></i><span>无痕改字</span></button>
+              <button class="ztt_home-tool" type="button" data-ztt-tool="stamp"><i class="fa-solid fa-stamp"></i><span>智能去印</span></button>
+              <button class="ztt_home-tool" type="button" data-ztt-tool="fix"><i class="fa-solid fa-wand-sparkles"></i><span>帮我修图</span></button>
+              <button class="ztt_home-tool" type="button" data-ztt-tool="erase"><i class="fa-solid fa-eraser"></i><span>AI消除</span></button>
+              <button class="ztt_home-tool" type="button" data-ztt-tool="cutout"><i class="fa-solid fa-scissors"></i><span>智能抠图</span></button>
+              <button class="ztt_home-tool" type="button" data-ztt-tool="poster"><i class="fa-solid fa-clone"></i><span>海报模板</span></button>
+              <button class="ztt_home-tool" type="button" data-ztt-tool="effect"><i class="fa-solid fa-face-grin-stars"></i><span>脑洞特效</span></button>
+              <button class="ztt_home-tool" type="button" data-ztt-tool="ai-portrait"><i class="fa-solid fa-user-astronaut"></i><span>AI形象照</span></button>
             </div>
-          </a>
-          <a class="ztt_home-work" href="detail.html?id=2">
-            <div class="ztt_home-work-img-wrap">
-              <img
-                src="images/works/ztt_work_02.jpg"
-                alt="落日山湖电影感调色"
-                onerror="
-                  this.onerror = null;
-                  this.src = 'images/ui/ztt_placeholder.svg';
-                "
-              />
-              <span class="ztt_home-work-tag">雪景写真</span>
+            <div class="ztt_home-tools-page">
+              <button class="ztt_home-tool" type="button" data-ztt-tool="beauty"><i class="fa-solid fa-face-smile"></i><span>一键美颜</span></button>
+              <button class="ztt_home-tool" type="button" data-ztt-tool="long"><i class="fa-solid fa-panorama"></i><span>拼长图</span></button>
+              <button class="ztt_home-tool" type="button" data-ztt-tool="doodle"><i class="fa-solid fa-pen-nib"></i><span>涂鸦笔</span></button>
+              <button class="ztt_home-tool" type="button" data-ztt-tool="word"><i class="fa-solid fa-heading"></i><span>加文字</span></button>
+              <button class="ztt_home-tool" type="button" data-ztt-tool="mosaic"><i class="fa-solid fa-eye-slash"></i><span>智能打码</span></button>
+              <button class="ztt_home-tool" type="button" data-ztt-tool="restore"><i class="fa-solid fa-clock-rotate-left"></i><span>老照片修复</span></button>
+              <button class="ztt_home-tool" type="button" data-ztt-tool="expand"><i class="fa-solid fa-expand"></i><span>AI扩图</span></button>
+              <button class="ztt_home-tool" type="button" data-ztt-tool="livephoto"><i class="fa-solid fa-film"></i><span>动态照片</span></button>
+              <button class="ztt_home-tool" type="button" data-ztt-tool="bg"><i class="fa-solid fa-object-group"></i><span>背景替换</span></button>
+              <button class="ztt_home-tool" type="button" data-ztt-tool="dress"><i class="fa-solid fa-shirt"></i><span>一键换装</span></button>
             </div>
-          </a>
-          <a class="ztt_home-work" href="detail.html?id=7">
-            <div class="ztt_home-work-img-wrap">
-              <img
-                src="images/works/ztt_work_07.jpg"
-                alt="海边日落情侣剪影"
-                onerror="
-                  this.onerror = null;
-                  this.src = 'images/ui/ztt_placeholder.svg';
-                "
-              />
-              <span class="ztt_home-work-tag">冬日氛围</span>
-            </div>
-          </a>
+          </div>
+          <div class="ztt_home-dots" id="ztt_tools_dots">
+            <button class="ztt_home-dot ztt_home-dot--active" type="button" data-ztt-dot="0" aria-label="工具第 1 页"></button>
+            <button class="ztt_home-dot" type="button" data-ztt-dot="1" aria-label="工具第 2 页"></button>
+          </div>
+        </section>
+
+        <!-- 冬日氛围感推荐 -->
+        <section class="ztt_home-section" aria-label="冬日氛围感推荐">
+          <h2 class="ztt_home-section-title">
+            <i class="fa-regular fa-snowflake ztt_spin-slow" aria-hidden="true"></i>
+            <span>这才是我想要的冬日氛围感照！</span>
+          </h2>
+          <div class="ztt_home-cards ztt_hscroll" id="ztt_home_cards">
+            <a class="ztt_home-card" style="--ztt-delay:40ms" href="detail.html?id=5" aria-label="查看暗调增彩拍照滤镜">
+              <img src="images/app/ztt_home_card_01.jpg" alt="雪地里的女孩与柴犬" onerror="ztt_imgError(this)">
+              <span class="ztt_home-card-badge">雪地氛围</span>
+            </a>
+            <a class="ztt_home-card" style="--ztt-delay:100ms" href="detail.html?id=2" aria-label="查看失焦感冬日自拍">
+              <img src="images/app/ztt_home_card_02.jpg" alt="冬日失焦自拍" onerror="ztt_imgError(this)">
+              <span class="ztt_home-card-text">失焦</span>
+            </a>
+            <a class="ztt_home-card" style="--ztt-delay:160ms" href="detail.html?id=7" aria-label="查看雪景写真">
+              <img src="images/app/ztt_home_card_03.jpg" alt="白色贝雷帽雪景写真" onerror="ztt_imgError(this)">
+              <span class="ztt_home-card-text ztt_home-card-text--pink">雪景写真</span>
+            </a>
+            <a class="ztt_home-card" style="--ztt-delay:220ms" href="detail.html?id=4" aria-label="查看冬夜街拍">
+              <img src="images/app/ztt_home_card_04.jpg" alt="冬夜飘雪街头" onerror="ztt_imgError(this)">
+              <span class="ztt_home-card-badge">冬夜街拍</span>
+            </a>
+          </div>
         </section>
       </main>
 
-      <!-- 底部导航（严格对齐参考图） -->
-      <nav class="ztt_home-nav">
-        <a class="ztt_home-nav-item active" href="index.html">
-          <i class="fa-solid fa-house"></i><span>首页</span>
-        </a>
-        <a class="ztt_home-nav-item" href="list.html">
-          <i class="fa-solid fa-images"></i><span>图库</span>
-        </a>
-        <a class="ztt_home-nav-item" href="editor.html">
-          <i class="fa-solid fa-wand-magic-sparkles"></i><span>AI 修图</span>
-        </a>
-        <a class="ztt_home-nav-item" href="design.html">
-          <i class="fa-solid fa-palette"></i><span>设计室</span>
-        </a>
-        <a class="ztt_home-nav-item" href="profile.html">
-          <i class="fa-regular fa-user"></i><span>我</span>
-        </a>
-      </nav>
+      <!-- 页脚 -->
+      <footer class="ztt_app-footer">
+        <p>美图秀秀 · 高级网页设计 I 三级项目</p>
+        <p>朱婷婷 · 24002120525 · ztt-525</p>
+      </footer>
     </div>
 
-    <script src="js/ztt_common.js"></script>
-    <script src="js/ztt_home.js"></script>
-  </body>
+    <!-- 底部文字导航 -->
+    <nav class="ztt_tabbar" aria-label="底部导航">
+      <a class="ztt_tab ztt_tab--active" href="index.html" aria-current="page">首页</a>
+      <a class="ztt_tab" href="list.html">图库</a>
+      <a class="ztt_tab ztt_tab--ai" href="editor.html">AI修图</a>
+      <a class="ztt_tab" href="design.html">设计室</a>
+      <a class="ztt_tab" href="profile.html">我</a>
+    </nav>
+  </div>
+
+  <script src="js/ztt_common.js"></script>
+  <script src="js/ztt_app.js"></script>
+  <script src="js/ztt_home.js"></script>
+</body>
 </html>

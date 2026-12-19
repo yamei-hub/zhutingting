@@ -2,119 +2,225 @@
 <!--
   姓名：朱婷婷 | 学号：24002120525
   作者：朱婷婷
-  建立时间：2026-12-04
+  建立时间：2026-12-19
   使用大模型：DeepSeek-V4.1-Flash
-  功能名称：个人中心（登录态校验、资料展示与修改、本地收藏、退出登录）
+  功能名称：个人中心「我」/ 深色原图还原（用户登录态、任务/素材/草稿/消息、粉钻VIP、我的专属、钱包、更多服务、我的收藏、编辑资料）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="description" content="美图秀秀个人中心：我的资料、我的收藏、账号设置">
-  <title>个人中心 · 美图秀秀</title>
-  <link rel="icon" href="images/ui/ztt_logo.svg">
+  <title>美图秀秀 · 我</title>
   <link rel="stylesheet" href="fonts/css/all.min.css">
   <link rel="stylesheet" href="css/zhutingting.css">
+  <link rel="stylesheet" href="css/ztt_app.css">
+  <link rel="stylesheet" href="css/ztt_profile.css">
 </head>
-<body data-page="profile">
-<div class="ztt_app">
-  <header class="ztt_header ztt_header--sub">
-    <a class="ztt_icon-btn" href="index.html" aria-label="返回首页">
-      <i class="fa-solid fa-chevron-left"></i>
-    </a>
-    <span class="ztt_header-title">个人中心</span>
-    <a class="ztt_icon-btn" href="about.html" aria-label="关于">
-      <i class="fa-regular fa-circle-question"></i>
-    </a>
-  </header>
+<body class="ztt_body--dark" data-page="profile">
+  <div class="ztt_app ztt_app--dark ztt_profile" id="ztt_app_profile">
+    <div class="ztt_shell">
 
-  <main>
-    <section class="ztt_profile-head">
-      <div class="ztt_profile-user">
-        <img src="images/ui/ztt_avatar.svg" alt="用户头像" id="ztt_profileAvatar" onerror="this.onerror=null;this.src='images/ui/ztt_placeholder.svg';">
-        <div>
-          <div class="ztt_profile-name">
-            <span id="ztt_profileName">加载中…</span>
-            <span class="ztt_profile-role" id="ztt_profileRole">用户</span>
-          </div>
-          <p class="ztt_profile-sub" id="ztt_profileSub">@--</p>
+      <!-- 页头：实时状态栏 + 扫一扫/设置 + 用户信息 -->
+      <header class="ztt_profile-top">
+        <div class="ztt_statusbar">
+          <span class="ztt_sb-time" data-ztt-clock>22:07</span>
+          <span class="ztt_sb-pill">
+            <img src="images/ui/ztt_app_icon.svg" alt="美图秀秀" onerror="ztt_imgError(this)">
+            <span>美图秀秀</span>
+          </span>
+          <span class="ztt_sb-right">
+            <span class="ztt_sb-signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span>5G</span>
+            <span class="ztt_sb-battery">81</span>
+          </span>
         </div>
-      </div>
-    </section>
+        <div class="ztt_profile-actions">
+          <button class="ztt_profile-icon ztt_ripple" type="button" id="ztt_profile_scan" aria-label="扫一扫">
+            <i class="fa-solid fa-expand"></i>
+          </button>
+          <button class="ztt_profile-icon ztt_ripple" type="button" id="ztt_profile_setting" aria-label="设置">
+            <i class="fa-solid fa-gear"></i>
+          </button>
+        </div>
+      </header>
 
-    <div class="ztt_profile-stats">
-      <div><strong id="ztt_favCount">0</strong><span>我的收藏</span></div>
-      <div><strong id="ztt_joinDays">0</strong><span>加入天数</span></div>
-      <div><strong id="ztt_roleText">普通用户</strong><span>账号身份</span></div>
+      <!-- 主体 -->
+      <main>
+        <!-- 用户信息（未登录时严格还原原图：立即登录 / 登录查看个人主页） -->
+        <section class="ztt_profile-user" id="ztt_profile_user" role="button" tabindex="0" aria-label="登录或查看个人资料">
+          <span class="ztt_profile-avatar">
+            <img src="images/ui/ztt_bear_avatar.svg" alt="用户头像" onerror="ztt_imgError(this)">
+          </span>
+          <div class="ztt_profile-userinfo">
+            <div class="ztt_profile-name">
+              <span id="ztt_profile_name">立即登录</span>
+              <span class="ztt_profile-role" id="ztt_profile_role" style="display:none">管理员</span>
+            </div>
+            <div class="ztt_profile-sub" id="ztt_profile_sub">登录查看个人主页</div>
+          </div>
+          <i class="fa-solid fa-chevron-right ztt_profile-arrow" aria-hidden="true"></i>
+        </section>
+
+        <!-- 任务列表 / 素材中心 / 草稿箱 / 消息 -->
+        <section class="ztt_profile-quick" aria-label="快捷入口">
+          <button class="ztt_profile-quick-item" type="button" data-ztt-profile-act="task">
+            <span class="ztt_profile-quick-circle"><i class="fa-regular fa-clipboard"></i></span>
+            <span>任务列表</span>
+          </button>
+          <button class="ztt_profile-quick-item" type="button" data-ztt-profile-act="material">
+            <span class="ztt_profile-quick-circle"><i class="fa-solid fa-store"></i></span>
+            <span>素材中心</span>
+          </button>
+          <button class="ztt_profile-quick-item" type="button" data-ztt-profile-act="draft">
+            <span class="ztt_profile-quick-circle"><i class="fa-solid fa-box-archive"></i></span>
+            <span>草稿箱</span>
+          </button>
+          <button class="ztt_profile-quick-item" type="button" data-ztt-profile-act="message">
+            <span class="ztt_profile-quick-circle"><i class="fa-regular fa-comment-dots"></i></span>
+            <span>消息</span>
+          </button>
+        </section>
+
+        <!-- 粉钻 VIP 卡片 -->
+        <section class="ztt_profile-vip ztt_tilt" aria-label="粉钻VIP">
+          <div class="ztt_profile-vip-main">
+            <i class="fa-solid fa-gem ztt_profile-vip-gem ztt_float"></i>
+            <div class="ztt_profile-vip-text">
+              <div class="ztt_profile-vip-title">
+                <span>美图秀秀</span><i class="fa-solid fa-gem"></i><span>粉钻VIP</span>
+              </div>
+              <div class="ztt_profile-vip-sub">会员低至¥0.3/天</div>
+            </div>
+            <button class="ztt_profile-vip-btn ztt_ripple" type="button" id="ztt_profile_vip_btn">立减 ¥20</button>
+          </div>
+          <button class="ztt_profile-vip-strip" type="button" id="ztt_profile_vip_strip" style="width:100%;border:0;text-align:left;cursor:pointer;font-family:inherit">
+            <i class="fa-solid fa-bullhorn"></i>
+            <span>开年卡即赠定制AI冰箱贴 先到先得！</span>
+            <i class="fa-solid fa-chevron-right ztt_profile-vip-go"></i>
+          </button>
+        </section>
+
+        <!-- 我的专属 -->
+        <h2 class="ztt_profile-section-title">我的专属</h2>
+        <section class="ztt_profile-grid" aria-label="我的专属">
+          <button class="ztt_profile-cell" type="button" data-ztt-profile-act="recipe">
+            <i class="fa-solid fa-layer-group"></i><span>配方</span>
+          </button>
+          <button class="ztt_profile-cell" type="button" data-ztt-profile-act="log">
+            <i class="fa-regular fa-note-sticky"></i><span>日志</span>
+          </button>
+          <button class="ztt_profile-cell" type="button" data-ztt-profile-act="fav">
+            <i class="fa-regular fa-star"></i><span>收藏</span>
+          </button>
+          <button class="ztt_profile-cell" type="button" data-ztt-profile-act="trial">
+            <i class="fa-solid fa-gift"></i><span>免费试用</span>
+          </button>
+          <button class="ztt_profile-cell" type="button" data-ztt-profile-act="fix">
+            <i class="fa-solid fa-wand-magic-sparkles"></i><span>帮我修图</span>
+          </button>
+          <button class="ztt_profile-cell" type="button" data-ztt-profile-act="idphoto">
+            <i class="fa-solid fa-id-card"></i><span>证件照</span>
+          </button>
+          <button class="ztt_profile-cell" type="button" data-ztt-profile-act="design">
+            <i class="fa-solid fa-pen-ruler"></i><span>帮我设计</span>
+          </button>
+          <button class="ztt_profile-cell" type="button" data-ztt-profile-act="ai">
+            <i class="fa-solid fa-user-astronaut"></i><span>AI写真</span>
+          </button>
+          <button class="ztt_profile-cell" type="button" data-ztt-profile-act="theater">
+            <i class="fa-solid fa-film"></i><span>免费剧场</span>
+          </button>
+          <button class="ztt_profile-cell" type="button" data-ztt-profile-act="birthday">
+            <i class="fa-solid fa-cake-candles"></i><span>生日福利</span>
+          </button>
+          <button class="ztt_profile-cell" type="button" data-ztt-profile-act="zodiac">
+            <i class="fa-solid fa-moon"></i><span>星座指南</span>
+          </button>
+        </section>
+
+        <!-- 我的钱包 -->
+        <h2 class="ztt_profile-section-title">我的钱包</h2>
+        <section class="ztt_profile-grid" aria-label="我的钱包">
+          <button class="ztt_profile-cell" type="button" data-ztt-profile-act="wallet">
+            <i class="fa-solid fa-wallet"></i><span>余额</span>
+          </button>
+        </section>
+
+        <!-- 更多服务 -->
+        <h2 class="ztt_profile-section-title">更多服务</h2>
+        <section class="ztt_profile-grid" aria-label="更多服务">
+          <button class="ztt_profile-cell" type="button" data-ztt-profile-act="edit">
+            <i class="fa-solid fa-user-pen"></i><span>编辑资料</span>
+          </button>
+          <button class="ztt_profile-cell" type="button" data-ztt-profile-act="myfav">
+            <i class="fa-solid fa-heart"></i><span>我的收藏</span>
+          </button>
+          <button class="ztt_profile-cell" type="button" data-ztt-profile-act="admin">
+            <i class="fa-solid fa-shield-halved"></i><span>后台管理</span>
+          </button>
+          <button class="ztt_profile-cell" type="button" data-ztt-profile-act="about">
+            <i class="fa-solid fa-circle-info"></i><span>关于本站</span>
+          </button>
+          <button class="ztt_profile-cell" type="button" data-ztt-profile-act="help">
+            <i class="fa-regular fa-circle-question"></i><span>帮助与反馈</span>
+          </button>
+          <button class="ztt_profile-cell" type="button" data-ztt-profile-act="logout">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i><span id="ztt_profile_logout_text">退出登录</span>
+          </button>
+        </section>
+
+        <!-- 我的收藏（localStorage） -->
+        <h2 class="ztt_profile-section-title" id="ztt_profile_fav_anchor">我的收藏<span id="ztt_profile_fav_count">0 个</span></h2>
+        <section class="ztt_profile-fav-section" aria-label="我的收藏">
+          <div class="ztt_profile-fav-grid" id="ztt_profile_fav_grid"></div>
+        </section>
+      </main>
+
+      <!-- 页脚 -->
+      <footer class="ztt_app-footer">
+        <p>美图秀秀 · 个人中心</p>
+        <p>朱婷婷 · 24002120525 · ztt-525</p>
+      </footer>
     </div>
 
-    <section class="ztt_menu">
-      <a class="ztt_menu-item" href="#ztt_favSection">
-        <i class="fa-solid fa-heart"></i><span>我的收藏</span><i class="fa-solid fa-chevron-right ztt_arrow"></i>
-      </a>
-      <a class="ztt_menu-item" href="editor.html">
-        <i class="fa-solid fa-wand-magic-sparkles"></i><span>在线修图</span><i class="fa-solid fa-chevron-right ztt_arrow"></i>
-      </a>
-      <a class="ztt_menu-item" href="admin/index.html" id="ztt_adminEntry" style="display:none">
-        <i class="fa-solid fa-gauge-high"></i><span>后台管理</span><i class="fa-solid fa-chevron-right ztt_arrow"></i>
-      </a>
-      <button class="ztt_menu-item" type="button" id="ztt_editBtn">
-        <i class="fa-regular fa-user-pen"></i><span>编辑资料</span><i class="fa-solid fa-chevron-right ztt_arrow"></i>
-      </button>
-      <a class="ztt_menu-item" href="about.html">
-        <i class="fa-solid fa-circle-info"></i><span>关于本站</span><i class="fa-solid fa-chevron-right ztt_arrow"></i>
-      </a>
-      <button class="ztt_menu-item ztt_menu-item--danger" type="button" id="ztt_logoutBtn">
-        <i class="fa-solid fa-arrow-right-from-bracket"></i><span>退出登录</span><i class="fa-solid fa-chevron-right ztt_arrow"></i>
-      </button>
-    </section>
+    <!-- 底部文字导航 -->
+    <nav class="ztt_tabbar" aria-label="底部导航">
+      <a class="ztt_tab" href="index.html">首页</a>
+      <a class="ztt_tab" href="list.html">图库</a>
+      <a class="ztt_tab ztt_tab--ai" href="editor.html">AI修图</a>
+      <a class="ztt_tab" href="design.html">设计室</a>
+      <a class="ztt_tab ztt_tab--active" href="profile.html" aria-current="page">我</a>
+    </nav>
 
-    <section class="ztt_panel ztt_hidden" id="ztt_editPanel">
-      <h2 class="ztt_panel-title"><i class="fa-regular fa-user-pen"></i>编辑资料</h2>
-      <form id="ztt_profileForm">
-        <div class="ztt_field">
-          <label for="ztt_editNickname">昵称</label>
-          <input class="ztt_input" type="text" id="ztt_editNickname" maxlength="20">
+    <!-- 编辑资料底部弹层 -->
+    <div class="ztt_profile-sheet" id="ztt_profile_sheet" role="dialog" aria-modal="true" aria-label="编辑资料">
+      <div class="ztt_profile-sheet-panel">
+        <div class="ztt_profile-sheet-head">
+          <strong>编辑资料</strong>
+          <button class="ztt_profile-sheet-close" type="button" id="ztt_profile_sheet_close" aria-label="关闭">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
         </div>
-        <div class="ztt_field">
-          <label for="ztt_editPhone">手机号</label>
-          <input class="ztt_input" type="tel" id="ztt_editPhone" maxlength="11">
+        <div class="ztt_profile-field">
+          <label for="ztt_profile_nickname">昵称</label>
+          <input type="text" id="ztt_profile_nickname" maxlength="20" placeholder="请输入昵称">
         </div>
-        <div class="ztt_field">
-          <label for="ztt_editEmail">邮箱</label>
-          <input class="ztt_input" type="email" id="ztt_editEmail" maxlength="100">
+        <div class="ztt_profile-field">
+          <label for="ztt_profile_phone">手机号</label>
+          <input type="tel" id="ztt_profile_phone" maxlength="11" placeholder="请输入 11 位手机号">
         </div>
-        <div style="display:flex;gap:10px">
-          <button class="ztt_btn ztt_btn--block" type="submit" id="ztt_saveBtn">保存修改</button>
-          <button class="ztt_btn ztt_btn--soft" type="button" id="ztt_cancelBtn">取消</button>
+        <div class="ztt_profile-field">
+          <label for="ztt_profile_email">邮箱</label>
+          <input type="email" id="ztt_profile_email" maxlength="60" placeholder="请输入邮箱">
         </div>
-      </form>
-    </section>
-
-    <section class="ztt_section" id="ztt_favSection">
-      <div class="ztt_section-head">
-        <h2 class="ztt_section-title">我的收藏</h2>
-        <span class="ztt_more" id="ztt_favTip">本地保存</span>
+        <button class="ztt_profile-sheet-save ztt_ripple" type="button" id="ztt_profile_save_btn">保存资料</button>
+        <p class="ztt_profile-sheet-tip">资料通过 PUT /api/user/profile 保存到 MySQL</p>
       </div>
-      <div class="ztt_grid" id="ztt_favGrid"></div>
-    </section>
+    </div>
+  </div>
 
-    <footer class="ztt_footer">
-      <p>美图秀秀 · 高级网页设计I 三级项目</p>
-      <p>朱婷婷 24002120525</p>
-    </footer>
-  </main>
-
-  <nav class="ztt_bottom-nav">
-    <a class="ztt_nav-item" data-nav="home" href="index.html"><i class="fa-solid fa-house"></i><span>首页</span></a>
-    <a class="ztt_nav-item" data-nav="list" href="list.html"><i class="fa-solid fa-images"></i><span>图库</span></a>
-    <a class="ztt_nav-item" data-nav="editor" href="editor.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI 修图</span></a>
-    <a class="ztt_nav-item" data-nav="design" href="design.html"><i class="fa-solid fa-palette"></i><span>设计室</span></a>
-    <a class="ztt_nav-item active" data-nav="profile" href="profile.html"><i class="fa-regular fa-user"></i><span>我</span></a>
-  </nav>
-</div>
-
-<script src="js/ztt_common.js"></script>
-<script src="js/ztt_profile.js"></script>
+  <script src="js/ztt_common.js"></script>
+  <script src="js/ztt_app.js"></script>
+  <script src="js/ztt_profile.js"></script>
 </body>
 </html>

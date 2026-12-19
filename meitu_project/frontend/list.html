@@ -2,90 +2,173 @@
 <!--
   姓名：朱婷婷 | 学号：24002120525
   作者：朱婷婷
-  建立时间：2026-12-04
+  建立时间：2026-12-19
   使用大模型：DeepSeek-V4.1-Flash
-  功能名称：图库模板列表页（配方分类、搜索、分页、同款使用）
+  功能名称：图库页 / 配方列表（顶部标签、分类胶囊、双列配方卡片、收藏、使用人数、分页加载）
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="description" content="美图秀秀模板库：人像美容、风景调色、美食滤镜、拼图模板">
-  <title>模板库 · 美图秀秀</title>
-  <link rel="icon" href="images/ui/ztt_logo.svg">
+  <title>美图秀秀 · 图库</title>
   <link rel="stylesheet" href="fonts/css/all.min.css">
   <link rel="stylesheet" href="css/zhutingting.css">
+  <link rel="stylesheet" href="css/ztt_app.css">
+  <link rel="stylesheet" href="css/ztt_gallery.css">
 </head>
-<body data-page="list">
-<div class="ztt_app">
-  <header class="ztt_header">
-    <a class="ztt_logo" href="index.html">
-      <img src="images/ui/ztt_logo.svg" alt="美图秀秀 logo" onerror="this.onerror=null;this.src='images/ui/ztt_placeholder.svg';">
-      <span class="ztt_logo-text">美图秀秀</span>
-    </a>
-    <a class="ztt_header-search" href="search.html">
-      <i class="fa-solid fa-magnifying-glass"></i>
-      <span>搜索模板 / 修图教程</span>
-    </a>
-    <a class="ztt_icon-btn" href="profile.html" aria-label="个人中心">
-      <i class="fa-regular fa-user"></i>
-    </a>
-  </header>
+<body class="ztt_body--dark" data-page="gallery">
+  <div class="ztt_app ztt_app--dark ztt_gallery" id="ztt_app_gallery">
+    <div class="ztt_shell">
 
-  <main>
-    <div class="ztt_gallery-head">
-      <div class="ztt_gallery-tabs" id="ztt_galleryTabs">
-        <button type="button" class="active" data-view="recipe">配方</button>
-        <button type="button" data-view="material">素材库</button>
-        <button type="button" data-view="gallery">画廊</button>
-        <button type="button" data-view="new">最新玩法</button>
-      </div>
-      <a class="ztt_gallery-search" href="search.html" aria-label="搜索">
-        <i class="fa-solid fa-magnifying-glass"></i>
-      </a>
+      <!-- 页头：实时状态栏 + 顶部标签 + 分类胶囊 -->
+      <header class="ztt_gallery-top" id="ztt_gallery_top">
+        <div class="ztt_statusbar">
+          <span class="ztt_sb-time" data-ztt-clock>22:07</span>
+          <span class="ztt_sb-pill">
+            <img src="images/ui/ztt_app_icon.svg" alt="美图秀秀" onerror="ztt_imgError(this)">
+            <span>美图秀秀</span>
+          </span>
+          <span class="ztt_sb-right">
+            <span class="ztt_sb-signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span>5G</span>
+            <span class="ztt_sb-battery">81</span>
+          </span>
+        </div>
+
+        <div class="ztt_gallery-tabbar" role="tablist" aria-label="图库栏目">
+          <button class="ztt_gallery-tab ztt_gallery-tab--active" type="button" role="tab" aria-selected="true" data-ztt-tab="recipe">配方</button>
+          <button class="ztt_gallery-tab" type="button" role="tab" aria-selected="false" data-ztt-tab="material">素材库</button>
+          <button class="ztt_gallery-tab" type="button" role="tab" aria-selected="false" data-ztt-tab="gallery">画廊</button>
+          <button class="ztt_gallery-tab" type="button" role="tab" aria-selected="false" data-ztt-tab="play"><i class="fa-solid fa-fire"></i>最新玩法</button>
+          <button class="ztt_gallery-search" type="button" onclick="location.href='search.html'" aria-label="搜索配方">
+            <i class="fa-solid fa-magnifying-glass"></i>
+          </button>
+        </div>
+
+        <div class="ztt_gallery-chips-row">
+          <div class="ztt_gallery-chips ztt_hscroll" id="ztt_gallery_chips">
+            <button class="ztt_gallery-chip ztt_gallery-chip--active" type="button" data-ztt-cat="">热门</button>
+            <button class="ztt_gallery-chip ztt_gallery-chip--fire" type="button" data-ztt-cat="1"><i class="fa-solid fa-fire"></i>热点爆款</button>
+            <button class="ztt_gallery-chip ztt_gallery-chip--ai" type="button" data-ztt-cat="5"><i class="fa-solid fa-wand-magic-sparkles"></i>AI玩图</button>
+            <button class="ztt_gallery-chip ztt_gallery-chip--puzzle" type="button" data-ztt-cat="5"><i class="fa-solid fa-puzzle-piece"></i>拼图</button>
+            <button class="ztt_gallery-chip ztt_gallery-chip--food" type="button" data-ztt-cat="3"><i class="fa-solid fa-utensils"></i>美食</button>
+            <button class="ztt_gallery-chip" type="button" data-ztt-cat="6">滤镜</button>
+          </div>
+          <button class="ztt_gallery-more" type="button" id="ztt_gallery_more_btn" aria-label="展开更多分类" aria-expanded="false">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+        <div class="ztt_gallery-extra" id="ztt_gallery_extra">
+          <button class="ztt_gallery-chip" type="button" data-ztt-cat="2"><i class="fa-solid fa-mountain-sun"></i>风景调色</button>
+          <button class="ztt_gallery-chip" type="button" data-ztt-cat="4"><i class="fa-solid fa-paw"></i>萌宠日常</button>
+          <button class="ztt_gallery-chip" type="button" data-ztt-cat="7"><i class="fa-solid fa-camera-retro"></i>黑白胶片</button>
+          <button class="ztt_gallery-chip" type="button" data-ztt-cat="8"><i class="fa-solid fa-id-card"></i>证件照</button>
+        </div>
+      </header>
+
+      <!-- 主体：四个栏目面板，默认展示配方 -->
+      <main class="ztt_gallery-panels">
+        <section class="ztt_gallery-panel ztt_gallery-panel--active" id="ztt_panel_recipe" role="tabpanel">
+          <div class="ztt_gallery-grid" id="ztt_recipe_grid">
+            <div class="ztt_recipe-skeleton ztt_shimmer"></div>
+            <div class="ztt_recipe-skeleton ztt_shimmer"></div>
+            <div class="ztt_recipe-skeleton ztt_shimmer"></div>
+            <div class="ztt_recipe-skeleton ztt_shimmer"></div>
+          </div>
+          <div class="ztt_gallery-more-wrap">
+            <button class="ztt_gallery-load ztt_ripple" type="button" id="ztt_recipe_load">加载更多配方</button>
+            <span class="ztt_gallery-count" id="ztt_recipe_count">正在加载配方…</span>
+          </div>
+        </section>
+
+        <section class="ztt_gallery-panel" id="ztt_panel_material" role="tabpanel">
+          <div class="ztt_material-grid">
+            <a class="ztt_material-card ztt_reveal" href="design.html">
+              <i class="fa-solid fa-snowflake" style="color:#9fd4ff"></i>
+              <strong>雪花涂鸦贴纸</strong>
+              <span>冬日氛围 · 12 款手绘贴纸</span>
+            </a>
+            <a class="ztt_material-card ztt_reveal" href="design.html">
+              <i class="fa-solid fa-tree" style="color:#5fd08a"></i>
+              <strong>圣诞手绘贴纸</strong>
+              <span>圣诞 plog · 雪人圣诞树</span>
+            </a>
+            <a class="ztt_material-card ztt_reveal" href="design.html">
+              <i class="fa-solid fa-font" style="color:#ffd28a"></i>
+              <strong>奶油复古字体</strong>
+              <span>标题字 · 古早味排版</span>
+            </a>
+            <a class="ztt_material-card ztt_reveal" href="design.html">
+              <i class="fa-solid fa-film" style="color:#c7a6ff"></i>
+              <strong>胶片颗粒纹理</strong>
+              <span>复古底纹 · 6s 古早味</span>
+            </a>
+            <a class="ztt_material-card ztt_reveal" href="design.html">
+              <i class="fa-solid fa-heart" style="color:#ff8fb3"></i>
+              <strong>粉钻边框</strong>
+              <span>头像 · 封面装饰边框</span>
+            </a>
+            <a class="ztt_material-card ztt_reveal" href="design.html">
+              <i class="fa-solid fa-arrow-pointer" style="color:#ffb86b"></i>
+              <strong>手绘指示贴纸</strong>
+              <span>plog 标注 · 高亮箭头</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="ztt_gallery-panel" id="ztt_panel_gallery" role="tabpanel">
+          <div class="ztt_gallery-grid" id="ztt_showcase_grid"></div>
+        </section>
+
+        <section class="ztt_gallery-panel" id="ztt_panel_play" role="tabpanel">
+          <div class="ztt_play-list">
+            <div class="ztt_play-card">
+              <span class="ztt_play-icon"><i class="fa-regular fa-snowflake"></i></span>
+              <div class="ztt_play-info">
+                <strong># 冬日闪光大片挑战</strong>
+                <span>用雪景 + 冷调滤镜，拍出冬日电影感</span>
+              </div>
+              <button class="ztt_play-go ztt_ripple" type="button" onclick="location.href='editor.html?tool=filter'">去参与</button>
+            </div>
+            <div class="ztt_play-card">
+              <span class="ztt_play-icon" style="background:linear-gradient(140deg,#ff9d5c,#ff5c8a)"><i class="fa-solid fa-gift"></i></span>
+              <div class="ztt_play-info">
+                <strong># 圣诞节涂鸦 plog</strong>
+                <span>贴纸 + 手绘涂鸦，记录你的圣诞日常</span>
+              </div>
+              <button class="ztt_play-go ztt_ripple" type="button" onclick="location.href='detail.html?id=4'">看配方</button>
+            </div>
+            <div class="ztt_play-card">
+              <span class="ztt_play-icon" style="background:linear-gradient(140deg,#7b8cff,#a06bff)"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
+              <div class="ztt_play-info">
+                <strong># 6s 古早味滤镜挑战</strong>
+                <span>一键复刻千禧年暖调自拍氛围</span>
+              </div>
+              <button class="ztt_play-go ztt_ripple" type="button" onclick="location.href='detail.html?id=7'">看配方</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- 页脚 -->
+      <footer class="ztt_app-footer">
+        <p>配方数据来自 MySQL 作品表 · 美图秀秀</p>
+        <p>朱婷婷 · 24002120525 · ztt-525</p>
+      </footer>
     </div>
 
-    <div class="ztt_filter-wrap">
-      <div class="ztt_filter" id="ztt_categoryTabs"></div>
-    </div>
+    <!-- 底部文字导航 -->
+    <nav class="ztt_tabbar" aria-label="底部导航">
+      <a class="ztt_tab" href="index.html">首页</a>
+      <a class="ztt_tab ztt_tab--active" href="list.html" aria-current="page">图库</a>
+      <a class="ztt_tab ztt_tab--ai" href="editor.html">AI修图</a>
+      <a class="ztt_tab" href="design.html">设计室</a>
+      <a class="ztt_tab" href="profile.html">我</a>
+    </nav>
+  </div>
 
-    <form class="ztt_searchbar" id="ztt_listSearch" role="search">
-      <i class="fa-solid fa-magnifying-glass"></i>
-      <input type="search" id="ztt_keyword" placeholder="搜索模板标题、作者或关键词" autocomplete="off">
-      <button type="submit">搜索</button>
-    </form>
-
-    <section class="ztt_section" style="margin-top:16px">
-      <div class="ztt_section-head">
-        <h2 class="ztt_section-title" id="ztt_listTitle">全部模板</h2>
-        <span class="ztt_more" id="ztt_totalTip">共 0 个</span>
-      </div>
-      <div class="ztt_grid" id="ztt_workGrid">
-        <div class="ztt_skeleton ztt_skeleton-card"></div>
-        <div class="ztt_skeleton ztt_skeleton-card"></div>
-        <div class="ztt_skeleton ztt_skeleton-card"></div>
-        <div class="ztt_skeleton ztt_skeleton-card"></div>
-      </div>
-      <div class="ztt_pager" id="ztt_pager"></div>
-    </section>
-
-    <footer class="ztt_footer">
-      <p>美图秀秀 · 高级网页设计I 三级项目</p>
-      <p>朱婷婷 24002120525</p>
-      <p><a href="about.html">关于本站</a>·<a href="login.html">登录</a></p>
-    </footer>
-  </main>
-
-  <nav class="ztt_bottom-nav">
-    <a class="ztt_nav-item" data-nav="home" href="index.html"><i class="fa-solid fa-house"></i><span>首页</span></a>
-    <a class="ztt_nav-item active" data-nav="list" href="list.html"><i class="fa-solid fa-images"></i><span>图库</span></a>
-    <a class="ztt_nav-item" data-nav="editor" href="editor.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>AI 修图</span></a>
-    <a class="ztt_nav-item" data-nav="design" href="design.html"><i class="fa-solid fa-palette"></i><span>设计室</span></a>
-    <a class="ztt_nav-item" data-nav="profile" href="profile.html"><i class="fa-regular fa-user"></i><span>我</span></a>
-  </nav>
-</div>
-
-<script src="js/ztt_common.js"></script>
-<script src="js/ztt_list.js"></script>
+  <script src="js/ztt_common.js"></script>
+  <script src="js/ztt_app.js"></script>
+  <script src="js/ztt_list.js"></script>
 </body>
 </html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <desc>ztt-525 美图秀秀状态栏应用图标（朱婷婷 24002120525）</desc>
+  <defs>
+    <linearGradient id="ztt_app_icon_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff4d6d"/>
+      <stop offset="1" stop-color="#ff2f7d"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="12" fill="url(#ztt_app_icon_bg)"/>
+  <circle cx="24" cy="16.5" r="5.4" fill="#ffffff"/>
+  <circle cx="15.5" cy="24" r="5.4" fill="#ffffff" opacity="0.94"/>
+  <circle cx="32.5" cy="24" r="5.4" fill="#ffffff" opacity="0.94"/>
+  <circle cx="24" cy="31.5" r="5.4" fill="#ffffff"/>
+  <circle cx="24" cy="24" r="4" fill="#ff5c8a"/>
+</svg>

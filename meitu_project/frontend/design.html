@@ -2,157 +2,292 @@
 <!--
   姓名：朱婷婷 | 学号：24002120525
   作者：朱婷婷
-  建立时间：2026-12-09
+  建立时间：2026-12-19
   使用大模型：DeepSeek-V4.1-Flash
-  功能名称：设计室（AI 详情页、提示词生成、工具九宫格、模板推荐）
+  功能名称：设计室 / 同时还原浅色「AI变清晰」与深色「AI详情页」两套手机原图，支持日夜切换与 AI 提示词输入
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="description" content="美图秀秀设计室：输入商品卖点一键生成详情页视觉，智能抠图、AI 消除、电商套图等工具">
-  <title>设计室 · 美图秀秀</title>
-  <link rel="icon" href="images/ui/ztt_logo.svg">
+  <title>美图秀秀 · 设计室</title>
   <link rel="stylesheet" href="fonts/css/all.min.css">
   <link rel="stylesheet" href="css/zhutingting.css">
+  <link rel="stylesheet" href="css/ztt_app.css">
   <link rel="stylesheet" href="css/ztt_design.css">
 </head>
-<body data-page="design">
-<div class="ztt_app ztt_design-app">
-  <header class="ztt_header ztt_header--sub">
-    <a class="ztt_icon-btn" href="index.html" aria-label="返回首页">
-      <i class="fa-solid fa-chevron-left"></i>
-    </a>
-    <span class="ztt_header-title">设计室</span>
-    <span class="ztt_design-vip"><i class="fa-solid fa-crown"></i>VIP</span>
-  </header>
+<body class="ztt_body--dark" data-page="design">
+  <div class="ztt_app ztt_app--dark ztt_design" id="ztt_design_app">
+    <!-- 主题预加载：在首次绘制前应用本地偏好或 URL 参数，避免浅色主题出现闪暗 -->
+    <script>
+      (function () {
+        var ztt_theme = 'dark';
+        try { ztt_theme = localStorage.getItem('ztt_design_theme') || 'dark'; } catch (e) {}
+        var ztt_match = location.search.match(/[?&]theme=(light|dark)/);
+        if (ztt_match) ztt_theme = ztt_match[1];
+        if (ztt_theme === 'light') {
+          var ztt_app = document.getElementById('ztt_design_app');
+          if (ztt_app) { ztt_app.classList.remove('ztt_app--dark'); ztt_app.classList.add('ztt_app--light'); }
+          document.body.classList.remove('ztt_body--dark');
+          document.body.classList.add('ztt_body--light');
+          var ztt_bar = document.getElementById('ztt_design_tabbar');
+          if (ztt_bar) ztt_bar.classList.add('ztt_tabbar--light');
+        }
+      })();
+    </script>
+    <div class="ztt_shell ztt_design-shell">
 
-  <main>
-    <section class="ztt_design-hero">
-      <span class="ztt_design-hero-badge"><i class="fa-solid fa-wand-magic-sparkles"></i>AI 详情页</span>
-      <h1 class="ztt_design-hero-title">商品细节，一键出图</h1>
-      <p class="ztt_design-hero-sub">输入商品卖点，生成详情页视觉</p>
-      <button class="ztt_design-hero-btn" id="ztt_designHeroBtn" type="button">
-        <span>一键生成</span>
-        <i class="fa-solid fa-arrow-right"></i>
+      <!-- 页头：双主题主视觉 -->
+      <header class="ztt_design-hero ztt_design-hero--dark-scene ztt_parallax-scope" id="ztt_design_hero">
+        <img class="ztt_design-hero-bg" src="images/app/ztt_design_hero_light.jpg" alt="AI 变清晰：模糊图片一键变清晰" onerror="ztt_imgError(this)">
+        <div class="ztt_design-hero-shade"></div>
+
+        <div class="ztt_statusbar ztt_statusbar--overlay">
+          <span class="ztt_sb-time" data-ztt-clock>22:07</span>
+          <span class="ztt_sb-pill">
+            <img src="images/ui/ztt_app_icon.svg" alt="美图秀秀" onerror="ztt_imgError(this)">
+            <span>美图秀秀</span>
+          </span>
+          <span class="ztt_sb-right">
+            <span class="ztt_sb-signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span>5G</span>
+            <span class="ztt_sb-battery" id="ztt_sb_battery">81</span>
+          </span>
+        </div>
+
+        <div class="ztt_design-top">
+          <button class="ztt_icon-btn ztt_design-avatar ztt_ripple" type="button" onclick="location.href='profile.html'" aria-label="前往个人中心">
+            <i class="fa-regular fa-user"></i>
+          </button>
+          <div class="ztt_design-top-right">
+            <button class="ztt_icon-btn ztt_design-search ztt_ripple" type="button" onclick="location.href='search.html'" aria-label="搜索模板">
+              <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+            <button class="ztt_design-svip" type="button" data-ztt-svip>
+              <i class="fa-solid fa-gem"></i><span>SVIP</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 浅色原图：AI变清晰 -->
+        <div class="ztt_design-hero-copy ztt_design-light-only">
+          <h1>「AI」变清晰</h1>
+          <p>模糊图片&nbsp;&nbsp;一键变清晰</p>
+          <button class="ztt_design-cta ztt_ripple" type="button" id="ztt_design_cta_light">立即体验</button>
+          <span class="ztt_design-hero-dash"></span>
+        </div>
+        <div class="ztt_design-candle ztt_design-light-only" aria-hidden="true">
+          <span class="ztt_design-candle-label">Before</span>
+          <span class="ztt_design-candle-label ztt_design-candle-label--after">After</span>
+        </div>
+
+        <!-- 深色原图：AI详情页 -->
+        <div class="ztt_design-hero-copy ztt_design-dark-only">
+          <span class="ztt_design-agent-pill">AGENT</span>
+          <h1 class="ztt_design-dark-title">AI详情页</h1>
+          <p>—— 商品细节&nbsp;一键出图 ——</p>
+          <button class="ztt_design-cta ztt_design-cta--cyan ztt_ripple" type="button" id="ztt_design_cta_dark">一键生成</button>
+          <span class="ztt_design-hero-dash"></span>
+        </div>
+        <div class="ztt_design-posters ztt_design-dark-only" aria-hidden="true">
+          <div class="ztt_design-poster ztt_design-poster-two">
+            <span class="ztt_design-poster-title">焕新礼遇</span>
+            <span class="ztt_design-poster-cn">18+ 限定礼盒<em>NEW ARRIVAL</em></span>
+          </div>
+          <div class="ztt_design-poster ztt_design-poster-three">
+            <span class="ztt_design-poster-title">闪耀新登场</span>
+          </div>
+          <div class="ztt_design-poster ztt_design-poster-one">
+            <img src="images/app/ztt_design_model.jpg" alt="蓝调美妆商品海报" onerror="ztt_imgError(this)">
+            <span class="ztt_design-poster-title">闪耀新登场</span>
+            <span class="ztt_design-poster-cn">蓝调高光系列<em>SHINE NEW</em></span>
+          </div>
+          <div class="ztt_design-bubble">帮我生成一张详情页吧！</div>
+        </div>
+      </header>
+
+      <!-- 日夜切换浮动按钮（额外 JS 悬浮效果） -->
+      <button class="ztt_design-theme-toggle ztt_float" type="button" id="ztt_theme_toggle" aria-label="切换日夜主题" title="切换浅色 / 深色主题">
+        <i class="fa-solid fa-moon" id="ztt_theme_icon"></i>
       </button>
-      <span class="ztt_design-hero-glow" aria-hidden="true"></span>
-      <i class="fa-regular fa-images ztt_design-hero-deco" aria-hidden="true"></i>
-    </section>
 
-    <form class="ztt_design-prompt" id="ztt_designPromptForm" autocomplete="off">
-      <label class="ztt_design-sr" for="ztt_designInput">提示词</label>
-      <textarea class="ztt_design-input" id="ztt_designInput" rows="2" maxlength="300" placeholder="说说你想做什么，我来帮你实现"></textarea>
-      <div class="ztt_design-prompt-bar">
-        <button class="ztt_design-agent" id="ztt_designAgent" type="button">
-          <i class="fa-solid fa-robot"></i>Agent
-        </button>
-        <button class="ztt_design-send" type="submit" aria-label="发送提示词">
-          <i class="fa-solid fa-paper-plane"></i>
-        </button>
-      </div>
-    </form>
+      <!-- 主体 -->
+      <main class="ztt_design-main">
 
-    <nav class="ztt_design-pills" id="ztt_designPills" aria-label="设计分类">
-      <button class="ztt_design-pill active" type="button" data-ztt-cate="电商设计">电商设计</button>
-      <button class="ztt_design-pill" type="button" data-ztt-cate="海报设计">海报设计</button>
-      <button class="ztt_design-pill" type="button" data-ztt-cate="视频创作">视频创作</button>
-      <button class="ztt_design-pill" type="button" data-ztt-cate="自媒体营销">自媒体营销</button>
+        <!-- AI 提示词输入卡片 -->
+        <section class="ztt_design-prompt-card" aria-label="AI 提示词输入">
+          <span class="ztt_design-tip" id="ztt_design_tip">资产库保存你的参考内容</span>
+          <textarea class="ztt_design-prompt-input" id="ztt_design_prompt" rows="2" maxlength="200" placeholder="说说你想做什么，我来帮你实现"></textarea>
+          <div class="ztt_design-prompt-bar">
+            <div class="ztt_design-prompt-left">
+              <button class="ztt_design-round-btn ztt_ripple" type="button" data-ztt-prompt-act="plus" aria-label="添加参考图"><i class="fa-solid fa-plus"></i></button>
+              <button class="ztt_design-agent-btn" type="button" data-ztt-prompt-act="agent">Agent <i class="fa-solid fa-chevron-down"></i></button>
+              <button class="ztt_design-round-btn ztt_design-round-btn--active ztt_ripple" type="button" data-ztt-prompt-act="asset" aria-label="资产库"><i class="fa-regular fa-folder-open"></i></button>
+              <button class="ztt_design-round-btn ztt_ripple" type="button" data-ztt-prompt-act="camera" aria-label="拍摄"><i class="fa-solid fa-camera"></i></button>
+            </div>
+            <button class="ztt_design-send ztt_ripple" type="button" id="ztt_design_send" aria-label="发送想法">
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- 设计分类胶囊 -->
+        <section class="ztt_design-cats ztt_hscroll" aria-label="设计分类">
+          <button class="ztt_design-cat ztt_reveal" type="button" data-ztt-cat="电商设计">
+            <span class="ztt_design-cat-icon ztt_design-cat-icon--orange"><i class="fa-solid fa-bag-shopping"></i></span>
+            <span class="ztt_design-cat-label" data-ztt-label-light="电商设计" data-ztt-label-dark="电商设计">电商设计</span>
+          </button>
+          <button class="ztt_design-cat ztt_reveal" type="button" style="--ztt-delay:50ms" data-ztt-cat="海报设计">
+            <span class="ztt_design-cat-icon ztt_design-cat-icon--cyan"><i class="fa-solid fa-bullhorn"></i></span>
+            <span class="ztt_design-cat-label" data-ztt-label-light="宣传物料" data-ztt-label-dark="海报设计">宣传物料</span>
+          </button>
+          <button class="ztt_design-cat ztt_reveal" type="button" style="--ztt-delay:100ms" data-ztt-cat="视频创作">
+            <span class="ztt_design-cat-icon ztt_design-cat-icon--pink"><i class="fa-solid fa-circle-play"></i></span>
+            <span class="ztt_design-cat-label" data-ztt-label-light="视频创作" data-ztt-label-dark="视频创作">视频创作</span>
+          </button>
+          <button class="ztt_design-cat ztt_reveal" type="button" style="--ztt-delay:150ms" data-ztt-cat="自媒体图文">
+            <span class="ztt_design-cat-icon ztt_design-cat-icon--blue"><i class="fa-solid fa-pen-to-square"></i></span>
+            <span class="ztt_design-cat-label" data-ztt-label-light="自媒体图文" data-ztt-label-dark="自媒体营销">自媒体图文</span>
+          </button>
+          <button class="ztt_design-cat ztt_reveal" type="button" style="--ztt-delay:200ms" data-ztt-cat="门店设计">
+            <span class="ztt_design-cat-icon ztt_design-cat-icon--green"><i class="fa-solid fa-store"></i></span>
+            <span class="ztt_design-cat-label" data-ztt-label-light="门店设计" data-ztt-label-dark="门店设计">门店设计</span>
+          </button>
+        </section>
+
+        <!-- 热门工具 / 技能Skills -->
+        <div class="ztt_design-segment" role="tablist" aria-label="工具分类">
+          <button class="ztt_design-seg-btn ztt_design-seg-btn--active" type="button" role="tab" aria-selected="true" data-ztt-seg="tools">热门工具</button>
+          <button class="ztt_design-seg-btn" type="button" role="tab" aria-selected="false" data-ztt-seg="skills">技能Skills</button>
+        </div>
+
+        <section class="ztt_design-tools" id="ztt_design_tools_grid" aria-label="热门工具">
+          <button class="ztt_design-tool" type="button" data-ztt-design-tool="canvas">
+            <span class="ztt_design-tool-circle"><i class="fa-regular fa-square"></i></span>
+            <span class="ztt_design-tool-name">空白画布</span>
+          </button>
+          <button class="ztt_design-tool" type="button" data-ztt-design-tool="cutout">
+            <span class="ztt_design-tool-circle"><i class="fa-solid fa-object-ungroup"></i></span>
+            <span class="ztt_design-tool-name">智能抠图</span>
+          </button>
+          <button class="ztt_design-tool" type="button" data-ztt-design-tool="erase">
+            <span class="ztt_design-tool-circle"><i class="fa-solid fa-eraser"></i></span>
+            <span class="ztt_design-tool-name">AI消除</span>
+          </button>
+          <button class="ztt_design-tool" type="button" data-ztt-design-tool="hd">
+            <span class="ztt_design-tool-circle"><i class="fa-solid fa-photo-film"></i></span>
+            <span class="ztt_design-tool-name">变清晰</span>
+          </button>
+          <button class="ztt_design-tool" type="button" data-ztt-design-tool="ecom">
+            <span class="ztt_design-tool-circle"><i class="fa-solid fa-bag-shopping"></i><em class="ztt_design-tool-new">NEW</em></span>
+            <span class="ztt_design-tool-name">电商套图</span>
+          </button>
+          <button class="ztt_design-tool" type="button" data-ztt-design-tool="video">
+            <span class="ztt_design-tool-circle"><i class="fa-solid fa-video"></i></span>
+            <span class="ztt_design-tool-name">爆款视频</span>
+          </button>
+          <button class="ztt_design-tool" type="button" data-ztt-design-tool="clone">
+            <span class="ztt_design-tool-circle"><i class="fa-solid fa-clone"></i></span>
+            <span class="ztt_design-tool-name">图片复刻</span>
+          </button>
+          <button class="ztt_design-tool" type="button" data-ztt-design-tool="goods">
+            <span class="ztt_design-tool-circle"><i class="fa-solid fa-rectangle-ad"></i><em class="ztt_design-tool-new">NEW</em></span>
+            <span class="ztt_design-tool-name">带货图文</span>
+          </button>
+        </section>
+
+        <section class="ztt_design-tools" id="ztt_design_skills_grid" aria-label="技能 Skills" style="display:none">
+          <button class="ztt_design-tool" type="button" data-ztt-design-tool="skill-copy">
+            <span class="ztt_design-tool-circle"><i class="fa-solid fa-pen-nib"></i></span>
+            <span class="ztt_design-tool-name">AI种草文案</span>
+          </button>
+          <button class="ztt_design-tool" type="button" data-ztt-design-tool="skill-goods">
+            <span class="ztt_design-tool-circle"><i class="fa-solid fa-cube"></i></span>
+            <span class="ztt_design-tool-name">商品主图</span>
+          </button>
+          <button class="ztt_design-tool" type="button" data-ztt-design-tool="skill-poster">
+            <span class="ztt_design-tool-circle"><i class="fa-solid fa-align-center"></i></span>
+            <span class="ztt_design-tool-name">海报排版</span>
+          </button>
+          <button class="ztt_design-tool" type="button" data-ztt-design-tool="skill-video">
+            <span class="ztt_design-tool-circle"><i class="fa-solid fa-film"></i></span>
+            <span class="ztt_design-tool-name">视频脚本</span>
+          </button>
+        </section>
+
+        <div class="ztt_design-dots" aria-hidden="true"><i></i><i></i></div>
+
+        <!-- 模板栏目 tabs -->
+        <div class="ztt_design-tabs ztt_hscroll" role="tablist" aria-label="模板栏目">
+          <button class="ztt_design-tab ztt_design-tab--active" type="button" role="tab" aria-selected="true" data-ztt-dtab="recommend">推荐</button>
+          <button class="ztt_design-tab" type="button" role="tab" aria-selected="false" data-ztt-dtab="same">做同款<span class="ztt_design-ai-badge">AI</span></button>
+          <button class="ztt_design-tab" type="button" role="tab" aria-selected="false" data-ztt-dtab="xhs">小红书风格模板</button>
+          <button class="ztt_design-tab" type="button" role="tab" aria-selected="false" data-ztt-dtab="student">学生素材</button>
+          <button class="ztt_design-tab" type="button" role="tab" aria-selected="false" data-ztt-dtab="ecom">电商套图</button>
+          <button class="ztt_design-tab-arrow" type="button" aria-label="收起模板栏目"><i class="fa-solid fa-chevron-down"></i></button>
+        </div>
+
+        <!-- 浅色主题模板（Christmas / 等位狂欢 / 狂欢元旦） -->
+        <div class="ztt_design-templates ztt_design-light-only" id="ztt_design_tpl_light">
+          <a class="ztt_design-tpl ztt_design-tpl-christmas ztt_reveal" href="editor.html?tool=template&tpl=christmas" style="--ztt-delay:30ms">
+            <img src="images/app/ztt_design_tpl_light_01.jpg" alt="Sweet Christmas Week 圣诞模板" onerror="ztt_imgError(this)">
+            <span class="ztt_design-tpl-brand">美图设计室</span>
+            <span class="ztt_design-tpl-script">Sweet<br>Christmas Week</span>
+            <span class="ztt_design-tpl-sub">MERRY CHRISTMAS · 圣诞限定</span>
+          </a>
+          <a class="ztt_design-tpl ztt_reveal" href="editor.html?tool=template&tpl=waiting" style="--ztt-delay:90ms">
+            <img src="images/app/ztt_design_tpl_light_02.jpg" alt="等位狂欢模板" onerror="ztt_imgError(this)">
+            <span class="ztt_design-tpl-free">免费</span>
+            <span class="ztt_design-tpl-pop-text"><strong>等位狂欢</strong><em>WAITING PARTY</em></span>
+            <span class="ztt_design-tpl-strip">限时等位狂欢计划 · 扫码立享</span>
+          </a>
+          <a class="ztt_design-tpl ztt_reveal" href="editor.html?tool=template&tpl=newyear" style="--ztt-delay:150ms">
+            <img src="images/app/ztt_design_tpl_light_03.jpg" alt="狂欢元旦模板" onerror="ztt_imgError(this)">
+            <span class="ztt_design-tpl-free">免费</span>
+            <span class="ztt_design-tpl-newyear-text"><strong>狂欢元旦</strong><em>HAPPY NEW YEAR</em></span>
+            <span class="ztt_design-tpl-caption"><strong>新年开门红</strong><span>元旦大促海报 · 红金配色</span></span>
+          </a>
+        </div>
+
+        <!-- 深色主题模板（爆款封面 / 轻盈之风 / 海浪写信） -->
+        <div class="ztt_design-templates ztt_design-dark-only" id="ztt_design_tpl_dark">
+          <a class="ztt_design-tpl ztt_reveal" href="editor.html?tool=template&tpl=cover" style="--ztt-delay:30ms">
+            <img src="images/app/ztt_design_tpl_dark_01.jpg" alt="爆款封面制作秘籍模板" onerror="ztt_imgError(this)">
+            <span class="ztt_design-tpl-caption ztt_design-tpl-caption--pink"><strong>爆款封面</strong><span>制作秘籍 · 流量密码</span></span>
+          </a>
+          <a class="ztt_design-tpl ztt_reveal" href="editor.html?tool=template&tpl=lightwind" style="--ztt-delay:90ms">
+            <img src="images/app/ztt_design_tpl_dark_02.jpg" alt="轻盈之风吹风机模板" onerror="ztt_imgError(this)">
+            <span class="ztt_design-tpl-free">免费</span>
+            <span class="ztt_design-tpl-newyear-text" style="color:#6b5b63"><strong>轻盈之风</strong><em style="color:#a0898f">唤醒晨间美丽</em></span>
+            <span class="ztt_design-tpl-caption" style="color:#5d4a54"><strong>吹风机新品</strong><span>柔粉渐变 · 商品海报</span></span>
+          </a>
+          <a class="ztt_design-tpl ztt_reveal" href="editor.html?tool=template&tpl=sea" style="--ztt-delay:150ms">
+            <img src="images/app/ztt_design_tpl_dark_03.jpg" alt="海浪写信模板" onerror="ztt_imgError(this)">
+            <span class="ztt_design-tpl-free">免费</span>
+            <span class="ztt_design-tpl-caption ztt_design-tpl-caption--serif"><strong>海浪写信</strong><span>把夏天写进风里</span></span>
+          </a>
+        </div>
+      </main>
+
+      <!-- 页脚 -->
+      <footer class="ztt_app-footer">
+        <p>设计室 · AI 提示词 / 热门工具 / 模板广场</p>
+        <p>朱婷婷 · 24002120525 · ztt-525</p>
+      </footer>
+    </div>
+
+    <!-- 底部文字导航（随主题切换浅色 / 深色） -->
+    <nav class="ztt_tabbar" id="ztt_design_tabbar" aria-label="底部导航">
+      <a class="ztt_tab" href="index.html">首页</a>
+      <a class="ztt_tab" href="list.html">图库</a>
+      <a class="ztt_tab ztt_tab--ai" href="editor.html">AI修图</a>
+      <a class="ztt_tab ztt_tab--active" href="design.html" aria-current="page">设计室</a>
+      <a class="ztt_tab" href="profile.html">我</a>
     </nav>
+  </div>
 
-    <section class="ztt_design-tools" aria-label="创作工具">
-      <div class="ztt_design-tools-grid" id="ztt_designTools">
-        <button class="ztt_design-tool" type="button" data-ztt-tool="空白画布">
-          <span class="ztt_design-tool-icon"><i class="fa-regular fa-square-plus"></i></span>
-          <span class="ztt_design-tool-name">空白画布</span>
-        </button>
-        <button class="ztt_design-tool" type="button" data-ztt-tool="智能抠图">
-          <span class="ztt_design-tool-icon"><i class="fa-solid fa-scissors"></i></span>
-          <span class="ztt_design-tool-name">智能抠图</span>
-        </button>
-        <button class="ztt_design-tool" type="button" data-ztt-tool="AI 消除">
-          <span class="ztt_design-tool-icon"><i class="fa-solid fa-eraser"></i></span>
-          <span class="ztt_design-tool-name">AI 消除</span>
-        </button>
-        <button class="ztt_design-tool" type="button" data-ztt-tool="变清晰">
-          <span class="ztt_design-tool-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
-          <span class="ztt_design-tool-name">变清晰</span>
-        </button>
-        <button class="ztt_design-tool" type="button" data-ztt-tool="电商套图">
-          <span class="ztt_design-tool-icon"><i class="fa-solid fa-bag-shopping"></i></span>
-          <span class="ztt_design-tool-name">电商套图</span>
-        </button>
-        <button class="ztt_design-tool" type="button" data-ztt-tool="爆款视频">
-          <span class="ztt_design-tool-icon"><i class="fa-solid fa-video"></i></span>
-          <span class="ztt_design-tool-name">爆款视频</span>
-        </button>
-        <button class="ztt_design-tool" type="button" data-ztt-tool="图片复刻">
-          <span class="ztt_design-tool-icon"><i class="fa-solid fa-clone"></i></span>
-          <span class="ztt_design-tool-name">图片复刻</span>
-        </button>
-        <button class="ztt_design-tool" type="button" data-ztt-tool="带货图文">
-          <span class="ztt_design-tool-icon"><i class="fa-solid fa-rectangle-ad"></i></span>
-          <span class="ztt_design-tool-name">带货图文</span>
-        </button>
-      </div>
-    </section>
-
-    <section class="ztt_design-tpl">
-      <div class="ztt_design-tabs" id="ztt_designTplTabs" aria-label="模板分类">
-        <button class="ztt_design-tab active" type="button">推荐</button>
-        <button class="ztt_design-tab" type="button">做同款</button>
-        <button class="ztt_design-tab" type="button">小红书风格模板</button>
-        <button class="ztt_design-tab" type="button">学生素材</button>
-      </div>
-
-      <div class="ztt_design-cards">
-        <article class="ztt_design-card">
-          <div class="ztt_design-card-media">
-            <img src="images/works/ztt_work_01.jpg" alt="夏日饮品促销详情页模板" loading="lazy"
-                 onerror="this.onerror=null;this.src='images/ui/ztt_placeholder.svg';">
-          </div>
-          <h3 class="ztt_design-card-title">夏日饮品详情页</h3>
-          <p class="ztt_design-card-meta"><i class="fa-regular fa-eye"></i>2.4 万人使用</p>
-          <a class="ztt_design-card-btn" href="editor.html?work=1">使用</a>
-        </article>
-
-        <article class="ztt_design-card">
-          <div class="ztt_design-card-media">
-            <img src="images/works/ztt_work_03.jpg" alt="国风美妆海报模板" loading="lazy"
-                 onerror="this.onerror=null;this.src='images/ui/ztt_placeholder.svg';">
-          </div>
-          <h3 class="ztt_design-card-title">国风美妆海报</h3>
-          <p class="ztt_design-card-meta"><i class="fa-regular fa-eye"></i>1.8 万人使用</p>
-          <a class="ztt_design-card-btn" href="editor.html?work=3">使用</a>
-        </article>
-
-        <article class="ztt_design-card">
-          <div class="ztt_design-card-media">
-            <img src="images/works/ztt_work_05.jpg" alt="小红书种草图文模板" loading="lazy"
-                 onerror="this.onerror=null;this.src='images/ui/ztt_placeholder.svg';">
-          </div>
-          <h3 class="ztt_design-card-title">小红书种草图文</h3>
-          <p class="ztt_design-card-meta"><i class="fa-regular fa-eye"></i>3.1 万人使用</p>
-          <a class="ztt_design-card-btn" href="editor.html?work=5">使用</a>
-        </article>
-      </div>
-    </section>
-
-    <footer class="ztt_footer">
-      <p>美图秀秀 · 高级网页设计I 三级项目</p>
-      <p>朱婷婷 24002120525</p>
-    </footer>
-  </main>
-
-  <nav class="ztt_bottom-nav">
-    <a class="ztt_nav-item" data-nav="home" href="index.html"><i class="fa-solid fa-house"></i><span>首页</span></a>
-    <a class="ztt_nav-item" data-nav="list" href="list.html"><i class="fa-solid fa-images"></i><span>模板</span></a>
-    <a class="ztt_nav-item" data-nav="editor" href="editor.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>修图</span></a>
-    <a class="ztt_nav-item active" data-nav="design" href="design.html"><i class="fa-solid fa-palette"></i><span>设计室</span></a>
-    <a class="ztt_nav-item" data-nav="profile" href="profile.html"><i class="fa-regular fa-user"></i><span>我的</span></a>
-  </nav>
-</div>
-
-<script src="js/ztt_design.js"></script>
+  <script src="js/ztt_common.js"></script>
+  <script src="js/ztt_app.js"></script>
+  <script src="js/ztt_design.js"></script>
 </body>
 </html>

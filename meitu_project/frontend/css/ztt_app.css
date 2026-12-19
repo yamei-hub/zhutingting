@@ -1,0 +1,435 @@
+/*
+ * 姓名：朱婷婷 | 学号：24002120525
+ * 作者：朱婷婷
+ * 建立时间：2026-12-19
+ * 使用大模型：DeepSeek-V4.1-Flash
+ * 文件说明：美图秀秀移动端 App 风格公共样式（状态栏、文字底部导航、浮动按钮、雪花、涟漪等）
+ * 标识：ztt-525
+ */
+
+/* ---------- 页面容器与主题 ---------- */
+body.ztt_body--dark {
+  background: #050507;
+}
+body.ztt_body--light {
+  background: #ececec;
+}
+.ztt_app {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-bottom: 0;
+  overflow-x: hidden;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.45);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonicaOS Sans SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.ztt_app--dark {
+  background: #08080a;
+  color: #ffffff;
+}
+.ztt_app--light {
+  background: #ffffff;
+  color: #111111;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.18);
+}
+.ztt_app .ztt_shell {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100vh;
+  margin: 0 auto;
+  overflow-x: hidden;
+  background: inherit;
+  padding-bottom: 92px;
+}
+.ztt_app .ztt_shell--no-pad {
+  padding-bottom: 0;
+}
+.ztt_app a {
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.ztt_app button {
+  font-family: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.ztt_app img {
+  display: block;
+}
+.ztt_hscroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+.ztt_hscroll::-webkit-scrollbar {
+  display: none;
+}
+.ztt_sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.ztt_app .fa-solid {
+  font-weight: 900 !important;
+}
+.ztt_app .fa-regular {
+  font-weight: 400 !important;
+}
+
+/* ---------- 状态栏（模拟手机顶部状态栏，时间由 JS 实时刷新） ---------- */
+.ztt_statusbar {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 46px;
+  padding: 0 16px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  color: inherit;
+}
+.ztt_statusbar--overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+.ztt_statusbar--sticky {
+  position: sticky;
+  top: 0;
+  background: linear-gradient(180deg, rgba(8, 8, 10, 0.98) 70%, rgba(8, 8, 10, 0));
+}
+.ztt_sb-time {
+  min-width: 46px;
+  font-variant-numeric: tabular-nums;
+}
+.ztt_sb-pill {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 10px 0 4px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #111111;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  white-space: nowrap;
+}
+.ztt_sb-pill img {
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+}
+.ztt_sb-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.ztt_sb-signal {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 11px;
+}
+.ztt_sb-signal i {
+  display: block;
+  width: 2.5px;
+  border-radius: 1px;
+  background: currentColor;
+}
+.ztt_sb-signal i:nth-child(1) { height: 4px; }
+.ztt_sb-signal i:nth-child(2) { height: 6px; }
+.ztt_sb-signal i:nth-child(3) { height: 8px; }
+.ztt_sb-signal i:nth-child(4) { height: 11px; }
+.ztt_sb-battery {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: #2fce5c;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+.ztt_sb-battery::after {
+  content: "";
+  width: 2px;
+  height: 6px;
+  margin-right: -5px;
+  border-radius: 0 2px 2px 0;
+  background: #2fce5c;
+}
+
+/* ---------- 底部文字导航（与原图一致：纯文字 + 珊瑚色下划线） ---------- */
+.ztt_tabbar {
+  position: fixed;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  z-index: 45;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  width: min(100vw, 480px);
+  height: 64px;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+  border-radius: 24px 24px 0 0;
+  background: rgba(13, 13, 15, 0.96);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 -8px 26px rgba(0, 0, 0, 0.38);
+}
+.ztt_tab {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 64px;
+  font-size: 16px;
+  font-weight: 500;
+  color: #8d8d93;
+  transition: color 0.25s ease, transform 0.2s ease;
+}
+.ztt_tab:active {
+  transform: scale(0.94);
+}
+.ztt_tab::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 11px;
+  width: 18px;
+  height: 3px;
+  border-radius: 3px;
+  background: #ff4d6d;
+  transform: translateX(-50%) scaleX(0.2);
+  opacity: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 0.8, 0.26, 1), opacity 0.28s ease;
+}
+.ztt_tab--active {
+  color: #ffffff;
+  font-weight: 700;
+}
+.ztt_tab--active::after {
+  opacity: 1;
+  transform: translateX(-50%) scaleX(1);
+}
+.ztt_tab--ai {
+  font-weight: 600;
+}
+.ztt_tabbar--light {
+  background: rgba(246, 245, 243, 0.97);
+  box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.08);
+}
+.ztt_tabbar--light .ztt_tab {
+  color: #8b8b90;
+}
+.ztt_tabbar--light .ztt_tab--active {
+  color: #111111;
+}
+
+/* ---------- 回到顶部浮动按钮（覆盖全站 ztt_top-btn 在深色页面的样式） ---------- */
+.ztt_app .ztt_top-btn {
+  position: fixed;
+  right: calc(50% - 240px + 14px);
+  bottom: 88px;
+  z-index: 44;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  background: rgba(30, 30, 34, 0.9);
+  color: #ffffff;
+  font-size: 15px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.9);
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.22, 0.8, 0.26, 1);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+}
+.ztt_app .ztt_top-btn.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+.ztt_app .ztt_top-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+}
+.ztt_app--light .ztt_top-btn {
+  border-color: rgba(0, 0, 0, 0.08);
+  background: rgba(255, 255, 255, 0.96);
+  color: #111111;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+@media (max-width: 480px) {
+  .ztt_app .ztt_top-btn {
+    right: 14px;
+  }
+}
+
+/* ---------- 轻提示在深色页面上的样式 ---------- */
+.ztt_app .ztt_toast {
+  z-index: 120;
+}
+
+/* ---------- 涟漪点击反馈 ---------- */
+.ztt_ripple {
+  position: relative;
+  overflow: hidden;
+}
+.ztt_ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--ztt-ripple, rgba(255, 255, 255, 0.35));
+  transform: scale(0);
+  animation: ztt_ripple 0.62s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes ztt_ripple {
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* ---------- 进场与悬浮动效 ---------- */
+.ztt_reveal {
+  opacity: 1;
+  transform: translateY(0);
+  animation: ztt_reveal_in 0.6s cubic-bezier(0.22, 0.8, 0.26, 1) both;
+  animation-delay: var(--ztt-delay, 0ms);
+}
+.ztt_reveal.ztt_in {
+  opacity: 1;
+  transform: translateY(0);
+}
+@keyframes ztt_reveal_in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.ztt_float {
+  animation: ztt_float 3.2s ease-in-out infinite;
+}
+.ztt_float--slow {
+  animation-duration: 4.8s;
+}
+.ztt_float--delay {
+  animation-delay: -1.4s;
+}
+@keyframes ztt_float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.ztt_breath {
+  animation: ztt_breath 2.6s ease-in-out infinite;
+}
+@keyframes ztt_breath {
+  0%, 100% { opacity: 0.65; transform: scale(0.96); }
+  50% { opacity: 1; transform: scale(1.04); }
+}
+.ztt_spin-slow {
+  animation: ztt_spin 9s linear infinite;
+}
+@keyframes ztt_spin {
+  to { transform: rotate(360deg); }
+}
+.ztt_shimmer {
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.04) 30%, rgba(255, 255, 255, 0.16) 50%, rgba(255, 255, 255, 0.04) 70%);
+  background-size: 200% 100%;
+  animation: ztt_shimmer 1.3s linear infinite;
+}
+@keyframes ztt_shimmer {
+  to { background-position: -200% 0; }
+}
+
+/* ---------- 通用圆形图标按钮 ---------- */
+.ztt_icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.ztt_icon-btn:active {
+  transform: scale(0.92);
+}
+.ztt_icon-btn--light {
+  background: rgba(255, 255, 255, 0.78);
+  color: #222222;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+.ztt_app .ztt_icon-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+/* ---------- 页脚 ---------- */
+.ztt_app-footer {
+  padding: 22px 16px 12px;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.32);
+  letter-spacing: 0.4px;
+}
+.ztt_app--light .ztt_app-footer {
+  color: rgba(0, 0, 0, 0.32);
+}
+
+/* ---------- 无障碍：减少动效偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .ztt_float,
+  .ztt_breath,
+  .ztt_spin-slow,
+  .ztt_shimmer,
+  .ztt_reveal {
+    animation: none !important;
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

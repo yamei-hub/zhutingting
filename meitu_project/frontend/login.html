@@ -2,72 +2,142 @@
 <!--
   姓名：朱婷婷 | 学号：24002120525
   作者：朱婷婷
-  建立时间：2026-12-04
+  建立时间：2026-12-19
   使用大模型：DeepSeek-V4.1-Flash
-  功能名称：登录页（表单校验、密码显隐、token 登录态、跳转后台）
+  功能名称：登录页 / 严格还原白色「短信验证码登录」原图，支持切换密码登录并调用真实登录接口
 -->
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="description" content="登录美图秀秀，同步你的收藏与修图记录">
-  <title>登录 · 美图秀秀</title>
-  <link rel="icon" href="images/ui/ztt_logo.svg">
+  <title>美图秀秀 · 登录</title>
   <link rel="stylesheet" href="fonts/css/all.min.css">
   <link rel="stylesheet" href="css/zhutingting.css">
+  <link rel="stylesheet" href="css/ztt_app.css">
+  <link rel="stylesheet" href="css/ztt_login.css">
 </head>
-<body data-page="login">
-<div class="ztt_app ztt_app--plain">
-  <header class="ztt_header ztt_header--sub">
-    <a class="ztt_icon-btn" href="index.html" aria-label="返回首页">
-      <i class="fa-solid fa-chevron-left"></i>
-    </a>
-    <span class="ztt_header-title">登录</span>
-    <span style="width:38px"></span>
-  </header>
+<body class="ztt_body--light" data-page="login">
+  <div class="ztt_app ztt_app--light ztt_login" id="ztt_app_login">
+    <span class="ztt_login-orb ztt_login-orb--one" aria-hidden="true"></span>
+    <span class="ztt_login-orb ztt_login-orb--two" aria-hidden="true"></span>
+    <div class="ztt_shell ztt_login-shell">
 
-  <main>
-    <div class="ztt_form-head">
-      <h1>欢迎回来</h1>
-      <p>登录后可同步收藏、保存修图记录与使用 AI 建议</p>
-    </div>
-
-    <form class="ztt_form" id="ztt_loginForm" novalidate>
-      <div class="ztt_field" id="ztt_fieldUsername">
-        <label for="ztt_username">用户名</label>
-        <input class="ztt_input" type="text" id="ztt_username" placeholder="请输入用户名" autocomplete="username">
-        <p class="ztt_error">用户名需以字母开头，4-20 位</p>
-      </div>
-
-      <div class="ztt_field" id="ztt_fieldPassword">
-        <label for="ztt_password">密码</label>
-        <div class="ztt_input-wrap">
-          <input class="ztt_input" type="password" id="ztt_password" placeholder="请输入密码" autocomplete="current-password">
-          <button class="ztt_eye" type="button" id="ztt_eyeBtn" aria-label="显示密码">
-            <i class="fa-regular fa-eye"></i>
+      <!-- 页头：状态栏 + 返回/标题/帮助 -->
+      <header>
+        <div class="ztt_statusbar">
+          <span class="ztt_sb-time" data-ztt-clock>20:54</span>
+          <span class="ztt_sb-pill">
+            <img src="images/ui/ztt_app_icon.svg" alt="美图秀秀" onerror="ztt_imgError(this)">
+            <span>美图秀秀</span>
+          </span>
+          <span class="ztt_sb-right">
+            <span class="ztt_sb-signal" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span>5G</span>
+            <span class="ztt_sb-battery">98</span>
+          </span>
+        </div>
+        <div class="ztt_login-nav">
+          <button class="ztt_login-nav-btn" type="button" id="ztt_login_back" aria-label="返回上一页">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <h1 class="ztt_login-title" id="ztt_login_title">短信验证码登录</h1>
+          <button class="ztt_login-nav-btn ztt_login-nav-help" type="button" id="ztt_login_help" aria-label="登录帮助">
+            <i class="fa-regular fa-circle-question"></i>
           </button>
         </div>
-        <p class="ztt_error">密码长度需为 6-20 位</p>
+      </header>
+
+      <!-- 主体：短信验证码登录（默认，还原原图） -->
+      <main class="ztt_login-main">
+        <section id="ztt_login_sms_panel" aria-label="短信验证码登录">
+          <div class="ztt_login-field" id="ztt_login_phone_field">
+            <button class="ztt_login-prefix" type="button" id="ztt_login_area">+86 <i class="fa-solid fa-caret-down"></i></button>
+            <input class="ztt_login-input" type="tel" id="ztt_login_phone" inputmode="numeric" maxlength="11" autocomplete="tel" placeholder="请输入手机号码">
+          </div>
+          <button class="ztt_login-primary ztt_ripple" type="button" id="ztt_login_sms_btn" disabled>获取短信验证码</button>
+          <button class="ztt_login-outline ztt_ripple" type="button" id="ztt_login_to_pwd">密码登录</button>
+          <div class="ztt_login-links">
+            <button class="ztt_login-link" type="button" id="ztt_login_unusable">手机号不可用 &gt;</button>
+          </div>
+        </section>
+
+        <!-- 密码登录面板（点击“密码登录”切换，对接真实 /api/user/login） -->
+        <section id="ztt_login_pwd_panel" aria-label="密码登录" hidden>
+          <div class="ztt_login-field" id="ztt_login_user_field">
+            <input class="ztt_login-input" type="text" id="ztt_login_username" maxlength="30" autocomplete="username" placeholder="请输入账号">
+          </div>
+          <div class="ztt_login-field" id="ztt_login_pass_field">
+            <input class="ztt_login-input" type="password" id="ztt_login_password" maxlength="30" autocomplete="current-password" placeholder="请输入密码">
+            <button class="ztt_login-eye" type="button" id="ztt_login_eye" aria-label="显示或隐藏密码">
+              <i class="fa-regular fa-eye"></i>
+            </button>
+          </div>
+          <button class="ztt_login-primary ztt_login-primary--ready ztt_ripple" type="button" id="ztt_login_submit">登录</button>
+          <p class="ztt_login-demo">课程演示账号：ztt_ting　初始密码：ztt123456</p>
+          <div class="ztt_login-links">
+            <button class="ztt_login-link" type="button" id="ztt_login_to_sms">短信验证码登录 &gt;</button>
+            <button class="ztt_login-link" type="button" onclick="location.href='register.html'">新用户注册 &gt;</button>
+          </div>
+        </section>
+
+        <button class="ztt_login-more" type="button" id="ztt_login_more">更多登录方式 &gt;</button>
+      </main>
+
+      <!-- 页脚：协议勾选 -->
+      <footer class="ztt_login-foot">
+        <div class="ztt_login-agree">
+          <button class="ztt_login-check ztt_login-check--on" type="button" id="ztt_login_check" role="checkbox" aria-checked="true" aria-label="同意协议">
+            <i class="fa-solid fa-check"></i>
+          </button>
+          <p class="ztt_login-agree-text">
+            我已阅读并同意
+            <button type="button" data-ztt-doc="用户协议">用户协议</button>、<button type="button" data-ztt-doc="个人信息保护政策">个人信息保护政策</button>
+            和 <button type="button" data-ztt-doc="账号规则">账号规则</button>
+          </p>
+        </div>
+        <p class="ztt_login-copy">美图秀秀 · 朱婷婷 24002120525 · ztt-525</p>
+      </footer>
+    </div>
+
+    <!-- 更多登录方式弹层 -->
+    <div class="ztt_login-sheet" id="ztt_login_more_sheet" role="dialog" aria-modal="true" aria-label="更多登录方式">
+      <div class="ztt_login-sheet-panel">
+        <div class="ztt_login-sheet-head">
+          <strong>更多登录方式</strong>
+          <button class="ztt_login-sheet-close" type="button" data-ztt-sheet-close aria-label="关闭">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="ztt_login-sheet-actions">
+          <button class="ztt_login-sheet-action ztt_ripple" type="button" id="ztt_login_sheet_pwd">
+            <span>密码登录</span><small>使用账号与密码</small>
+          </button>
+          <button class="ztt_login-sheet-action ztt_ripple" type="button" onclick="location.href='register.html'">
+            <span>新用户注册</span><small>注册美图秀秀账号</small>
+          </button>
+          <button class="ztt_login-sheet-action ztt_ripple" type="button" data-ztt-sheet-demo="微信登录">
+            <span>微信登录</span><small>课程演示暂未接入</small>
+          </button>
+        </div>
       </div>
+    </div>
 
-      <button class="ztt_btn ztt_btn--block" type="submit" id="ztt_loginBtn">
-        <i class="fa-solid fa-right-to-bracket"></i>登 录
-      </button>
+    <!-- 协议说明弹层 -->
+    <div class="ztt_login-sheet" id="ztt_login_doc_sheet" role="dialog" aria-modal="true" aria-label="协议说明">
+      <div class="ztt_login-sheet-panel">
+        <div class="ztt_login-sheet-head">
+          <strong id="ztt_login_doc_title">用户协议</strong>
+          <button class="ztt_login-sheet-close" type="button" data-ztt-sheet-close aria-label="关闭">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+        <div class="ztt_login-sheet-body" id="ztt_login_doc_body"></div>
+      </div>
+    </div>
+  </div>
 
-      <p class="ztt_form-tip">还没有账号？<a href="register.html">立即注册</a></p>
-      <p class="ztt_form-tip" style="margin-top:8px;font-size:11px">
-        演示账号：普通用户 ztt_ting / ztt123456 · 管理员 ztt_admin / ztt123456
-      </p>
-    </form>
-
-    <footer class="ztt_footer">
-      <p>美图秀秀 · 高级网页设计I 三级项目</p>
-      <p>朱婷婷 24002120525</p>
-    </footer>
-  </main>
-</div>
-
-<script src="js/ztt_common.js"></script>
-<script src="js/ztt_login.js"></script>
+  <script src="js/ztt_common.js"></script>
+  <script src="js/ztt_app.js"></script>
+  <script src="js/ztt_login.js"></script>
 </body>
 </html>

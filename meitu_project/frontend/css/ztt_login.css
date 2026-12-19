@@ -1,0 +1,441 @@
+/*
+ * 姓名：朱婷婷 | 学号：24002120525
+ * 作者：朱婷婷
+ * 建立时间：2026-12-19
+ * 使用大模型：DeepSeek-V4.1-Flash
+ * 文件说明：登录页样式（严格还原白色短信验证码登录原图，并兼容密码登录切换与真实接口登录）
+ * 标识：ztt-525
+ */
+
+.ztt_login {
+  position: relative;
+  background: #ffffff !important;
+  color: #111111 !important;
+  overflow: hidden;
+}
+.ztt_login .ztt_login-shell {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding-bottom: 0;
+}
+.ztt_login .ztt_statusbar {
+  color: #111111;
+}
+.ztt_login .ztt_sb-pill {
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+/* 背景漂浮柔光球（额外的浮动 JS/CSS 动效，低透明度不抢主体） */
+.ztt_login-orb {
+  position: absolute;
+  z-index: 1;
+  border-radius: 50%;
+  filter: blur(46px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+.ztt_login-orb--one {
+  width: 190px;
+  height: 190px;
+  left: -70px;
+  top: 120px;
+  background: radial-gradient(circle, rgba(255, 170, 200, 0.55), transparent 70%);
+  animation: ztt_login_orb 9s ease-in-out infinite;
+}
+.ztt_login-orb--two {
+  width: 220px;
+  height: 220px;
+  right: -90px;
+  bottom: 60px;
+  background: radial-gradient(circle, rgba(176, 156, 255, 0.4), transparent 70%);
+  animation: ztt_login_orb 11s ease-in-out -3s infinite;
+}
+@keyframes ztt_login_orb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(18px, -22px) scale(1.08); }
+}
+
+/* 顶部导航 */
+.ztt_login-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 46px;
+  padding: 0 12px;
+}
+.ztt_login-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #151515;
+  font-size: 19px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+.ztt_login-nav-btn:hover {
+  background: #f4f4f6;
+}
+.ztt_login-nav-btn:active {
+  transform: scale(0.9);
+}
+.ztt_login-title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #141414;
+}
+.ztt_login-nav-help {
+  font-size: 17px;
+  font-weight: 400;
+  color: #333333;
+}
+
+/* 主体表单 */
+.ztt_login-main {
+  flex: 1;
+  padding: 58px 28px 0;
+}
+.ztt_login-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 54px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #e6e6e8;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+.ztt_login-field:focus-within {
+  border-color: #ff5c8a;
+  box-shadow: 0 1px 0 0 #ff5c8a;
+}
+.ztt_login-prefix {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  height: 34px;
+  padding: 0 4px 0 0;
+  border: 0;
+  background: transparent;
+  color: #141414;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ztt_login-prefix i {
+  font-size: 10px;
+  color: #777777;
+}
+.ztt_login-input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #111111;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+}
+.ztt_login-input::placeholder {
+  color: #9c9ca3;
+  font-weight: 400;
+  font-size: 16px;
+}
+.ztt_login-eye {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #9a9aa1;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* 主按钮（默认灰色禁用态，手机号有效后变为美图粉红渐变） */
+.ztt_login-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  margin-top: 34px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 24px;
+  background: #bbbbbf;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+  --ztt-ripple: rgba(255, 255, 255, 0.35);
+}
+.ztt_login-primary:active {
+  transform: scale(0.98);
+}
+.ztt_login-primary--ready {
+  background: linear-gradient(100deg, #ff3d6e, #ff5c8a 55%, #ff7f9f);
+  box-shadow: 0 10px 22px rgba(255, 76, 122, 0.32);
+}
+.ztt_login-primary--ready:hover {
+  box-shadow: 0 14px 26px rgba(255, 76, 122, 0.4);
+}
+.ztt_login-primary:disabled {
+  cursor: default;
+}
+
+/* 次级描边按钮：密码登录 */
+.ztt_login-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 48px;
+  margin-top: 14px;
+  padding: 0 16px;
+  border: 1px solid #dcdcdf;
+  border-radius: 24px;
+  background: #ffffff;
+  color: #151515;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: border-color 0.22s ease, background 0.22s ease, transform 0.2s ease;
+  --ztt-ripple: rgba(0, 0, 0, 0.08);
+}
+.ztt_login-outline:hover {
+  border-color: #bdbdc2;
+  background: #fafafa;
+}
+.ztt_login-outline:active {
+  transform: scale(0.98);
+}
+
+.ztt_login-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 22px;
+}
+.ztt_login-link {
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: #9b9ba2;
+  font-size: 13px;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.ztt_login-link:hover {
+  color: #55555c;
+}
+.ztt_login-demo {
+  margin: 14px 0 0;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #f7f7f9;
+  color: #808088;
+  font-size: 11.5px;
+  text-align: center;
+  letter-spacing: 0.2px;
+}
+.ztt_login-shake {
+  animation: ztt_login_shake 0.36s ease;
+}
+@keyframes ztt_login_shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-3px); }
+}
+
+.ztt_login-more {
+  display: block;
+  margin: 92px auto 0;
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: #8f8f96;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.ztt_login-more:hover {
+  color: #44444a;
+}
+
+/* 页脚协议 */
+.ztt_login-foot {
+  padding: 26px 28px 22px;
+}
+.ztt_login-agree {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.ztt_login-check {
+  flex: 0 0 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 17px;
+  margin-top: 2px;
+  padding: 0;
+  border: 1.5px solid #c4c4ca;
+  border-radius: 4px;
+  background: #ffffff;
+  color: transparent;
+  font-size: 10px;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.ztt_login-check--on {
+  border-color: #3f6fe8;
+  background: #3f6fe8;
+  color: #ffffff;
+  transform: scale(1.04);
+}
+.ztt_login-agree-text {
+  margin: 0;
+  color: #6b6b72;
+  font-size: 12px;
+  line-height: 1.65;
+  letter-spacing: 0.1px;
+}
+.ztt_login-agree-text button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #3f6fe8;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ztt_login-copy {
+  margin: 16px 0 0;
+  text-align: center;
+  color: #c2c2c8;
+  font-size: 10.5px;
+  letter-spacing: 0.3px;
+}
+
+/* 更多登录方式 / 协议说明弹层 */
+.ztt_login-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(3px);
+}
+.ztt_login-sheet--open {
+  display: flex;
+  animation: ztt_login_mask 0.25s ease;
+}
+@keyframes ztt_login_mask {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.ztt_login-sheet-panel {
+  width: min(100vw, 480px);
+  padding: 18px 20px 26px;
+  border-radius: 24px 24px 0 0;
+  background: #ffffff;
+  color: #161616;
+  animation: ztt_login_up 0.32s cubic-bezier(0.22, 0.8, 0.26, 1);
+}
+@keyframes ztt_login_up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+.ztt_login-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.ztt_login-sheet-head strong {
+  font-size: 16px;
+  font-weight: 800;
+}
+.ztt_login-sheet-close {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f1f4;
+  color: #55555c;
+  font-size: 13px;
+  cursor: pointer;
+}
+.ztt_login-sheet-body {
+  color: #5c5c63;
+  font-size: 13px;
+  line-height: 1.75;
+  max-height: 46vh;
+  overflow-y: auto;
+}
+.ztt_login-sheet-body p {
+  margin: 0 0 8px;
+}
+.ztt_login-sheet-actions {
+  display: grid;
+  gap: 10px;
+}
+.ztt_login-sheet-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid #ececef;
+  border-radius: 16px;
+  background: #fafafa;
+  color: #181818;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+  --ztt-ripple: rgba(0, 0, 0, 0.06);
+}
+.ztt_login-sheet-action:hover {
+  background: #f2f2f5;
+}
+.ztt_login-sheet-action i {
+  color: #b0b0b8;
+  font-size: 12px;
+}
+.ztt_login-sheet-action small {
+  color: #a2a2aa;
+  font-size: 11px;
+  font-weight: 400;
+}
