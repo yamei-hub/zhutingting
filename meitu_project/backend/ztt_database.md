@@ -207,3 +207,18 @@ INSERT INTO ztt_works (title, description, content, cover_img, category_id, auth
 ```
 
 说明：作品表中 category_id 取值 1 人像美容、2 风景调色、3 美食滤镜、4 萌宠日常、5 拼图模板、6 潮流滤镜、7 黑白胶片、8 证件照；黑白胶片与证件照暂无作品，故后台分类统计中该两项作品数为 0。
+
+---
+
+## 2026-12-19 作品数据更新（ztt-525 / 朱婷婷 24002120525）
+
+> 为严格还原手机端「图库-配方」原图的 4 张配方卡片，将 ztt_works 中 id=7、5、4、2 的记录更新为「6s古早味滤镜 / 暗调增彩拍照滤镜 / 圣诞节涂鸦plog / 复古感古早滤镜」，封面改为本地 `frontend/images/app/ztt_recipe_01~04.jpg`，并按 `is_featured DESC, id DESC` 排序后位于列表最前。`backend/sql/ztt_init.sql` 已同步上述 4 条 INSERT，新机器重建时直接得到一致数据。
+
+```sql
+UPDATE ztt_works SET title='6s古早味滤镜', description='暖调室内光加轻微磨皮，6 秒拍出古早味氛围感。', content='先选暖调室内滤镜把色温推暖 20，再打开人像磨皮 25 保留皮肤纹理，最后叠加 6 秒轻微颗粒，古早味瞬间到位。\n\n参数参考：暖色 20、磨皮 25、颗粒 12、暗角 15。适合室内暖光自拍与镜面人像。', cover_img='/images/app/ztt_recipe_01.jpg', category_id=6, author_name='婷婷', likes=26800, views=49000, is_featured=1, status=1 WHERE id=7;
+UPDATE ztt_works SET title='暗调增彩拍照滤镜', description='暗调场景提亮增彩，夜景人像也能通透有质感。', content='夜景最怕又暗又糊。第一步把阴影提亮 30，再用增彩把高光饱和度拉回 15；第二步用暖色滤镜中和黄光；最后轻压高光避免灯牌过曝。\n\n参数参考：阴影 +30、增彩 +15、高光 -18、暖色 10。', cover_img='/images/app/ztt_recipe_02.jpg', category_id=6, author_name='小满', likes=153000, views=34812000, is_featured=1, status=1 WHERE id=5;
+UPDATE ztt_works SET title='圣诞节涂鸦plog', description='圣诞贴纸加手绘涂鸦，把日常照片做成节日 plog。', content='选择深色背景照片，先叠加雪人、圣诞树与雪花贴纸，再用白色手绘笔刷勾勒边框；标题文字用奶油白花体，整体留白更通透。\n\n参数参考：贴纸 6 个、描边 2px、文字透明度 90%。', cover_img='/images/app/ztt_recipe_03.jpg', category_id=5, author_name='鹿鹿', likes=5203, views=2553, is_featured=1, status=1 WHERE id=4;
+UPDATE ztt_works SET title='复古感古早滤镜', description='复古胶片颗粒加暖黄色调，一秒回到千禧年。', content='先降低整体饱和度 8，再把色温调暖 15、色调偏黄 5；加入 15 的胶片颗粒和轻暗角，最后把对比度压到 -10，复古感更柔和。\n\n参数参考：饱和 -8、暖色 15、颗粒 15、暗角 20。', cover_img='/images/app/ztt_recipe_04.jpg', category_id=6, author_name='小满', likes=89000, views=1599000, is_featured=1, status=1 WHERE id=2;
+```
+
+更新后 ztt_works 实际 8 条记录顺序（默认列表顺序）：7 6s古早味滤镜 → 5 暗调增彩拍照滤镜 → 4 圣诞节涂鸦plog → 2 复古感古早滤镜 → 1 奶油肌人像精修 → 8 咖啡馆午后静物 → 6 春日花朵柔焦特写 → 3 草莓蛋糕甜品滤镜。

@@ -311,3 +311,63 @@
 ```json
 { "code": 0, "data": { "overview": { "works": 8, "views": 22560, "likes": 2624, "categories": 8, "users": 8 } } }
 ```
+
+---
+
+## 2026-12-19 接口示例更正（ztt-525 / 朱婷婷 24002120525）
+
+> 因 ztt_works 中 id=7、5、4、2 已更新为手机原图里的配方数据，前文「作品列表」「作品详情」的旧示例数值作废，以本小节为准。
+
+### 更正：GET /api/works?page=1&size=4
+
+```json
+{
+  "code": 0,
+  "msg": "操作成功",
+  "data": {
+    "page": 1,
+    "size": 4,
+    "total": 8,
+    "list": [
+      {
+        "id": 7,
+        "title": "6s古早味滤镜",
+        "description": "暖调室内光加轻微磨皮，6 秒拍出古早味氛围感。",
+        "cover_img": "/images/app/ztt_recipe_01.jpg",
+        "category_id": 6,
+        "category_name": "潮流滤镜",
+        "author_name": "婷婷",
+        "likes": 26800,
+        "views": 49000,
+        "is_featured": 1,
+        "created_at": "2026-12-04 14:37:55"
+      }
+    ]
+  }
+}
+```
+
+### 更正：GET /api/works/detail?id=7
+
+```json
+{
+  "code": 0,
+  "msg": "操作成功",
+  "data": {
+    "detail": {
+      "id": 7,
+      "title": "6s古早味滤镜",
+      "description": "暖调室内光加轻微磨皮，6 秒拍出古早味氛围感。",
+      "cover_img": "/images/app/ztt_recipe_01.jpg",
+      "category_name": "潮流滤镜",
+      "author_name": "婷婷",
+      "likes": 26800,
+      "views": 49001,
+      "is_featured": 1
+    },
+    "related": []
+  }
+}
+```
+
+说明：图库页「热门」列表按 `is_featured DESC, id DESC` 返回，前 4 条依次为「6s古早味滤镜」「暗调增彩拍照滤镜」「圣诞节涂鸦plog」「复古感古早滤镜」；按 `category_id=6`（滤镜）筛选返回 3 条；`size=4` 时共 2 页，加载更多后共 8 条。
